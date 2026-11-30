@@ -4,8 +4,8 @@
 
 ## 1. 갖출 것
 
-- Claude Code와 `claude-plugins-official` 마켓플레이스(mattpocock-skills가 여기서 온다).
-- [Orca](https://github.com/stablyai/orca). 맡기기와 지휘의 작업자를 Orca가 띄우므로, Claude Code를 Orca 안에서 연다([ADR 0004](../adr/0004-orca-only.md)).
+- Claude Code와 `claude-plugins-official` 마켓플레이스(mattpocock-skills가 여기서 온다). 관리자를 Codex CLI나 Antigravity CLI에서 돌리려면 [manager-tools.md](manager-tools.md)를 본다. 아래는 Claude Code 기준이다.
+- [Orca](https://github.com/stablyai/orca). 맡기기와 지휘의 작업자를 Orca가 띄우므로, 관리자 도구(기본 Claude Code)를 Orca 안에서 연다([ADR 0004](../adr/0004-orca-only.md)).
 - `claude`, `codex` 명령. 지휘를 하려면 `gh`도 로그인돼 있어야 한다.
 - (선택) Antigravity CLI `agy`. 한 번 대화형으로 실행해 로그인해 둔다. 있으면 지휘와 맡기기가 Gemini 모델 작업자를 쓰고, 없으면 그 자리를 건너뛴다.
 - 다룰 저장소에 테스트나 스크립트 같은 검증 수단. 없으면 vstack이 그것부터 만들자고 한다.
@@ -22,7 +22,7 @@
 
 ## 3. 프로젝트 설정 만들기
 
-다룰 저장소에서 `/vstack:configure`를 실행한다. 저장소를 훑어 추천 값을 채운 설정 창이 차례로 뜨고, 고르기만 하면 된다. 저장하면 끝에 전제(Orca, `gh`·`claude`·`codex`, 한도, `.local/` 무시, mattpocock 설정, 검증 수단)를 점검해 항목마다 알려 준다. 빠진 것이 있으면 이때 갖춘다.
+다룰 저장소에서 `/vstack:configure`를 실행한다. 저장소를 훑어 추천 값을 채운 설정 창이 차례로 뜨고, 고르기만 하면 된다. "관리자" 창에서 관리자 도구를 고른다(기본 Claude Code). 저장하면 끝에 전제(관리자 도구, Orca, `gh`·`claude`·`codex`, 한도, `.local/` 무시, mattpocock 설정, 검증 수단)를 점검해 항목마다 알려 준다. 빠진 것이 있으면 이때 갖춘다.
 
 설정 위치와 절은 [settings.md](settings.md)에 있다. 설정 없이 맡기기를 해도 되지만, 지휘는 처음 실행할 때 이 설정부터 띄운다.
 

@@ -16,7 +16,7 @@
    - 셸 도구의 시간 제한은 10분 이상으로 둔다.
    - 답을 쓰기 전에 표준 오류의 머리말에서 `model:`이 정한 모델(뺐으면 설정의 모델), `sandbox: read-only`, 강도를 정했으면 `reasoning effort:`가 그 값인지와, 종료 코드 0, 출력 파일에 답이 있는지 본다(측정: codex-cli 0.166.0, 짧은 질문 6초). 표준 오류를 파이프로 버리지 않는다.
    - 건너뛰는 조건: Codex의 한도가 `ok`가 아니다([limits.md](limits.md)), `codex` 명령이 없다, 종료 코드가 0이 아니다(없는 모델 포함), 머리말의 모델이나 샌드박스가 다르다.
-2. **`claude[:모델][@강도]`**: Agent 도구로 새 서브에이전트를 띄워 같은 질문을 준다. 이 대화의 내용은 넣지 않는다. 표기의 모델은 Agent 도구의 `model`(`sonnet`, `opus`, `haiku`, `fable`)로, 강도는 `effort`(`low`~`max`)로 준다. 프로젝트 설정이 정한 값이라 그대로 넣는다. 빼면 그 값을 주지 않는다(관리자와 같은 모델, 기본 강도).
+2. **`claude[:모델][@강도]`**: 관리자 도구가 Claude Code가 아니면 [manager-tools.md](../v-mode/manager-tools.md) "새 세션에 묻기"의 `claude -p` 읽기 전용 실행으로 메인 저장소에서 묻는다(출력 파일 `.local/vstack/<작업 이름>/spec-check-answer.json`). 관리자 도구가 Claude Code면 Agent 도구로 새 서브에이전트를 띄워 같은 질문을 준다. 이 대화의 내용은 넣지 않는다. 표기의 모델은 Agent 도구의 `model`(`sonnet`, `opus`, `haiku`, `fable`)로, 강도는 `effort`(`low`~`max`)로 준다. 프로젝트 설정이 정한 값이라 그대로 넣는다. 빼면 그 값을 주지 않는다(Claude Code 관리자면 관리자와 같은 모델, 다른 관리자 도구면 Claude Code 설정의 기본 모델, 기본 강도).
    - 건너뛰는 조건: Agent 도구가 그 모델 이름을 받지 않는다(그때는 사용자에게 알린다). 서브에이전트는 관리자 세션에서 돌므로 한도는 따로 보지 않는다.
 3. **`antigravity[:모델][@강도]`**: Antigravity CLI의 헤드리스 실행으로 메인 저장소에서 묻는다: `cd <메인 저장소> && agy -p "<질문>" --mode plan --sandbox [--model <모델>] [--effort <강도>] --output-format json > <출력 파일> < /dev/null`. `--mode plan`은 파일을 고치지 않는 계획 모드이고, `--sandbox`는 터미널 명령을 샌드박스 안에서만 돌린다. `--dangerously-skip-permissions`는 쓰지 않는다(파일 쓰기와 명령 실행을 모두 승인한다). 모델을 빼면 `~/.gemini/antigravity-cli/settings.json`의 기본 모델이다. 출력 파일은 `.local/vstack/<작업 이름>/spec-check-answer.json`으로 두고, 답은 그 JSON의 `response`에서 읽는다.
    - 셸 도구의 시간 제한은 10분 이상으로 둔다.

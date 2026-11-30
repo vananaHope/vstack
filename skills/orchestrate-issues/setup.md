@@ -33,11 +33,12 @@
 | UI 작업 | 없음. UI도 등급 목록으로 맡긴다 | 작업 나누기 | 아니오 |
 | 간단한 구현에서 뺄 영역 | 없음. 등급 기준만으로 정한다 | 작업 나누기 | 아니오 |
 | 등급별 배치 | [tiers.md](tiers.md)의 기본 배치. 표에 검토 목록 열, `UI` 줄, 2차 의견 줄이 없으면 그 부분만 기본값 | 등급별 배치, 검토 배치 | 아니오 |
-| 명세 점검 (선택) | `claude`(관리자와 같은 모델). Codex는 쓰지 않는다([spec-check.md](spec-check.md) "누구에게") | 명세 점검 | 아니오 |
+| 명세 점검 (선택) | `claude`(Claude Code 관리자면 관리자와 같은 모델). Codex는 쓰지 않는다([spec-check.md](spec-check.md) "누구에게") | 명세 점검 | 아니오 |
 | 추가 완료 조건 | 없음 | 명령 | 예 |
 | 실창 검사 (선택) | 실창 잠금을 명세에 넣지 않는다 | 작업 나누기 | 예 |
 | 확인 자료 (선택) | 없음 | 훑기 | 예 |
 | 맡기기 배치 (선택) | 구현자 `claude:opus`, 검토자 `codex` → `antigravity` → `claude`([delegate.md](../v-mode/delegate.md) "배치") | 맡기기 배치 | 예 |
+| 관리자 (선택) | `claude`(Claude Code)([manager-tools.md](../v-mode/manager-tools.md)) | 관리자 | 예 |
 
 "맡기기도 읽음"이 "예"인 절은 맡기기가 빠졌을 때 저장소를 훑어 정한다(delegate.md "프로젝트 설정"). `맡기기 배치`는 빠지면 기본값이고, 지휘는 읽지 않는다. "아니오"인 절과 `Codex fast`는 지휘에서만 쓴다.
 
@@ -49,7 +50,7 @@
 
 ## 2. 설정 창으로 묻기
 
-`AskUserQuestion` 창으로 묻는다. 훑어서 알아낸 값은 첫 선택지에 "(추천)"을 붙여 넣고, 근거(찾은 파일·라벨)를 설명에 적는다. 사용자는 고르기만 하거나 "Other"로 직접 쓴다. 한 창에 질문 4개까지이므로 아래 차례로 나눠 띄우고, 앞 답에 따라 다음 질문을 고른다.
+설정 창으로 묻는다. Claude Code 관리자는 `AskUserQuestion` 창이고, 다른 관리자 도구는 같은 질문과 선택지를 글로 묻는다([manager-tools.md](../v-mode/manager-tools.md) "사용자에게 묻기"). 아래의 "창", "Other", `preview`는 그 방법으로 읽는다. 훑어서 알아낸 값은 첫 선택지에 "(추천)"을 붙여 넣고, 근거(찾은 파일·라벨)를 설명에 적는다. 사용자는 고르기만 하거나 "Other"로 직접 쓴다. 한 창에 질문 4개까지이므로 아래 차례로 나눠 띄우고, 앞 답에 따라 다음 질문을 고른다.
 
 **선택지 표시**: 처음 만들 때는 위처럼 추천 값에 "(추천)"을 붙인다. 이미 있는 설정을 고칠 때는 다음을 따른다.
 - 지금 값과 추천 값이 같으면 선택지 하나로 내고, "(현재·추천)"을 붙여 맨 앞에 둔다.
@@ -75,7 +76,7 @@
    - 답을 받으면 검토 목록 표기도 `check_tiers.py`로 본다(`관리자`는 통과).
 6. **명세 점검**([spec-check.md](spec-check.md)): 질문 2개. 점검자 목록 `codex[:모델][@강도]` → `claude[:모델][@강도]`의 두 항목을 하나씩 묻는다. 순서는 이대로이고, 바꾸려면 "Other"나 마지막 확인 창에서 목록을 직접 쓴다.
    - Codex 점검 모델: "쓰지 않음 (추천)"(기본값과 같다), "`codex@medium`", "`codex@low`". 설명에 `$CODEX_HOME/config.toml`(없으면 `~/.codex/config.toml`)의 `model`·`model_reasoning_effort`를 적는다. 다른 모델은 "Other"로 `모델[@강도]`(예: `gpt-6-astra@medium`)를 받는다. `codex` 명령이 없으면 이 질문을 빼고 "쓰지 않음"으로 둔다.
-   - Claude 점검 모델(앞 점검자를 쓰지 않거나 못 쓸 때): "관리자와 같은 모델 (추천)", "sonnet", "haiku", "opus". 강도는 "Other"로 `모델@강도`(예: `sonnet@high`)를 받는다.
+   - Claude 점검 모델(앞 점검자를 쓰지 않거나 못 쓸 때): "기본 모델 (추천)"(Claude Code 관리자면 관리자와 같은 모델, 다른 관리자 도구면 `claude -p`의 기본 모델), "sonnet", "haiku", "opus". 강도는 "Other"로 `모델@강도`(예: `sonnet@high`)를 받는다.
    - Antigravity 점검자는 "Other"로 `antigravity[:모델][@강도]`를 받아 목록 맨 앞에 둔다. 표기는 `check_tiers.py`로 본다.
    - 답으로 목록을 만든다. 쓰지 않는 항목은 뺀다. 예: `codex@medium → claude:sonnet`, Codex를 쓰지 않으면 `claude:sonnet`. 모델을 설정·관리자 그대로 두면 모델을 뺀다(`claude`). Codex 표기는 `check_tiers.py`로 본다(4와 같이 처리).
 7. **명령**: 환경 준비 명령, 관련 테스트 명령, 추가 완료 조건. 찾은 명령(`package.json` scripts, `Makefile`, 설정 스크립트)을 선택지로 낸다.
@@ -83,7 +84,10 @@
    - 구현자: "claude:opus (추천)", "codex@high", "antigravity@high". `codex`나 `agy` 명령이 없으면 그 선택지를 뺀다.
    - 검토자 목록: 첫 선택지는 기본값 "codex → antigravity → claude (추천)"(`agy`가 없으면 "codex → claude"). 설명에 "구현자와 같은 계열은 건너뛴다"를 적는다. 다른 순서는 "Other"로 받는다.
    - 둘 다 기본값이면 절을 쓰지 않는다. 표기는 `check_tiers.py`로 본다.
-9. **작성 규칙**: 메시지 언어(최근 커밋 메시지·PR에서 찾은 언어를 추천), PR 서명 줄("🤖 Generated with Claude Code")을 넣을지. `AGENTS.md`에 이미 정해져 있으면 이 창은 건너뛴다.
+9. **작성 규칙**: 메시지 언어(최근 커밋 메시지·PR에서 찾은 언어를 추천), PR 서명 줄(관리자 도구의 줄, 예: "🤖 Generated with Claude Code")을 넣을지. `AGENTS.md`에 이미 정해져 있으면 이 창은 건너뛴다.
+10. **관리자**([manager-tools.md](../v-mode/manager-tools.md)): 질문 1개. 맡기기와 지휘를 어느 도구에서 관리할지 묻는다. 선택지는 "Claude Code (`claude`)", "Codex (`codex`)", "Antigravity CLI (`antigravity`)"이고, 지금 이 설정을 돌리는 도구에 "(추천)"을 붙인다. 설명에 "고른 도구에서 v-mode를 실행해야 맡기기와 지휘가 돈다. 다른 도구에서는 바로 갈래만 한다"를 적는다.
+   - Claude Code가 아닌 도구를 고르면 설명에 그 도구의 설치 명령(`node <vstack>/scripts/link-skills.mjs --tool <값>`)과 v-mode 실행 표기를 적는다.
+   - 처음 만들 때는 이 창을 1(기본)과 같은 창에 넣는다(질문이 4개를 넘으면 다음 창으로). `claude`를 고르면 절을 쓰지 않는다.
 
 아티팩트는 URL을 받은 뒤 `Artifact` `read`와 `ArtifactData` `list`로 컬렉션·필드를 보고(권한 확인은 [trackers.md](trackers.md) "아티팩트"), 필드 대응과 상태 값을 한 창 더 띄워 확인한다. 데이터베이스가 없거나 편집 권한이 없으면 그 사실을 알리고 읽기 전용으로 할지 같은 창에서 묻는다. 로컬 md도 파일 몇 개를 열어 본 뒤 같은 식으로 확인하고, 파일이 Git에서 제외됐는지 `git check-ignore`로 본다([trackers.md](trackers.md) "로컬 md").
 
@@ -98,7 +102,7 @@
 ```markdown
 # 프로젝트 설정
 
-vstack 플러그인의 맡기기와 지휘(`orchestrate-issues`)가 읽는 이 프로젝트의 설정이다. 이슈 저장소, 병합, UI 작업, 간단한 구현에서 뺄 영역, 등급별 배치, Codex fast, 명세 점검은 지휘만 읽는다.
+vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 읽는 이 프로젝트의 설정이다. 이슈 저장소, 병합, UI 작업, 간단한 구현에서 뺄 영역, 등급별 배치, Codex fast, 명세 점검은 지휘만 읽는다.
 
 ## 이슈 저장소
 
@@ -180,6 +184,10 @@ vstack 플러그인의 맡기기와 지휘(`orchestrate-issues`)가 읽는 이 �
 - 구현자: <예: claude:opus. 비우면 claude:opus>
 - 검토자: <예: codex → antigravity → claude. 구현자와 같은 계열은 건너뛴다. 비우면 이 기본값>
 
+## 관리자 (선택)
+
+- 관리자 도구: <claude / codex / antigravity. 비우면 claude. 이 도구에서 v-mode를 실행해야 맡기기와 지휘가 돈다>
+
 ## 확인 자료 (선택)
 
 <사람·검토자가 실제 동작을 재현할 때 쓸 자료의 위치와 내용>
@@ -203,6 +211,7 @@ Settings for the vstack plugin (delegation and the `orchestrate-issues` skill). 
 
 **지휘의 첫 실행으로 들어왔으면**([SKILL.md](SKILL.md) "가장 먼저") 아래에서 "지휘 전제"라고 적은 항목이 모두 갖춰진 뒤에 원래 요청한 지휘를 시작한다. 빠졌으면 알리고 기다린다. 나머지 항목과, `configure`로 들어왔거나 점검만 요청받은 경우는 알리기만 한다.
 
+- **관리자 도구**: 이 대화가 "관리자" 절(없으면 `claude`)의 도구에서 돈다. 다르면 그 도구에서 v-mode를 실행하라고 알린다([manager-tools.md](../v-mode/manager-tools.md) "설정과 다른 도구에서 실행됐을 때"). Codex·Antigravity면 그 도구의 스킬 폴더(`~/.agents/skills/v-mode`, `~/.gemini/config/skills/v-mode`)가 vstack 저장소를 가리키는지 보고, 아니면 `link-skills.mjs` 설치를 안내한다. 명세 점검이나 2차 의견에 `claude`가 있고 관리자 도구가 Claude Code가 아니면 `claude` 명령이 있는지 본다.
 - **Orca**: `orca orchestration run-current`가 답한다(Orca 안에서 실행 중). 맡기기와 지휘 모두 Orca가 있어야 한다(명령은 실행 환경 문서 [backends/orca.md](backends/orca.md)).
 - **GitHub**(지휘 전제): 코드 저장소가 GitHub(회사 GitHub Enterprise 포함)이면 `gh`가 그 호스트에 로그인돼 있다(`gh auth status`).
 - **작업자 도구**(지휘 전제): 실행 환경 문서([SKILL.md](SKILL.md) "실행 환경")가 요구하는 명령과 `codex` 명령이 있다. 등급별 배치, 명세 점검, 맡기기 배치 가운데 `antigravity`가 있으면 `agy models`가 종료 코드 0으로 끝난다(명령이 있고 로그인돼 있다). 없으면 그 목록에서 건너뛴다는 것과, 쓰려면 `agy`를 설치하고 한 번 대화형으로 실행해 로그인하라는 것을 알린다. 지휘 전제로 막지는 않는다.
