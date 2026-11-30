@@ -96,6 +96,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | `/create-verification-skill` → `/vstack:create-verification-skill` | Claude Code의 플러그인 명령 접두사 |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 9, 25, 36 | `.cursor/skills/` → `.claude/skills/` | Claude Code 경로(pstack `docs/harness/claude-code.md` "Paths") |
 | 13 | "ask the user" → "ask the manager" | 작업자 계약 |
 | 30 | Evidence 끝에 "산출물 폴더를 호출하는 쪽이 정할 수 있게(인자나 환경 변수), 기본값을 명시. vstack 작업자는 명세의 증거 폴더를 넘긴다" | 생성되는 verify 스킬이 vstack 증거 폴더(evidence.md)에 쓸 수 있어야 한다 |
@@ -110,6 +111,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | "at most one PR" → "at most one branch", `/vstack:maintain-verification-skill` 추가 | 작업자는 PR을 만들지 않는다. Claude Code의 플러그인 명령 접두사 |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 6 뒤 | "vstack copy of pstack …"과 "the manager"가 누구인지 한 줄 | 다른 adapted 사본과 같다 |
 | 9, 25 | `/create-verification-skill` → vstack 사본 링크 | vstack 안의 실행 경로로 |
 | 15~16 | clean의 "No branch, no PR" → "No commits", changed의 "one PR ships" → 작업 브랜치의 커밋, 반영은 관리자가 정하고 push·PR을 하지 않는다 | 맡기기의 권한(작업 브랜치에서 커밋까지) |
@@ -130,6 +132,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 11 | "Use `/bro`'s voice, not its task" → "Use a plain voice"(뒤의 말투 설명은 그대로), 그리고 v-mode "답 쓰기"(맥락 먼저, 용어집, 고정 규칙 2의 표시)를 따른다는 문장 | `bro`는 vstack에 없다. v-mode의 답 규칙과 어긋나지 않게 |
 | 15 | 모으는 곳에 vstack의 맡기기 기록, 지휘 작업 상태, Orca 받은 편지함을 더함. 기록은 메인 저장소([main-repo.md](skills/v-mode/main-repo.md))에서 읽음 | 관리자가 작업자의 결과와 기록이 기다리는 것을 따라잡게. `/vstack:ketchup`을 홈 레포에서 바로 불러도 제품 저장소의 기록을 읽게 |
 | 37, 43 | `/visualize` 언급 → "a chart" | `visualize`는 vstack에 없다 |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
 ### `skills/benchmark-checklist/SKILL.md`(pstack 0.15.46, 처음 0.15.36, 7단계)
 
@@ -170,6 +173,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | description에 `/vstack:blast-radius` 추가 | Claude Code의 플러그인 명령 접두사 |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 6 뒤 | "vstack copy of pstack …" 한 줄 | 다른 adapted 사본과 같다 |
 | 11 | "Companion to `how` and `why` …" → 두 스킬의 이름 없이 "코드가 무엇을 하는지, 왜 그런 모양인지와는 다른 질문이다" | `how`·`why`는 vstack에 없다 |
 | 33 | "Pull the PR and its commits."(0.15.36은 "Use `why` step 2 to pull the PR and commits.") → 그 명령(`git log`, `gh pr view`)을 직접 적고, vstack 작업이면 대상이 `git diff <B>...<H>`라고 적음 | 원본은 명령을 적지 않는다. 0.15.36이 가리키던 `why`는 vstack에 없다. 0.15.36의 36줄 "Same rules as `why`."는 vstack이 지웠던 것을 0.15.46 원본도 지웠다 |

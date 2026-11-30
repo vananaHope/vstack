@@ -11,6 +11,7 @@ vstack 자체를 고치는 사람을 위한 문서다. vstack을 쓰는 방법�
 - 되돌리기 어려운 결정은 [docs/adr/](docs/adr/)에 ADR로 남긴다. 기존 ADR과 어긋나면 그 사실을 밝힌다.
 - 문서는 한국어 평서문으로 쓰고, 용어는 [GLOSSARY.md](GLOSSARY.md)의 말을 쓴다. _Avoid_로 표시된 동의어는 쓰지 않는다.
 - 원문 그대로 가져온 파일(`skills/principle-*` 등)은 고치지 않는다. 고쳐 쓴 사본을 바꾸면 [UPSTREAM.md](UPSTREAM.md)의 "고친 내용"에 기록한다. pstack에서 무언가 가져오기 전에 mattpocock-skills와 겹치는지 먼저 판정한다.
+- 실행 문서에 특정 관리자 도구의 기능(선택지 창, 서브에이전트, 플러그인 명령 표기)을 새로 쓰면 [manager-tools.md](skills/v-mode/manager-tools.md)에 세 도구의 방법을 함께 적는다([ADR 0018](docs/adr/0018-manager-tool-choice.md)).
 - 사용 안내([docs/guide/](docs/guide/))는 실행 문서를 줄여 옮긴 것이다. 실행 문서의 동작을 바꾸면 그 동작을 설명하는 안내 문서도 같은 PR에서 고친다.
 
 ## 구성
@@ -25,6 +26,8 @@ skills/v-mode/
   delegate*.md           한 단위의 일을 작업자에게 맡기는 절차와 명세 양식(구현, 검토)
   main-repo.md           메인 저장소와 관리자 작업 트리를 정하는 규칙
   subagents.md           바로·맡기기 갈래에서 서브에이전트를 쓰는 규칙
+  manager-tools.md       관리자 도구(Claude Code, Codex CLI, Antigravity CLI)마다 다른 것. 다른 실행 문서는 도구 이름 대신 이 파일을 가리킨다
+  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(link-skills가 링크하는 사용자 실행 스킬 일곱에 같은 파일)
 agents/explorer.md       읽기 전용 조사 에이전트 vstack:explorer(Sonnet, 읽기·검색 도구만)
 skills/principle-*/      pstack 원칙 24개(원문 그대로)
 skills/diagnosing-bugs/, skills/tdd/, skills/create-verification-skill/
@@ -54,6 +57,7 @@ scripts/
   import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번)
   collect-references.mjs 출처 참조 목록(reference-policy.md) 생성
   check-links.mjs        실행 경로의 링크 검사
+  link-skills.mjs        Codex·Antigravity 관리자용으로 사용자가 실행하는 스킬 여덟 개를 그 도구의 스킬 폴더에 링크(목록은 ENTRY)
 ```
 
 ## 검사
@@ -63,6 +67,7 @@ node scripts/check-links.mjs --stage <현재 단계> [--source pstack=<cursor/pl
 node scripts/collect-references.mjs --source pstack=<cursor/plugins> --check
 python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"   # 이미지 비교 스크립트의 테스트
 python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"     # Antigravity 한도 보고 읽기의 테스트
+node scripts/link-skills.mjs --tool codex --dest <임시 폴더>                      # 스킬 링크 만들기(--remove로 지운다)
 ```
 
 `check-links`가 잡는 것: 깨진 경로(`BROKEN`), vstack 파일을 표준이 아닌 인라인 경로로 가리킴(`NONSTANDARD`), vstack에 없는 스킬 이름(`SKILL`. 사용자가 직접 실행하는 다른 플러그인 명령은 `upstream.json`의 `user_commands`에 적은 것만 허용), 특정 런타임의 스킬 도구 문장(`TOOL`), `--source`를 주면 원본이 가리키던 파일의 누락(`NOT CARRIED`). 자세한 규칙은 [UPSTREAM.md](UPSTREAM.md)와 [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기". `check-links`는 `skills/` 아래만 본다. README, CONTRIBUTING, `docs/`의 링크는 고칠 때 직접 확인한다.

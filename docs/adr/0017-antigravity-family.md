@@ -18,3 +18,5 @@ status: accepted
 **Considered Options**: 기본 배치에 넣지 않고 설정에 적을 때만 쓰는 길(0.30.0의 첫 초안)과, 목록 끝에 대체 계열로만 두는 길도 있었다. 사용자가 Claude·Codex와 같은 주 계열을 골랐다. UI 구현은 그대로 Claude 고정이다. Gemini CLI를 쓰는 길도 있었다. 사용자가 쓰는 도구는 Antigravity CLI이고, Orca가 받는 에이전트도 `antigravity`다. Claude Code 서브에이전트로 Gemini를 쓰는 길은 없다. Claude Code의 Agent 도구는 Claude 모델만 받는다(0009). 그래서 Gemini는 작업자와, 관리자가 셸로 부르는 `agy -p`(명세 점검, 2차 의견)로만 쓴다.
 
 **돌려 보지 않았다.** Antigravity 작업자, 맡기기의 Antigravity 구현자·검토자, `agy -p`의 읽기 전용 실행(`--mode plan --sandbox`), Orca의 턴 관측, `agy_limit.py`의 실제 실행(붙여 받은 출력으로만 확인)은 아직 시범이 없다.
+
+**바뀐 사실(2026-11-30)**: [ADR 0018](0018-manager-tool-choice.md)로 Antigravity CLI가 관리자 도구도 맡을 수 있다. 위 "Gemini는 작업자와 `agy -p`로만 쓴다"는 Claude Code 관리자에만 맞는다. `agy -p` 명령은 바꾸지 않았다.

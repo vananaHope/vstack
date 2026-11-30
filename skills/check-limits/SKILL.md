@@ -9,7 +9,7 @@ description: Codex·Claude·Antigravity 사용 한도를 실제 사용률(창별
 
 ## 재기
 
-이 SKILL.md가 있는 폴더(`/vstack:check-limits`로 실행했으면 `Base directory for this skill`)의 `scripts/`에 있는 스크립트를 쓴다. 기본은 Codex와 Claude를 잰다. Antigravity는 `agy` 명령이 있을 때 함께 잰다. 사용자가 하나만 물었으면 그것만 잰다.
+이 SKILL.md가 있는 폴더(`/vstack:check-limits`로 실행했으면 `Base directory for this skill`, Codex·Antigravity 관리자면 이 SKILL.md의 실제 경로의 폴더)의 `scripts/`에 있는 스크립트를 쓴다. 기본은 Codex와 Claude를 잰다. Antigravity는 `agy` 명령이 있을 때 함께 잰다. 사용자가 하나만 물었으면 그것만 잰다.
 
 - **Codex**: `python -I <스킬 폴더>/scripts/codex_limit.py --json`
   - Codex 로그인 정보(`$CODEX_HOME/auth.json`, 없으면 `~/.codex/auth.json`)로 Codex의 `/status`가 쓰는 사용량 API를 읽는다. 사용량이 들지 않고 1초 안에 끝나므로 필요할 때마다 다시 잰다. 결과의 `source`가 `usage-api`다.

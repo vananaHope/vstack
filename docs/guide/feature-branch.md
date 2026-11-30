@@ -13,7 +13,7 @@
    - 병합 위치: 로컬
    ```
 
-2. 기본 브랜치에서 기능 worktree를 만들고 그 안에서 Claude Code를 연다.
+2. 기본 브랜치에서 기능 worktree를 만들고 그 안에서 관리자 도구(기본 Claude Code)를 연다.
 
    ```
    git worktree add ../myapp-feature-a -b feature-a main

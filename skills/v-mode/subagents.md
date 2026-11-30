@@ -1,6 +1,6 @@
 # 서브에이전트
 
-바로와 맡기기 갈래에서 Claude가 서브에이전트를 쓸 때의 규칙이다. 맡기기 구현 명세([delegate-spec.md](delegate-spec.md) "서브에이전트 규칙")와 v-mode "바로"가 이 파일을 가리킨다.
+바로와 맡기기 갈래에서 Claude가 서브에이전트를 쓸 때의 규칙이다. 맡기기 구현 명세([delegate-spec.md](delegate-spec.md) "서브에이전트 규칙")와 v-mode "바로"가 이 파일을 가리킨다. 관리자 도구가 Claude Code가 아니면 관리자는 서브에이전트를 쓰지 않고 직접 찾아 읽는다([manager-tools.md](manager-tools.md) "조사 서브에이전트").
 
 이 파일은 `<vstack>/skills/v-mode/subagents.md`다.
 

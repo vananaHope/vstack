@@ -30,11 +30,12 @@
 | 간단한 구현에서 뺄 영역 | 없음. 등급 기준만으로 정한다 | 아니오 |
 | 등급별 배치 | [tiers.md](../../skills/orchestrate-issues/tiers.md)의 기본 배치 | 아니오 |
 | Codex fast (선택) | [codex-fast.md](../../skills/orchestrate-issues/codex-fast.md)의 기본값 | 아니오 |
-| 명세 점검 (선택) | `claude`(관리자와 같은 모델) | 아니오 |
+| 명세 점검 (선택) | `claude`(Claude Code 관리자면 관리자와 같은 모델) | 아니오 |
 | 추가 완료 조건 | 없음 | 예 |
 | 실창 검사 (선택) | 실창 잠금을 명세에 넣지 않는다 | 예 |
 | 확인 자료 (선택) | 없음 | 예 |
 | 맡기기 배치 (선택) | 구현자 `claude:opus`, 검토자 `codex` → `antigravity` → `claude` | 예(맡기기만) |
+| 관리자 (선택) | `claude`(Claude Code). [manager-tools.md](manager-tools.md) | 예 |
 
 ## 병합 절 예시
 
@@ -53,6 +54,7 @@
 
 `/vstack:configure`는 저장한 뒤 다음을 점검해 항목마다 알린다. 고치는 일은 하지 않는다. "지휘 전제" 항목이 빠졌으면 지휘는 시작하지 않는다.
 
+- 이 대화가 설정의 관리자 도구에서 도는가. Codex·Antigravity면 스킬 링크가 vstack 저장소를 가리키는가.
 - Orca 안에서 실행 중인가(맡기기와 지휘 모두).
 - `gh`가 로그인돼 있는가(지휘 전제).
 - `claude`, `codex` 명령이 있는가(지휘 전제). `antigravity`를 쓰는 목록이 있으면 `agy`가 있고 로그인돼 있는가(없으면 건너뛴다고 알릴 뿐 막지 않는다).

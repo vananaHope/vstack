@@ -9,6 +9,7 @@ vstack을 쓰는 사람을 위한 문서다. 처음 쓰는 사람은 위에서�
 | [delegate.md](delegate.md) | 맡기기: 한 단위의 일을 작업자에게 넘기기 |
 | [orchestrate.md](orchestrate.md) | 지휘: 이슈 여러 개를 계약과 병합 관문으로 넘기기 |
 | [feature-branch.md](feature-branch.md) | 기능 브랜치에서 지휘하고 PR 하나로 기본 브랜치에 넣기 |
+| [manager-tools.md](manager-tools.md) | 관리자를 Claude Code, Codex CLI, Antigravity CLI 가운데 어디서 돌릴지 고르기 |
 | [settings.md](settings.md) | 프로젝트 설정의 절과 기본값 |
 | [troubleshooting.md](troubleshooting.md) | 설치와 첫 실행에서 막히는 곳 |
 | [migrate-from-agent-orchestra.md](migrate-from-agent-orchestra.md) | agent-orchestra를 쓰던 프로젝트에서 넘어오기 |

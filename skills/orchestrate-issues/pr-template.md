@@ -36,6 +36,8 @@
 
 <작업자가 설치하거나 업그레이드한 것. 없으면 이 절을 생략.>
 
-<작성 규칙이 서명 줄을 빼라고 하지 않으면:>
+<작성 규칙이 서명 줄을 빼라고 하지 않으면 관리자 도구의 서명 줄(아래는 Claude Code의 줄):>
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
+
+서명 줄은 관리자 도구마다 다르다([manager-tools.md](../v-mode/manager-tools.md) "PR 서명 줄").
