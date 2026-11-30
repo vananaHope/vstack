@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Links every skill folder under skills/ into another agent tool's skill folder, so that
+// Links the skills a user runs directly (ENTRY) into another agent tool's skill folder, so that
 // Codex CLI or Antigravity CLI can run vstack as the manager (skills/v-mode/manager-tools.md).
 // Claude Code installs vstack as a plugin and does not need this.
+// The other skills (principles, tdd, diagnosing-bugs, ...) are read by path from the real
+// vstack checkout. Linking them would let those tools invoke them on their own (no
+// disable-model-invocation there), fill the skill list budget, and clash with
+// mattpocock-skills names (tdd, diagnosing-bugs).
 //
 //   codex        -> ~/.agents/skills/<skill>
 //   antigravity  -> ~/.gemini/config/skills/<skill>
 //
-// Folder names stay the same because the skills link to each other by relative path.
+// Folder names stay the same. Relative links are resolved from the real path of each SKILL.md.
 // An existing entry that is not a link to the same folder is left alone and reported.
 // On Windows the links are directory junctions (no admin rights needed).
 //
@@ -44,10 +48,22 @@ dest ??= DEST[tool]();
 
 const root = realpathSync(join(dirname(fileURLToPath(import.meta.url)), '..'));
 const skillsDir = join(root, 'skills');
-const skills = readdirSync(skillsDir, { withFileTypes: true })
+// Skills a user runs by name. Keep in step with skills/v-mode/manager-tools.md "설치와 실행".
+const ENTRY = [
+  'v-mode', 'configure', 'orchestrate-issues', 'ketchup', 'check-limits',
+  'blast-radius', 'create-verification-skill', 'maintain-verification-skill',
+];
+const all = readdirSync(skillsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(skillsDir, d.name, 'SKILL.md')))
   .map((d) => d.name)
   .sort();
+const missing = ENTRY.filter((name) => !all.includes(name));
+if (missing.length) {
+  console.error(`entry skills not found under skills/: ${missing.join(', ')}`);
+  process.exit(2);
+}
+// --remove also clears links an older version made for the other skills.
+const skills = remove ? all : ENTRY;
 
 function pointsTo(path, target) {
   try {
@@ -87,7 +103,7 @@ for (const name of skills) {
 
 const verb = dryRun ? 'would be ' : '';
 console.log(
-  `${tool}: ${skills.length} skills, ${counts.linked} ${verb}linked, ${counts.kept} kept, ` +
+  `${tool}: ${skills.length} ${remove ? 'skills checked' : 'entry skills'}, ${counts.linked} ${verb}linked, ${counts.kept} kept, ` +
   `${counts.removed} ${verb}removed, ${counts.conflict} conflicts (${dest})`,
 );
 if (!remove && counts.conflict === 0) {

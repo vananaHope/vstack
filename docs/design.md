@@ -678,7 +678,7 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **확인한 것(문서, 2026-11-30).**
 - Antigravity CLI는 `<작업 공간>/.agents/skills/`, `~/.gemini/config/skills/`에서 스킬(`SKILL.md`, `name`·`description`)을 찾고, 스킬을 모델이 고르거나 `/<스킬>` 명령으로 실행한다. 플러그인(`agy plugin install <경로|GitHub URL>`)과 서브에이전트(`invoke_subagent`)도 있다. 선택지를 묻는 도구는 문서에 없다.
-- Codex CLI는 `.agents/skills/`(작업 폴더에서 저장소 뿌리까지)와 `$HOME/.agents/skills/`에서 스킬을 찾고 `$<스킬>`로 실행한다. 스킬 폴더의 `agents/openai.yaml`에 `policy.allow_implicit_invocation: false`를 두면 모델이 스스로 부르지 않는다. 서브에이전트가 있다. 플러그인 매니페스트와 선택지 도구는 문서에서 확인하지 못했다.
+- Codex CLI는 `.agents/skills/`(Codex를 실행한 폴더에서 저장소 뿌리까지)와 `$HOME/.agents/skills/`에서 스킬을 찾고 `$<스킬>`로 실행한다. 스킬 폴더의 `agents/openai.yaml`에 `policy.allow_implicit_invocation: false`를 두면 모델이 스스로 부르지 않는다. 서브에이전트가 있다. 플러그인 매니페스트와 선택지 도구는 문서에서 확인하지 못했다.
 - 두 도구 모두 실행 중임을 알리는 셸 변수를 문서에 두지 않았다. Claude Code는 `CLAUDECODE=1`이다.
 - `claude -p`는 `--permission-mode plan`, `--model`, `--effort`, `--output-format json`을 받는다(`claude --help`).
 
@@ -686,15 +686,15 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - `skills/v-mode/manager-tools.md`를 새로 두었다. 관리자 도구 셋(`claude`/`codex`/`antigravity`)마다 설치·실행 표기, 스킬 폴더와 `<vstack>`(Codex·Antigravity는 SKILL.md의 실제 경로 기준), 묻기(Claude Code는 창, 다른 도구는 번호 붙은 글), 조사 서브에이전트(Claude Code만), 새 세션에 묻기(`claude` 계열은 Claude Code 관리자면 서브에이전트, 다른 관리자면 `claude -p --permission-mode plan`), 관리자 계열, PR 서명 줄, 도구에 묶인 기능(아티팩트 이슈 저장소는 Claude Code만), Orca 안에서 열기를 적었다.
 - 프로젝트 설정에 "관리자 (선택)" 절(`관리자 도구`, 기본 `claude`)을 더했다. `setup.md` 2단계에 "관리자" 창(10)을, `configure`의 고칠 창 고르기에 "관리자·맡기기" 질문(관리자, 맡기기 배치)을 더했다. 전제 확인에 관리자 도구 항목(설정과 같은 도구인지, 스킬 링크, `claude` 명령)을 더했다.
 - v-mode 고르기 0과 지휘 "시작하기 전에": 설정의 관리자 도구와 다른 도구에서 실행되면 바로 갈래·따라잡기·`configure`만 하고 맡기기와 지휘는 시작하지도 이어 가지도 않는다.
-- `scripts/link-skills.mjs`: `skills/`의 스킬 폴더마다 Codex(`~/.agents/skills/`)나 Antigravity(`~/.gemini/config/skills/`)의 스킬 폴더에 링크(Windows는 정션)를 둔다. 이미 있는 다른 항목은 덮어쓰지 않고 알린다. `--dry-run`, `--remove`, `--dest`가 있다.
-- 입구 스킬 넷(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`)에 Codex용 `agents/openai.yaml`을 두었다. `ketchup`은 고쳐 쓴 사본이라 `UPSTREAM.md`에 적었다.
+- `scripts/link-skills.mjs`: 사용자가 이름으로 실행하는 스킬 여덟 개만 Codex(`~/.agents/skills/`)나 Antigravity(`~/.gemini/config/skills/`)의 스킬 폴더에 링크(Windows는 정션)로 둔다. 나머지 스킬은 실제 경로로 읽는다. 처음에는 35개를 모두 링크했는데, 독립 리뷰가 두 도구가 원칙 등을 스스로 부를 수 있고(암묵 실행을 끄는 설정이 없거나 입구 스킬에만 있음), Codex 스킬 목록 예산을 넘기고, mattpocock-skills와 이름(`tdd`, `diagnosing-bugs`)이 겹친다고 지적해 줄였다(PR 60 리뷰). 이미 있는 다른 항목은 덮어쓰지 않고 알린다. `--dry-run`, `--remove`, `--dest`가 있다.
+- 링크하는 스킬 가운데 사용자만 실행하는 일곱(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`, `blast-radius`, `create-verification-skill`, `maintain-verification-skill`)에 Codex용 `agents/openai.yaml`을 두었다. 고쳐 쓴 사본 넷은 `UPSTREAM.md`에 적었다.
 - `limits.md`: Claude 절약 모드 안의 관리자 쪽 동작(직접 diff 확인 중단, 검토 목록의 `관리자` 건너뜀, 5시간 창 소진 시 관리자 멈춤)을 "관리자 계열의 한도"로 떼었다. "둘 다 `exhausted`"는 관리자 계열 기준으로 고쳤다.
 - `tiers.md`: 검토 목록의 `관리자`는 관리자 계열, 2차 의견의 Claude는 manager-tools.md의 방법. `spec-check.md` "누구에게" 2도 같다. `pr-template.md`의 서명 줄, `trackers.md`의 아티팩트, `task-template.md`·`delegate.md`·`delegate-spec.md`의 "관리자(Claude)" 표기를 고쳤다.
 - 용어집에 "관리자 도구"를 더했다. ADR 0008·0017에 바뀐 사실을 적었다.
 
 **바꾸지 않은 것.** 작업자 쪽 전부(Orca로 띄우기, 계열, 기본 배치, `UI` 구현의 Claude 고정, 맡기기 배치), 계약(`vstack-contract@7`. 계약 파일은 관리자 도구를 말하지 않는다), Antigravity 계열의 `agy -p` 명령(명세 점검, 2차 의견, 한도). `agy -p`를 어떻게 할지는 따로 정한다(ADR 0018). Claude Code 플러그인 형식과 설치도 그대로다.
 
-**돌려 보지 않았다.** Codex·Antigravity 관리자로 하는 바로·맡기기·지휘, Orca가 그 관리자를 깨우는지, `claude -p --permission-mode plan`, `agents/openai.yaml`의 효과, Windows 정션. `link-skills.mjs`는 Linux 임시 폴더에 만들고(35개), 다시 돌려 그대로 두고, 지워 봤다.
+**돌려 보지 않았다.** Codex·Antigravity 관리자로 하는 바로·맡기기·지휘, Orca가 그 관리자를 깨우는지, `claude -p --permission-mode plan`, `agents/openai.yaml`의 효과, Windows 정션. `link-skills.mjs`는 Linux 임시 폴더에 만들고(8개), 다시 돌려 그대로 두고, 지워 봤다. Antigravity가 링크된 스킬 폴더를 따라가는지는 문서에 없어 사용자 컴퓨터에서 처음 확인한다.
 
 **ADR.** [ADR 0018](adr/0018-manager-tool-choice.md).
 

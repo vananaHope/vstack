@@ -27,7 +27,7 @@ skills/v-mode/
   main-repo.md           메인 저장소와 관리자 작업 트리를 정하는 규칙
   subagents.md           바로·맡기기 갈래에서 서브에이전트를 쓰는 규칙
   manager-tools.md       관리자 도구(Claude Code, Codex CLI, Antigravity CLI)마다 다른 것. 다른 실행 문서는 도구 이름 대신 이 파일을 가리킨다
-  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(입구 스킬 넷에 같은 파일)
+  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(link-skills가 링크하는 사용자 실행 스킬 일곱에 같은 파일)
 agents/explorer.md       읽기 전용 조사 에이전트 vstack:explorer(Sonnet, 읽기·검색 도구만)
 skills/principle-*/      pstack 원칙 24개(원문 그대로)
 skills/diagnosing-bugs/, skills/tdd/, skills/create-verification-skill/
@@ -57,7 +57,7 @@ scripts/
   import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번)
   collect-references.mjs 출처 참조 목록(reference-policy.md) 생성
   check-links.mjs        실행 경로의 링크 검사
-  link-skills.mjs        Codex·Antigravity 관리자용으로 skills/를 그 도구의 스킬 폴더에 링크
+  link-skills.mjs        Codex·Antigravity 관리자용으로 사용자가 실행하는 스킬 여덟 개를 그 도구의 스킬 폴더에 링크(목록은 ENTRY)
 ```
 
 ## 검사

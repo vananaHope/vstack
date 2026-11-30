@@ -27,7 +27,7 @@
 | v-mode 실행 | `/vstack:v-mode` | `$v-mode` | `/v-mode` |
 | 설정 | `/vstack:configure` | `$configure` | `/configure` |
 
-- `link-skills.mjs`는 `skills/`의 스킬 폴더마다 그 도구의 스킬 폴더에 심볼릭 링크(Windows는 디렉터리 정션)를 만든다. 이름이 같은 다른 스킬이 이미 있으면 덮어쓰지 않고 알린다. `--dry-run`으로 무엇을 만들지 먼저 본다. 저장소를 `git pull`하면 링크가 새 내용을 가리킨다.
+- `link-skills.mjs`는 사용자가 이름으로 실행하는 스킬 여덟 개(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`, `check-limits`, `blast-radius`, `create-verification-skill`, `maintain-verification-skill`)만 그 도구의 스킬 폴더에 심볼릭 링크(Windows는 디렉터리 정션)로 둔다. 나머지 스킬(원칙, `tdd`, `diagnosing-bugs` 등)은 실행 문서가 실제 경로로 읽으므로 링크하지 않는다. 링크하면 그 도구가 스스로 부를 수 있고, 스킬 목록 예산을 채우고, mattpocock-skills와 이름(`tdd`, `diagnosing-bugs`)이 겹친다. 이름이 같은 다른 스킬이 이미 있으면 덮어쓰지 않고 알린다. `--dry-run`으로 무엇을 만들지 먼저 본다. 저장소를 `git pull`하면 링크가 새 내용을 가리킨다.
 - mattpocock-skills(정렬 단계의 `grill-with-docs`, `to-spec`, `to-tickets`)는 Claude Code에서만 vstack과 함께 설치된다. 다른 도구에서는 그 도구의 스킬 폴더에 따로 둔다. 없으면 v-mode 지휘 1단계대로 사용자가 쓰는 다른 방법을 받는다.
 - 이 문서와 다른 실행 문서의 `/vstack:<스킬>`은 Claude Code의 표기다. 다른 도구에서는 위 표의 표기로 읽는다.
 
@@ -36,7 +36,7 @@
 실행 문서는 경로를 자기 파일 기준 상대 경로와 `<vstack>`(플러그인 뿌리)으로 적는다.
 
 - Claude Code: 스킬을 실행하면 받는 기본 디렉터리(`Base directory for this skill`)가 스킬 폴더다.
-- Codex, Antigravity: 스킬 폴더가 링크이므로, SKILL.md의 실제 경로(`realpath`)를 먼저 구한다. 그 폴더가 스킬 폴더이고, 상대 경로와 `<vstack>`은 실제 경로 기준이다. 링크된 자리 기준으로 `../..`를 따라가면 vstack 저장소가 아니다.
+- Codex, Antigravity: 스킬 폴더가 링크이므로, SKILL.md의 실제 경로(`realpath`)를 먼저 구한다. 그 폴더가 스킬 폴더이고, 상대 경로와 `<vstack>`은 실제 경로 기준이다. 링크된 자리 기준으로 `../..`를 따라가면 vstack 저장소가 아니고, 링크하지 않은 스킬도 그 자리에 없다.
 - 작업자 명세에는 실제 경로를 절대 경로로 쓴다. 작업자는 관리자 도구와 관계없이 그 파일을 읽는다.
 
 ## 사용자에게 묻기
@@ -82,7 +82,7 @@
 ## 도구에 묶인 기능
 
 - **아티팩트 이슈 저장소**([../orchestrate-issues/trackers.md](../orchestrate-issues/trackers.md) "아티팩트"): `Artifact`·`ArtifactData` 도구가 있는 Claude Code 관리자만 쓴다. 다른 관리자 도구에서 이 종류를 고른 설정을 만나면 지휘를 시작하지 않고 알린다.
-- **사용자만 실행하는 스킬**: Claude Code는 SKILL.md의 `disable-model-invocation: true`로 모델이 스스로 부르지 못하게 한다. Codex는 같은 뜻을 스킬 폴더 안 `agents` 폴더의 `openai.yaml`(`policy.allow_implicit_invocation: false`, 예: [agents/openai.yaml](agents/openai.yaml))로 받으므로, 입구 스킬(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`)에 그 파일을 둔다. Antigravity에는 같은 설정이 문서에 없다. 그래서 Antigravity에서는 설명에 "사용자가 실행"이 적힌 스킬을 사용자가 부르지 않았으면 따르지 않는다.
+- **사용자만 실행하는 스킬**: Claude Code는 SKILL.md의 `disable-model-invocation: true`로 모델이 스스로 부르지 못하게 한다. Codex는 같은 뜻을 스킬 폴더 안 `agents` 폴더의 `openai.yaml`(`policy.allow_implicit_invocation: false`, 예: [agents/openai.yaml](agents/openai.yaml))로 받으므로, 링크하는 스킬 가운데 `disable-model-invocation: true`인 일곱(`check-limits` 말고 모두)에 그 파일을 둔다. Antigravity에는 같은 설정이 문서에 없다. 그래서 Antigravity에서는 설명에 "사용자가 실행"이 적힌 스킬을 사용자가 부르지 않았으면 따르지 않는다.
 
 ## Orca 안에서 열기
 

@@ -10,7 +10,7 @@
 | Codex CLI | 아래 링크 설치(`--tool codex`) | `$v-mode` | `$configure` |
 | Antigravity CLI | 아래 링크 설치(`--tool antigravity`) | `/v-mode` | `/configure` |
 
-Codex와 Antigravity는 vstack 저장소를 받아 두고 스킬을 그 도구의 스킬 폴더에 링크한다.
+Codex와 Antigravity는 vstack 저장소를 받아 두고, 사용자가 이름으로 실행하는 스킬 여덟 개(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`, `check-limits`, `blast-radius`, `create-verification-skill`, `maintain-verification-skill`)를 그 도구의 스킬 폴더에 링크한다. 나머지 스킬은 그 여덟 개가 vstack 저장소에서 경로로 읽는다.
 
 ```
 git clone https://github.com/vananaHope/vstack ~/vstack
@@ -22,7 +22,8 @@ node ~/vstack/scripts/link-skills.mjs --tool antigravity       # ~/.gemini/confi
 - 링크라서 `git pull`하면 새 버전을 바로 쓴다. 지우려면 같은 명령에 `--remove`를 붙인다.
 - 같은 이름의 다른 스킬이 이미 있으면 덮어쓰지 않고 `CONFLICT`로 알린다. 그 스킬을 옮긴 뒤 다시 돌린다.
 - Windows는 링크 대신 디렉터리 정션을 만든다(관리자 권한이 필요 없다).
-- mattpocock-skills(정렬 단계)는 함께 링크되지 않는다. 그 도구에서 정렬 단계를 쓰려면 따로 둔다.
+- mattpocock-skills(정렬 단계)는 함께 링크되지 않는다. 그 도구에서 정렬 단계를 쓰려면 따로 둔다. vstack은 `tdd`, `diagnosing-bugs`를 링크하지 않으므로 이름이 겹치지 않는다.
+- Antigravity가 링크로 놓인 스킬 폴더를 따라가는지는 문서에 없다. 스킬이 보이지 않으면 [troubleshooting.md](troubleshooting.md)를 본다.
 
 ## 관리자 도구 정하기
 

@@ -8,7 +8,7 @@ status: accepted
 
 도구마다 다른 것은 `skills/v-mode/manager-tools.md` 한 파일에 모은다: 설치와 실행 표기, 스킬 폴더와 `<vstack>`을 구하는 법, 사용자에게 묻는 법, 조사 서브에이전트, 맥락 없는 새 세션에 묻는 법(`claude` 계열), 관리자 계열, PR 서명 줄, 도구에 묶인 기능. 다른 실행 문서는 이 파일을 가리킨다. 새 도구를 더할 때는 이 파일의 열을 하나 늘린다.
 
-- **설치**: Claude Code는 플러그인 그대로다. Codex와 Antigravity는 저장소를 받아 `scripts/link-skills.mjs --tool <도구>`로 스킬 폴더마다 그 도구의 스킬 폴더(`~/.agents/skills/`, `~/.gemini/config/skills/`)에 링크를 둔다. 스킬끼리 상대 경로로 가리키므로 폴더 이름은 그대로 두고, 경로는 SKILL.md의 실제 경로 기준으로 읽는다. 두 도구의 플러그인 형식(`agy plugin install`, Codex 플러그인)은 쓰지 않았다. 매니페스트 형식을 문서로 다 확인하지 못했고, 링크는 두 도구가 문서로 밝힌 스킬 위치만 쓴다.
+- **설치**: Claude Code는 플러그인 그대로다. Codex와 Antigravity는 저장소를 받아 `scripts/link-skills.mjs --tool <도구>`로 사용자가 이름으로 실행하는 스킬 여덟 개만 그 도구의 스킬 폴더(`~/.agents/skills/`, `~/.gemini/config/skills/`)에 링크한다. 나머지 스킬은 SKILL.md의 실제 경로 기준 상대 경로로 읽는다. 모두 링크하면 두 도구가 원칙 등을 스스로 부를 수 있고 mattpocock-skills와 이름이 겹친다. 두 도구의 플러그인 형식(`agy plugin install`, Codex 플러그인)은 쓰지 않았다. 매니페스트 형식을 문서로 다 확인하지 못했고, 링크는 두 도구가 문서로 밝힌 스킬 위치만 쓴다.
 - **설정과 다른 도구에서 실행되면** 바로 갈래, 따라잡기, `configure`만 한다. 맡기기와 지휘는 시작하지도 이어 가지도 않는다. 관리자 계열이 한도 판정과 검토 계열 판정의 기준이고, 같은 기록을 두 도구가 번갈아 관리하지 않게 하려는 것이다.
 - **관리자 계열**: 검토 목록의 `관리자`와 관리자 자신의 한도는 관리자 도구의 계열로 본다. 관리자 한도에 따른 동작은 Claude 절약 모드에서 떼어 `limits.md` "관리자 계열의 한도"로 옮겼다.
 - **묻기**: 선택지 창(`AskUserQuestion`)은 Claude Code에만 있다. 다른 도구는 같은 질문과 선택지를 번호 붙은 글로 묻는다.
@@ -30,4 +30,4 @@ status: accepted
 - 도구마다 실행 문서를 따로 두는 길. 같은 절차가 세 벌이 되어 어긋난다. 차이만 한 파일에 모았다.
 - 각 도구의 플러그인 형식으로 설치하는 길. 매니페스트를 확인하지 못했고 세 벌의 매니페스트 버전을 맞춰야 한다.
 
-**돌려 보지 않았다.** Codex·Antigravity 관리자로 하는 맡기기와 지휘 전부, Orca가 그 관리자를 깨우는지, `claude -p --permission-mode plan`의 읽기 전용 동작, Codex의 `agents/openai.yaml`이 암묵 실행을 막는지, Windows에서 `link-skills.mjs`의 정션. `link-skills.mjs`는 Linux의 임시 폴더로만 만들고 지워 봤다.
+**돌려 보지 않았다.** Codex·Antigravity 관리자로 하는 맡기기와 지휘 전부, Orca가 그 관리자를 깨우는지, `claude -p --permission-mode plan`의 읽기 전용 동작, Codex의 `agents/openai.yaml`이 암묵 실행을 막는지, Windows에서 `link-skills.mjs`의 정션, Antigravity가 링크된 스킬 폴더를 따라가는지(안 따라가면 복사 방식을 더한다). `link-skills.mjs`는 Linux의 임시 폴더로만 만들고 지워 봤다.
