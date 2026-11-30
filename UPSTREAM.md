@@ -23,6 +23,8 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | `extracted` | 원문의 일부만 떼어 새 파일로 만든다. 원본이 가리키던 파일 가운데 가져오지 않는 것은 `dropped`에 적는다 |
 | `moved` | vstack이 이어받아 소유한다. 원본 저장소는 아카이브한다. 원본과 대조하지 않으므로 closure 검사 대상이 아니다 |
 
+**가져온 스킬 폴더의 `agents/openai.yaml`.** 0.31.0·0.32.0부터 SKILL.md에 `disable-model-invocation: true`가 있는 스킬 폴더(verbatim 원칙 24개와 adapted 사본 포함)에 Codex용 `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 vstack이 더해 둔다. 원본에 없는 새 파일이고 원문 SKILL.md는 고치지 않는다. `import.mjs`는 원본 파일만 덮으므로 갱신해도 남는다. 새 스킬을 가져오면 `node scripts/check-manifests.mjs`가 빠진 파일을 알려 준다([ADR 0019](docs/adr/0019-one-plugin-three-tools.md)).
+
 **pstack에서 가져오기 전에 mattpocock-skills와 겹치는지 본다.** vstack은 mattpocock-skills를 의존성으로 함께 설치한다. 같은 역할의 스킬이 두 벌 생기면 무엇을 써야 할지 헷갈리고, pstack 사본은 원본이 바뀔 때마다 다시 맞춰야 한다. 그래서 pstack에서 가져오는 것(스킬, 플레이북을 바탕으로 만드는 레시피)마다 먼저 한다.
 
 1. 설치된 mattpocock-skills의 스킬 목록에서 역할이 맞닿는 것을 고른다.

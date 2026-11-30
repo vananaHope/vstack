@@ -25,7 +25,7 @@ disable-model-invocation: true
 - **관리자 도구**: 이 대화를 돌리는 도구가 프로젝트 설정 "관리자" 절(없으면 `claude`)과 같은지 본다. 다르면 지휘를 시작하지 않고 [manager-tools.md](../v-mode/manager-tools.md) "설정과 다른 도구에서 실행됐을 때"대로 알린다. 묻는 방법, 서브에이전트, PR 서명 줄도 그 파일을 따른다.
 - **한도**: [check-limits](../check-limits/SKILL.md)를 읽고 그 방법으로 Codex와 Claude를 잰다. `agy`가 있거나 관리자 도구가 Antigravity면 Antigravity도 잰다. 다시 재는 때와 판정별 모드는 [limits.md](limits.md)에 있다.
 - **이슈 저장소**: 이슈를 고르고 읽고 표시하고 닫는 방법은 [trackers.md](trackers.md)의 이 프로젝트 종류 절을 따른다. 이 문서에서 "이슈에 댓글", "이슈를 닫는다"는 그 방법으로 한다.
-- **스킬 폴더**: 사용자가 `/vstack:orchestrate-issues`로 실행했으면 그때 받은 기본 디렉터리(`Base directory for this skill`), 이 파일을 경로로 읽어 따르는 중이면 이 SKILL.md가 있는 폴더다. Codex·Antigravity 관리자면 이 SKILL.md의 실제 경로(링크를 따라간 경로)의 폴더다([manager-tools.md](../v-mode/manager-tools.md) "스킬 폴더와 `<vstack>`"). 플러그인 버전이 바뀌면 경로도 바뀌므로, 명세에는 매번 지금 경로를 절대 경로로 쓴다.
+- **스킬 폴더**: 사용자가 `/vstack:orchestrate-issues`로 실행했으면 그때 받은 기본 디렉터리(`Base directory for this skill`), 이 파일을 경로로 읽어 따르는 중이면 이 SKILL.md가 있는 폴더다. Codex·Antigravity 관리자면 플러그인 폴더 안의 이 폴더다([manager-tools.md](../v-mode/manager-tools.md) "스킬 폴더와 `<vstack>`"). 플러그인 버전이 바뀌면 경로도 바뀌므로, 명세에는 매번 지금 경로를 절대 경로로 쓴다.
 - **실창 잠금**: 프로젝트 설정에 "실창 검사" 절이 있으면 `python -I <스킬 폴더>/scripts/desktop_lock.py install`로 잠금 스크립트를 고정 경로에 둔다([desktop.md](desktop.md) "고정 경로").
 - **기준 브랜치**: 이 문서와 양식의 `main`은 이 지휘의 기준 브랜치다(`origin/main`은 `origin/<기준 브랜치>`). 작업 worktree를 거기서 만들고, 이슈를 거기로 병합하고(병합 위치가 `원격`이면 PR로), 병합 관문의 `B`도 거기서 읽는다. 정하는 방법은 아래 "기준 브랜치"다.
 - **실행 환경**: 작업자를 띄우고 기다리고 정리하는 명령은 이 문서에 없다. 아래 동작마다 실행 환경 문서의 같은 이름 절을 따른다. 이 문서에서 **굵게** 쓴 동작 이름(**띄우기**, **기다리기** 등)이 그 절이다. 실행 환경은 Orca 하나다: [backends/orca.md](backends/orca.md). Orca가 아니면 지휘를 시작하지 않고 그렇게 알린다(ADR 0004).

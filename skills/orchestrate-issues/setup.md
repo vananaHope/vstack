@@ -86,7 +86,7 @@
    - 둘 다 기본값이면 절을 쓰지 않는다. 표기는 `check_tiers.py`로 본다.
 9. **작성 규칙**: 메시지 언어(최근 커밋 메시지·PR에서 찾은 언어를 추천), PR 서명 줄(관리자 도구의 줄, 예: "🤖 Generated with Claude Code")을 넣을지. `AGENTS.md`에 이미 정해져 있으면 이 창은 건너뛴다.
 10. **관리자**([manager-tools.md](../v-mode/manager-tools.md)): 질문 1개. 맡기기와 지휘를 어느 도구에서 관리할지 묻는다. 선택지는 "Claude Code (`claude`)", "Codex (`codex`)", "Antigravity CLI (`antigravity`)"이고, 지금 이 설정을 돌리는 도구에 "(추천)"을 붙인다. 설명에 "고른 도구에서 v-mode를 실행해야 맡기기와 지휘가 돈다. 다른 도구에서는 바로 갈래만 한다"를 적는다.
-   - Claude Code가 아닌 도구를 고르면 설명에 그 도구의 설치 명령(`node <vstack>/scripts/link-skills.mjs --tool <값>`)과 v-mode 실행 표기를 적는다.
+   - Claude Code가 아닌 도구를 고르면 설명에 그 도구의 플러그인 설치 명령과 v-mode 실행 표기를 적는다([manager-tools.md](../v-mode/manager-tools.md) "설치와 실행").
    - 처음 만들 때는 이 창을 1(기본)과 같은 창에 넣는다(질문이 4개를 넘으면 다음 창으로). `claude`를 고르면 절을 쓰지 않는다.
 
 아티팩트는 URL을 받은 뒤 `Artifact` `read`와 `ArtifactData` `list`로 컬렉션·필드를 보고(권한 확인은 [trackers.md](trackers.md) "아티팩트"), 필드 대응과 상태 값을 한 창 더 띄워 확인한다. 데이터베이스가 없거나 편집 권한이 없으면 그 사실을 알리고 읽기 전용으로 할지 같은 창에서 묻는다. 로컬 md도 파일 몇 개를 열어 본 뒤 같은 식으로 확인하고, 파일이 Git에서 제외됐는지 `git check-ignore`로 본다([trackers.md](trackers.md) "로컬 md").
@@ -211,7 +211,7 @@ Settings for the vstack plugin (delegation and the `orchestrate-issues` skill). 
 
 **지휘의 첫 실행으로 들어왔으면**([SKILL.md](SKILL.md) "가장 먼저") 아래에서 "지휘 전제"라고 적은 항목이 모두 갖춰진 뒤에 원래 요청한 지휘를 시작한다. 빠졌으면 알리고 기다린다. 나머지 항목과, `configure`로 들어왔거나 점검만 요청받은 경우는 알리기만 한다.
 
-- **관리자 도구**: 이 대화가 "관리자" 절(없으면 `claude`)의 도구에서 돈다. 다르면 그 도구에서 v-mode를 실행하라고 알린다([manager-tools.md](../v-mode/manager-tools.md) "설정과 다른 도구에서 실행됐을 때"). Codex·Antigravity면 그 도구의 스킬 폴더(`~/.agents/skills/v-mode`, `~/.gemini/config/skills/v-mode`)가 vstack 저장소를 가리키는지 보고, 아니면 `link-skills.mjs` 설치를 안내한다. 명세 점검이나 2차 의견에 `claude`가 있고 관리자 도구가 Claude Code가 아니면 `claude` 명령이 있는지 본다.
+- **관리자 도구**: 이 대화가 "관리자" 절(없으면 `claude`)의 도구에서 돈다. 다르면 그 도구에서 v-mode를 실행하라고 알린다([manager-tools.md](../v-mode/manager-tools.md) "설정과 다른 도구에서 실행됐을 때"). Codex·Antigravity면 그 도구에 vstack 플러그인이 설치돼 있고 버전이 이 스킬과 같은지 본다(이 대화가 그 플러그인에서 스킬을 읽었으면 갖춤). 명세 점검이나 2차 의견에 `claude`가 있고 관리자 도구가 Claude Code가 아니면 `claude` 명령이 있는지 본다.
 - **Orca**: `orca orchestration run-current`가 답한다(Orca 안에서 실행 중). 맡기기와 지휘 모두 Orca가 있어야 한다(명령은 실행 환경 문서 [backends/orca.md](backends/orca.md)).
 - **GitHub**(지휘 전제): 코드 저장소가 GitHub(회사 GitHub Enterprise 포함)이면 `gh`가 그 호스트에 로그인돼 있다(`gh auth status`).
 - **작업자 도구**(지휘 전제): 실행 환경 문서([SKILL.md](SKILL.md) "실행 환경")가 요구하는 명령과 `codex` 명령이 있다. 등급별 배치, 명세 점검, 맡기기 배치 가운데 `antigravity`가 있으면 `agy models`가 종료 코드 0으로 끝난다(명령이 있고 로그인돼 있다). 없으면 그 목록에서 건너뛴다는 것과, 쓰려면 `agy`를 설치하고 한 번 대화형으로 실행해 로그인하라는 것을 알린다. 지휘 전제로 막지는 않는다.

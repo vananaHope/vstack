@@ -38,7 +38,7 @@ pstack의 구조(라우터 → 레시피 → 원칙)를 가져와 **v-mode**를 
 | agent-orchestra | **vstack으로 옮겨서 고쳤다.** [ADR 0001](adr/0001-move-agent-orchestra-into-vstack.md)의 세 조건이 모두 맞아 은퇴시켰다: 플러그인을 지우고 원래 저장소를 아카이브한다(16절). vstack이 지휘를 소유한다 | 3판에서 바뀜, 2026-11-14 기준 정함, 2026-11-14 은퇴 |
 | 기존 플러그인 | 지운다. [ADR 0001](adr/0001-move-agent-orchestra-into-vstack.md)의 세 조건이 모두 맞았다(16절). 되돌릴 길(계약의 "명시적 이행")은 `vstack-contract@4`에서 뺐다. 옛 경로 이름은 그대로 둔다([ADR 0007](adr/0007-keep-agent-orchestra-legacy-paths.md)) | 합의(2판), 2026-11-14 ADR 0001로 바뀜, 2026-11-14 지움 |
 | 지원 런타임 | **Orca만** 쓴다. Orca가 없으면 맡기기와 지휘를 하지 않는다. 옮겨 왔던 herdr 실행 환경은 0.20.1에서 지웠다(16절, [ADR 0004](adr/0004-orca-only.md)) | 3판에서 추가, 2026-11-13 Orca 필수, 2026-11-14 herdr 뺌 |
-| 실행 도구 | v-mode는 프로젝트 설정 "관리자" 절이 고른 관리자 도구(Claude Code 기본, Codex CLI, Antigravity CLI)에서 돈다. 도구마다 다른 것은 `skills/v-mode/manager-tools.md`에 모은다(28절, [ADR 0018](adr/0018-manager-tool-choice.md)). omp에서 돌리는 길(v-mode "실행 도구" 절)은 2026-11-10에 넣었다가 2026-11-13에 뺐다(13절, [ADR 0008](adr/0008-no-omp.md)) | 2026-11-13 바뀜, 2026-11-30 세 도구 |
+| 실행 도구 | v-mode는 프로젝트 설정 "관리자" 절이 고른 관리자 도구(Claude Code 기본, Codex CLI, Antigravity CLI)에서 돈다. 도구마다 다른 것은 `skills/v-mode/manager-tools.md`에 모은다(28절, [ADR 0018](adr/0018-manager-tool-choice.md)). 세 도구 모두 같은 저장소를 플러그인으로 설치한다(29절, [ADR 0019](adr/0019-one-plugin-three-tools.md)). omp에서 돌리는 길(v-mode "실행 도구" 절)은 2026-11-10에 넣었다가 2026-11-13에 뺐다(13절, [ADR 0008](adr/0008-no-omp.md)) | 2026-11-13 바뀜, 2026-11-30 세 도구, 같은 날 세 도구 플러그인 |
 | 맡기기 | 관리자가 티켓으로 나누지 않는 한 단위의 일을 작업자에게 맡긴다: Claude 구현자가 새 worktree에서 구현하고, Codex 검토자가 검토하고, 관리자가 마지막에 확인한다(계약 밖). 레시피가 있든 없든 맡기고, 관리자는 바로 갈래 말고는 제품 코드를 쓰지 않는다(14절). 정본 `skills/v-mode/delegate.md`, 13·14절. omp 작업자에게 맡기던 앞선 구조는 12절. [ADR 0009](adr/0009-cross-family-review-via-orca-codex.md), [0010](adr/0010-manager-writes-no-product-code.md), [0011](adr/0011-delegation-and-orchestration-boundary.md) | `bug-fix` 정상 경로 1회(2026-11-13, [pilot-delegate.md](pilot-delegate.md)), `refactoring`과 레시피 없는 일을 함께 맡김 1회, `ui-polish` 1회(2026-11-14, [manager-only-plan.md](manager-only-plan.md) "진행 기록"). omp 구조로는 `bug-fix` 2회·`feature` 1회 |
 
 ### 판정 이력
@@ -698,6 +698,26 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **ADR.** [ADR 0018](adr/0018-manager-tool-choice.md).
 
+## 29. 한 저장소를 세 도구의 플러그인으로(2026-11-30, ADR 0019)
+
+**까닭.** 0.31.0은 Codex와 Antigravity에 플러그인 형식을 쓰지 않고 스킬 여덟 개를 링크했다(28절). 사용자가 Codex·Antigravity도 플러그인 설치로 가고, 플러그인 자체를 범용으로 구성해 세 도구 어디에 설치해도 같게 동작하게 하라고 정했다. 사용자는 예전에 이 Claude Code 플러그인에서 Codex에 맞지 않는 설명만 고쳐 Codex에 설치해 쓴 적이 있다.
+
+**확인한 것(문서, 2026-11-30).**
+- Codex: 이식 가능한 매니페스트는 뿌리의 `plugin.json`(이름, 버전, 설명 등), 스킬은 뿌리의 `skills/`에서 찾는다. 마켓플레이스는 `codex plugin marketplace add <owner/repo>`로 더하고, `.agents/plugins/marketplace.json`과 예전 형식과 호환되는 `.claude-plugin/marketplace.json`을 읽는다. Claude 형식 매니페스트도 받는다. 플러그인 이름이 스킬의 이름공간이다. 플러그인 의존성은 문서에 없다.
+- Antigravity: 매니페스트는 `<플러그인 뿌리>/plugin.json`(또는 우선하는 `.antigravity-plugin/plugin.json`), 필드는 `name`, `displayName`, `description`, `version`, `skills` 등이고 그 밖의 필드는 받지 않는다. `agy plugin install https://github.com/<owner>/<repo>`로 저장소를 받아 설치한다. 스킬 frontmatter의 `disable-model-invocation: true`를 따른다. 뿌리의 `AGENTS.md`와 `.mcp.json`은 무시한다. 갱신 명령과 플러그인 의존성은 문서에 없다.
+
+**바꾼 것(0.32.0).**
+- 뿌리에 `plugin.json`을 두었다. Codex와 Antigravity가 함께 읽는다. 두 도구가 모두 받는 필드만 쓴다.
+- `scripts/check-manifests.mjs`: 뿌리 `plugin.json`이 `.claude-plugin/plugin.json`(정본)과 이름·버전·설명이 같은지, `disable-model-invocation: true`인 스킬마다 Codex용 `agents/openai.yaml`이 있는지 본다. `--write`로 뿌리 `plugin.json`을 다시 쓴다.
+- `agents/openai.yaml`을 34개 스킬 모두에 두었다(0.31.0은 일곱). 원칙과 `tdd`, `diagnosing-bugs`, `benchmark-checklist`에도 더했다. SKILL.md는 고치지 않았다.
+- `scripts/link-skills.mjs`를 지웠다. `manager-tools.md` "설치와 실행"·"스킬 폴더와 `<vstack>`", `setup.md`(관리자 창, 전제 확인), 사용 안내와 README, CONTRIBUTING을 플러그인 설치로 고쳤다. 실제 경로로 바꿔 읽는 규칙을 뺐다.
+
+**바꾸지 않은 것.** Claude Code 플러그인과 마켓플레이스 파일, 관리자 도구를 설정으로 고르는 것(28절), 계약(`vstack-contract@7`), `agy -p` 명령.
+
+**돌려 보지 않았다.** Codex와 Antigravity에 플러그인으로 설치하는 것, Codex가 `.claude-plugin/marketplace.json`을 받는지(사용자는 예전에 이 길로 설치했다), 플러그인 스킬의 `agents/openai.yaml` 효과, Antigravity가 `agents/explorer.md`(Claude Code 형식)를 어떻게 다루는지, 이름공간 표기.
+
+**ADR.** [ADR 0019](adr/0019-one-plugin-three-tools.md).
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -782,3 +802,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 셋째 계열 Antigravity(플러그인 0.30.0, 27절, ADR 0017, 계약 `vstack-contract@7`): 작업자 계열에 `antigravity`(Antigravity CLI로 Gemini 모델)를 더했다. 기본 배치의 구현 목록 Claude 앞·검토 목록 Codex 뒤에 두고 `agy`가 없으면 건너뛴다. Orca `--agent antigravity`로 띄우고, 명세 점검·2차 의견은 `agy -p --mode plan --sandbox`, 한도는 `agy_limit.py`가 `agy -p /usage`로 잰다. 맡기기의 구현자·검토자를 "맡기기 배치"로 고른다(기본 Claude 구현자, Codex 검토자).
 - Antigravity 한도 보고의 두 형식(플러그인 0.30.1, 27절 끝): `agy_limit.py`가 탭 구분·ISO UTC 시각 보고도 읽는다. 테스트를 더했다. 계약은 그대로다(`vstack-contract@7`).
 - 관리자 도구를 고른다(플러그인 0.31.0, 28절, ADR 0018): 관리자 대화를 Claude Code(기본), Codex CLI, Antigravity CLI 가운데 프로젝트 설정 "관리자" 절로 고른다. 도구마다 다른 것(설치·실행 표기, 스킬 폴더, 묻기, 서브에이전트, 새 세션 묻기, 관리자 계열, PR 서명 줄)은 `manager-tools.md`에 모았고, Codex·Antigravity는 `link-skills.mjs`로 스킬을 링크한다. 설정과 다른 도구에서는 맡기기와 지휘를 하지 않는다. 관리자 한도 규칙을 관리자 계열 기준으로 고쳤다. 계약은 그대로다(`vstack-contract@7`).
+- 한 저장소를 세 도구의 플러그인으로(플러그인 0.32.0, 29절, ADR 0019): Codex와 Antigravity에도 같은 저장소를 플러그인으로 설치한다. 뿌리 `plugin.json`을 두 도구가 함께 읽고, 버전은 `.claude-plugin/plugin.json`에서 `check-manifests.mjs`로 맞춘다. 스스로 부르지 않을 스킬 34개 모두에 Codex용 `agents/openai.yaml`을 두었다. `link-skills.mjs`를 지웠다. 계약은 그대로다(`vstack-contract@7`).

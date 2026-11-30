@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # v-mode
 
-이 파일은 `<vstack>/skills/v-mode/SKILL.md`이고, `<vstack>`은 이 파일 기준 `../..`다. 아래 경로는 이 파일 기준 상대 경로다. 작업자 명세에 넣을 때는 절대 경로로 바꾼다. 스킬 폴더가 링크로 놓였으면(Codex, Antigravity) 이 파일의 실제 경로가 기준이다.
+이 파일은 `<vstack>/skills/v-mode/SKILL.md`이고, `<vstack>`은 이 파일 기준 `../..`다. 아래 경로는 이 파일 기준 상대 경로다. 작업자 명세에 넣을 때는 절대 경로로 바꾼다.
 
 관리자 도구(이 대화를 돌리는 도구)마다 다른 것(설치와 실행 표기, 묻는 방법, 서브에이전트, 새 세션에 묻기, PR 서명 줄)은 [manager-tools.md](manager-tools.md)에 있다. 이 파일과 다른 실행 문서의 `/vstack:<스킬>`, "창", 서브에이전트는 그 파일대로 읽는다.
 
