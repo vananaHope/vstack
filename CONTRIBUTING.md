@@ -28,7 +28,7 @@ skills/v-mode/
   main-repo.md           메인 저장소와 관리자 작업 트리를 정하는 규칙
   subagents.md           바로·맡기기 갈래에서 서브에이전트를 쓰는 규칙
   manager-tools.md       관리자 도구(Claude Code, Codex CLI, Antigravity CLI)마다 다른 것. 다른 실행 문서는 도구 이름 대신 이 파일을 가리킨다
-  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(사용자만 실행하는 스킬 34개에 같은 파일)
+  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(사용자만 실행하는 스킬 35개에 같은 파일)
 agents/explorer.md       읽기 전용 조사 에이전트 vstack:explorer(Sonnet, 읽기·검색 도구만)
 skills/principle-*/      pstack 원칙 24개(원문 그대로)
 skills/diagnosing-bugs/, skills/tdd/, skills/create-verification-skill/
@@ -40,6 +40,9 @@ skills/maintain-verification-skill/
                          검증 스킬과 기능 지도가 앱과 맞는지 점검하는 스킬(pstack에서 고쳐 쓴 사본. 맡기기의 구현자가 경로로 읽음)
 skills/blast-radius/     변경이 다른 곳에서 깨뜨릴 것을 찾아 실행으로 증명하는 스킬
                          (pstack에서 고쳐 쓴 사본. 검토 명세와 v-mode가 경로로 읽음)
+skills/no-comments/      코드 주석을 정리하는 스킬(pstack에서 고쳐 쓴 사본. 맡기기의 구현자가 경로로 읽음)
+                         comment-sicko.md는 주석을 판정하는 규칙(pstack 에이전트 정의에서 고쳐 쓴 사본),
+                         review-check.md는 검토자가 그 규칙을 쓰는 법(vstack이 씀. 맡기기와 지휘의 검토 명세가 가리킴)
 skills/orchestrate-issues/, skills/check-limits/, skills/configure/
                          지휘, 한도 확인, 프로젝트 설정 스킬(agent-orchestra에서 옮겨 와 vstack이 소유. v-mode가 경로로 읽음.
                          프로젝트 설정은 맡기기와 지휘가 함께 읽는다)

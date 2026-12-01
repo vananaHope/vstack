@@ -299,6 +299,20 @@
       "from": "skills/ketchup",
       "to": "skills/ketchup",
       "mode": "adapted"
+    },
+    {
+      "stage": 7,
+      "source": "pstack",
+      "from": "skills/no-comments",
+      "to": "skills/no-comments",
+      "mode": "adapted"
+    },
+    {
+      "stage": 7,
+      "source": "pstack",
+      "from": "agents/comment-sicko.md",
+      "to": "skills/no-comments/comment-sicko.md",
+      "mode": "adapted"
     }
   ],
   "own": [
@@ -369,6 +383,10 @@
     {
       "stage": 7,
       "to": "skills/v-mode/recipes/perf.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/no-comments/review-check.md"
     }
   ],
   "runtime_commands": {
