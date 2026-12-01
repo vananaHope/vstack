@@ -756,6 +756,39 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **돌려 보지 않았다.** `여유 균형`으로 하는 지휘와 맡기기, 맡기기의 구현자 목록, 실제 `agy -p /usage`와 보관(이 저장소에는 `agy`가 없어 저장한 보고와 가짜 실행으로만 시험했다), 설정 창의 새 질문.
 
+## 32. 맡기기의 Antigravity 구현자는 swarm으로(2026-12-01, ADR 0020)
+
+**까닭.** 사용자가 맡기기에서 구현자가 Antigravity일 때 Antigravity의 `/swarm`으로 병렬로 구현하게 하자고 했다. v-mode가 지휘와 맡기기 가운데 하나를 고르므로 맡기기 갈래에서만 하고, swarm은 서브에이전트를 쓰는 것과 비슷한 기능이라는 것이 사용자의 설명이다. 0.33.0까지 맡기기의 구현자는 계열과 관계없이 코드를 혼자 썼고, 서브에이전트는 읽기 전용 조사(`vstack:explorer`)뿐이었다. Antigravity에는 `vstack:explorer`가 없어 Antigravity 구현자는 사실상 혼자 일했다.
+
+**확인한 것(Antigravity 문서, 2026-12-01).**
+- `/swarm <일>`은 대화형 세션의 슬래시 명령이다(앱과 CLI, 모든 플랜, preview). 지금 대화가 조정자가 되어 이름 붙은 구성원을 더하고, 구성원 둘에서 넷마다 `@verifier`와, `@monitor` 하나를 더한다. 구성원은 빈 맥락의 새 대화에서 같은 모델로 돌고 공유 게시판으로 말한다.
+- 구성원은 기본으로 조정자의 작업 폴더를 함께 쓴다. 조정자가 구성원마다 작업 사본을 줄 수도 있다. 사본이 놓이는 곳과 합치는 방법은 문서에 없다.
+- 한 대화보다 사용량을 훨씬 빨리 쓴다. 한도가 차면 구성원이 멈추고, 한도가 돌아와도 스스로 다시 시작하지 않는다.
+- 구성원의 도구 승인은 게시판의 단축키로 한다(`Alt+J`, `Ctrl+K`).
+- `agy swarm` 같은 하위 명령이나 플래그는 없다. 헤드리스 문서는 `agy -p`의 슬래시 명령으로 `/model`과 `/usage`만 다룬다.
+- Orca 쪽: Orca는 작업자의 입력란에 자기 머리말과 명세를 써 넣는다(시범 2의 "dispatch preamble"). Antigravity 작업자를 터미널이 아니라 대화 화면(ACP)으로 띄우는 설정도 있다(Orca 이슈 45613).
+
+**바꾼 것(0.34.0).**
+- `skills/v-mode/swarm.md`(새 파일): 누구에게 적용하는가, 조정자가 지킬 것 열 가지, 쓰지 못할 때, 완료 보고에 더하는 것, 관리자가 할 일.
+- `delegate-spec.md`: "swarm 규칙" 절. 구현자가 `antigravity`면 "서브에이전트 규칙" 대신 이 절을 남긴다. 머리말의 "구현은 네가 직접 한다"와 완료 보고의 서브에이전트 줄에 Antigravity용 문장을 두었다.
+- `delegate.md`: "배치"에 "Antigravity 구현자는 swarm으로 구현한다", "경계"에 구성원은 작업자가 아니라는 것, "절차" 5·8과 "구현자를 쓸 수 없을 때"에 한 줄씩.
+- `delegate-review-spec.md`: 완료 보고가 `swarm: 씀`이면 검토자가 구성원별 설명과 `@verifier`의 확인을 근거로 삼지 않고 조각 사이의 이음매를 따로 본다.
+- `limits.md` "재는 때": swarm을 쓴 완료 보고를 받으면 Antigravity 한도를 `--max-age 0`으로 다시 잰다.
+- `manager-tools.md` "조사 서브에이전트", 용어집 "swarm", 사용 안내(`concepts.md`, `delegate.md`). `concepts.md`의 "`antigravity`(지휘에서만)"은 0.30.0부터 틀린 말이라 함께 고쳤다.
+
+**정한 것(관리자 해석).**
+- 설정으로 켜고 끄지 않는다. Antigravity 구현자면 늘 swarm이다. 사용자의 말이 그렇고, 쓰지 않으려면 구현자에서 `antigravity`를 빼면 된다.
+- 구성원에게 작업 사본을 따로 주지 않고 한 worktree에서 겹치지 않는 파일로 나눈다. 커밋은 조정자만 한다. 명세의 권한(다른 worktree, 새 브랜치 금지)을 그대로 두려는 것이다.
+- 나눌 조각이 둘이 안 되면 swarm을 쓰지 않는다. 한 줄 수정에 구성원, `@verifier`, `@monitor`를 띄우면 사용량만 쓴다.
+- 후속 지시(지적 수정, 기준 맞추기)는 조정자가 혼자 한다.
+- `/swarm`을 시작하지 못하면 혼자 구현한다. 묻고 기다리지 않는다.
+
+**바꾸지 않은 것.** 지휘(계약 작업자는 서브에이전트를 띄우지 않는다), 계약(`vstack-contract@7`), 관리자, 검토자, Claude·Codex 구현자의 서브에이전트 규칙(`subagents.md`는 고치지 않았다), 구현 확인과 교차 검토, 프로젝트 설정 양식과 설정 창, Orca 명령.
+
+**돌려 보지 않았다.** 전부다. Antigravity 구현자 자체가 시범이 없다. 가장 큰 물음은 Orca가 띄운 구현자가 스스로 `/swarm`을 시작할 수 있는가다. 문서는 사용자가 치는 명령으로만 적는다. 안 되면 구현자는 혼자 구현하고 보고에 적으므로 맡기기는 끝난다. 그때 시작 방법을 다시 정한다(ADR 0020 끝 문단).
+
+**ADR.** [ADR 0020](adr/0020-antigravity-implementer-swarm.md).
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -843,3 +876,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 한 저장소를 세 도구의 플러그인으로(플러그인 0.32.0, 29절, ADR 0019): Codex와 Antigravity에도 같은 저장소를 플러그인으로 설치한다. 뿌리 `plugin.json`을 두 도구가 함께 읽고, 버전은 `.claude-plugin/plugin.json`에서 `check-manifests.mjs`로 맞춘다. 스스로 부르지 않을 스킬 34개 모두에 Codex용 `agents/openai.yaml`을 두었다. `link-skills.mjs`를 지웠다. 계약은 그대로다(`vstack-contract@7`).
 - Antigravity가 읽는 SKILL.md 크기(플러그인 0.32.1, 30절): 사용자의 실제 설치에서 Antigravity가 SKILL.md를 24,000바이트까지만 읽는 것을 보고 `orchestrate-issues`와 `v-mode`의 SKILL.md를 링크한 파일로 나눴다(`steps.md`, `base-branch.md`, `in-progress.md`, `vstack-section.md`). `check-manifests.mjs`가 SKILL.md 20,000바이트 한도와 에이전트 `tools` 목록 형식을 본다. 실행 표기를 `vstack:` 이름으로, Codex 설치에 `codex plugin add`를 더했다. 계약은 그대로다(`vstack-contract@7`).
 - 세 계열 여유 균형 배치(플러그인 0.33.0, 31절): 배치 방식 `고정`(기본)·`여유 균형`을 지휘의 "등급별 배치"와 맡기기의 "맡기기 배치"에 더했다. `여유 균형`은 구현자를 고를 때 주간 여유가 목록 앞 후보보다 격차(기본 25%p) 이상 큰 계열로 옮기고, 짧은 창 상한(기본 60%)과 다른 계열 검토자를 지킨다. 맡기기의 구현자가 목록을 받는다. `agy_limit.py`에 `elapsed_percent`와 5분 보관(`--max-age`)을 더했다. 계약은 그대로다(`vstack-contract@7`).
+- 맡기기의 Antigravity 구현자는 swarm으로(플러그인 0.34.0, 32절, ADR 0020): 맡기기에서 고른 구현자가 `antigravity`면 구현자가 조정자가 되어 Antigravity의 `/swarm`으로 구현 조각을 병렬로 나눈다(`swarm.md`). 구성원은 한 worktree에서 겹치지 않는 파일을 고치고, 커밋·수용 기준 실행·완료 보고는 조정자가 한다. `/swarm`을 시작하지 못하면 혼자 구현한다. 지휘, 관리자, 검토자, Claude·Codex 구현자는 그대로다. 계약은 그대로다(`vstack-contract@7`).
