@@ -13,7 +13,7 @@ Antigravity CLI와 앱의 `/swarm <일>` 명령이다(preview). 지금 대화가
 ## 누구에게 적용하는가
 
 - 맡기기의 Antigravity 구현자. 구현자가 조정자다.
-- 적용하지 않는 곳: Claude·Codex 구현자([subagents.md](subagents.md)), 맡기기의 검토자(계열이 무엇이든 혼자 검토한다), 지휘의 계약 작업자(다른 작업자나 서브에이전트를 띄우지 않는다, [contracts/worker-contract.md](contracts/worker-contract.md)), 관리자(관리자 도구가 Antigravity여도 관리자는 제품 코드를 쓰지 않는다).
+- 적용하지 않는 곳: Claude·Codex 구현자([subagents.md](subagents.md)), 맡기기의 검토자(계열이 무엇이든 혼자 검토한다), 지휘의 계약 작업자(다른 작업자를 띄우지 않고, 서브에이전트는 구현자의 Comment Sicko 하나만 띄운다, [contracts/worker-contract.md](contracts/worker-contract.md)), 관리자(관리자 도구가 Antigravity여도 관리자는 제품 코드를 쓰지 않는다).
 - 구성원은 vstack의 작업자도 서브에이전트도 아니다. Orca가 감독하지 않고, 관리자는 구성원과 직접 말하지 않는다.
 
 ## 구현자(조정자)가 지킬 것
