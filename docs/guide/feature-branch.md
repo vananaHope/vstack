@@ -28,4 +28,4 @@
 
 `로컬`이면 이슈마다의 PR 기록, PR에서 받는 사람의 리뷰, 이슈마다 도는 원격 검사, 진행 중인 작업의 원격 백업이 없다. 대신 병합 커밋 메시지와 마지막 PR 본문에 이슈마다의 검증 기록이 모이고, 사람의 리뷰는 마지막 PR에서 한 번 받는다. 기준 브랜치에 사용자가 직접 커밋하면 지휘가 새 작업을 시작하기 전에 알리고 멈춘다. 기능 worktree를 여러 개 두고 따로 지휘해도 되고, 그때 서로 다른 기준 브랜치의 작업끼리는 검증 자원(포트, DB 등)만 견준다.
 
-개념은 [concepts.md](concepts.md) "장소", 지휘 전체 흐름은 [orchestrate.md](orchestrate.md)에 있다. 절차의 정본은 [orchestrate-issues](../../skills/orchestrate-issues/SKILL.md)의 "기준 브랜치"와 8단계다.
+개념은 [concepts.md](concepts.md) "장소", 지휘 전체 흐름은 [orchestrate.md](orchestrate.md)에 있다. 절차의 정본은 [orchestrate-issues](../../skills/orchestrate-issues/SKILL.md)의 [기준 브랜치](../../skills/orchestrate-issues/base-branch.md)와 [8단계](../../skills/orchestrate-issues/steps.md)다.

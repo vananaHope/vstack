@@ -718,6 +718,24 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **ADR.** [ADR 0019](adr/0019-one-plugin-three-tools.md).
 
+## 30. Antigravity가 읽는 SKILL.md 크기(2026-12-01)
+
+**까닭.** 사용자가 자기 컴퓨터(Windows)의 격리 환경에서 0.32.0을 세 도구에 설치해 봤다. Antigravity CLI 1.5.20은 SKILL.md를 앞 24,000바이트까지만 읽었다. `orchestrate-issues/SKILL.md`(40,002바이트)는 3단계 중간에서 잘려 4~8단계(교차 검토, 판정, PR과 병합, 보고, 기준 브랜치 넣기)가 빠졌고, `v-mode/SKILL.md`(23,958바이트)는 여유가 42바이트였다. `agy plugin validate`는 `agents/explorer.md`의 `tools: Read, Grep, Glob`을 목록으로 읽지 못해 실패했다. 실행 표기도 문서와 달랐다. Codex와 Antigravity 모두 스킬 이름에 `vstack:`이 붙는다.
+
+**확인한 것(사용자 컴퓨터, 2026-12-01).** Claude Code 2.1.333(`claude plugin validate` 통과, 스킬 35·에이전트 1), Codex CLI 0.172.0(격리 `CODEX_HOME`에서 `codex plugin marketplace add` → `codex plugin add vstack@vstack`, 스킬 35 로드, 오류 0. `.claude-plugin/marketplace.json`의 `source: "./"`와 뿌리 `plugin.json`을 읽음. 스킬 이름은 `vstack:v-mode` 등이고 `~/.agents/skills/`의 `tdd`·`diagnosing-bugs`와 함께 로드됨), Antigravity CLI 1.5.20(설치와 다시 설치, 스킬 35 등록).
+
+**바꾼 것(0.32.1).**
+- `orchestrate-issues/SKILL.md`의 단계 본문을 `steps.md`로, "기준 브랜치" 본문을 `base-branch.md`로 옮겼다. SKILL.md에는 두 절의 요약과 링크만 남겼다(16,199바이트). 다른 문서가 "SKILL.md N단계"라고 하면 `steps.md`의 그 단계다. 계약 문서의 그런 표기는 고치지 않았다(계약 번호를 올리지 않으려고).
+- `v-mode/SKILL.md`의 고르기 0 가운데 진행 중인 작업·맡기기를 다루는 부분을 `in-progress.md`로, 지휘 2(vstack 절 채우기)의 세부를 `vstack-section.md`로 옮겼다(18,697바이트).
+- `check-manifests.mjs`가 SKILL.md마다 20,000바이트를 넘지 않는지, `agents/*.md`의 `tools`가 YAML 목록인지 본다.
+- `agents/explorer.md`의 `tools`를 `[Read, Grep, Glob]`으로 바꿨다. 이 저장소에서 `claude plugin validate`가 통과했다. Claude Code가 이 형식으로 도구를 실제로 제한하는지는 돌려 보지 않았다.
+- 실행 표기를 Codex `$vstack:<스킬>`, Antigravity `/vstack:<스킬>`로, Codex 설치에 `codex plugin add vstack@vstack`을 더했다(`manager-tools.md`, README, 사용 안내).
+- `check-links`의 `NONSTANDARD` 세 건(인라인 경로)을 링크로 고쳤다. `--stage 2`로 돌리면 이 세 건이 보이지 않았다.
+
+**바꾸지 않은 것.** 절차의 내용, 계약(`vstack-contract@7`), `agy -p` 명령.
+
+**돌려 보지 않았다.** 나눈 뒤의 파일을 Antigravity에 다시 설치해 보는 것, `agy plugin validate` 재실행, Codex·Antigravity 관리자로 하는 맡기기와 지휘.
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -803,3 +821,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - Antigravity 한도 보고의 두 형식(플러그인 0.30.1, 27절 끝): `agy_limit.py`가 탭 구분·ISO UTC 시각 보고도 읽는다. 테스트를 더했다. 계약은 그대로다(`vstack-contract@7`).
 - 관리자 도구를 고른다(플러그인 0.31.0, 28절, ADR 0018): 관리자 대화를 Claude Code(기본), Codex CLI, Antigravity CLI 가운데 프로젝트 설정 "관리자" 절로 고른다. 도구마다 다른 것(설치·실행 표기, 스킬 폴더, 묻기, 서브에이전트, 새 세션 묻기, 관리자 계열, PR 서명 줄)은 `manager-tools.md`에 모았고, Codex·Antigravity는 `link-skills.mjs`로 스킬을 링크한다. 설정과 다른 도구에서는 맡기기와 지휘를 하지 않는다. 관리자 한도 규칙을 관리자 계열 기준으로 고쳤다. 계약은 그대로다(`vstack-contract@7`).
 - 한 저장소를 세 도구의 플러그인으로(플러그인 0.32.0, 29절, ADR 0019): Codex와 Antigravity에도 같은 저장소를 플러그인으로 설치한다. 뿌리 `plugin.json`을 두 도구가 함께 읽고, 버전은 `.claude-plugin/plugin.json`에서 `check-manifests.mjs`로 맞춘다. 스스로 부르지 않을 스킬 34개 모두에 Codex용 `agents/openai.yaml`을 두었다. `link-skills.mjs`를 지웠다. 계약은 그대로다(`vstack-contract@7`).
+- Antigravity가 읽는 SKILL.md 크기(플러그인 0.32.1, 30절): 사용자의 실제 설치에서 Antigravity가 SKILL.md를 24,000바이트까지만 읽는 것을 보고 `orchestrate-issues`와 `v-mode`의 SKILL.md를 링크한 파일로 나눴다(`steps.md`, `base-branch.md`, `in-progress.md`, `vstack-section.md`). `check-manifests.mjs`가 SKILL.md 20,000바이트 한도와 에이전트 `tools` 목록 형식을 본다. 실행 표기를 `vstack:` 이름으로, Codex 설치에 `codex plugin add`를 더했다. 계약은 그대로다(`vstack-contract@7`).

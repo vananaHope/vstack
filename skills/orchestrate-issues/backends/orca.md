@@ -77,8 +77,8 @@ Codex는 작업 폴더의 `.codex/config.toml`을 전역 설정보다 우선해 
 맡길 일을 다 맡겼으면 **턴을 끝낸다**. 작업자가 보고하거나 묻거나 멈추면 Orca가 관리자를 깨운다.
 
 - 깨어나면 메시지가 대화에 통째로 들어온다. 그것을 처리한다. 깨운 메시지가 `check` 명령을 알려 주면(터미널이거나 메시지가 너무 클 때) 그 명령을 돌린다.
-- `question`: SKILL.md 3단계의 "질문"이다. 답은 아래 "답하기".
-- `worker_done`: SKILL.md 3단계의 "완료 보고"다. 그 Task를 끝낸다. 작업자가 보고한 실패를 완료로 바꾸지 않는다.
+- `question`: steps.md 3단계의 "질문"이다. 답은 아래 "답하기".
+- `worker_done`: steps.md 3단계의 "완료 보고"다. 그 Task를 끝낸다. 작업자가 보고한 실패를 완료로 바꾸지 않는다.
 - `escalation`(`stopReason` 있음): 작업자가 `worker_done` 없이 멈췄다. `worker-read`로 상황을 보고, `send`로 이어 가게 하거나, 아래 "정지" 뒤 다시 맡기거나, 사용자에게 알린다.
 - 놓친 메시지가 있는 것 같으면 `orca orchestration inbox --terminal run:<run> --limit 50`으로 이미 처리된 메시지까지 본다.
 

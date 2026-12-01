@@ -43,7 +43,7 @@ Antigravity도 [check-limits](../check-limits/SKILL.md)의 `agy_limit.py`로 재
 - `exhausted`면 목록에서 건너뛴다. Antigravity의 몫은 목록의 다음 항목이 맡는다. 검토에서 다른 계열이 남지 않으면 위 "대체 모드"의 같은 계열 규칙(새 작업자, 2차 의견 필수)을 따른다.
 - `unknown`인데 `agy`는 있다(보고 형식이 바뀜 등): 사용자에게 알리고 `antigravity` 항목을 건너뛴다.
 - 재지 못한 동안이나 잰 뒤에도 작업자나 `agy -p`가 한도·할당량 오류로 끝나면 `state.md`에 `Antigravity exhausted(<시각>, <오류 한 줄>)`를 적고 사용자에게 알린다. 다음 측정이 `ok`나 `warning`이면 그 기록을 지운다.
-- 로그인 오류(`authentication required`)는 한도가 아니다. 그 작업자를 `실패`로 넘기고(`tiers.md` "맡김 기록"), 사용자에게 `agy`를 한 번 대화형으로 실행해 로그인하라고 알린다. 로그인했다는 답을 받기 전에는 건너뛴다.
+- 로그인 오류(`authentication required`)는 한도가 아니다. 그 작업자를 `실패`로 넘기고([tiers.md](tiers.md) "맡김 기록"), 사용자에게 `agy`를 한 번 대화형으로 실행해 로그인하라고 알린다. 로그인했다는 답을 받기 전에는 건너뛴다.
 
 ## 관리자 계열의 한도
 

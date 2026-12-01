@@ -2,7 +2,7 @@
 
 Claude Code 플러그인이자 Codex CLI·Antigravity CLI에서도 쓰는 스킬 묶음. `v-mode` 라우터가 요청에 맞는 레시피를 고르고, 레시피는 원칙과 검증 계약을 지키며 일한다. mattpocock 정렬 스킬(무엇을, 왜), pstack 원칙과 검증(어떻게 제대로), 지휘(누가, 언제)를 하나로 묶는다.
 
-> 0.32.0(2026-11-30), 계약 `vstack-contract@7`. 시범 저장소와 실제 프로젝트에서 맡기기와 지휘를 끝까지 돌렸다([pilot-6.md](docs/pilot-6.md)). 0.26.0~0.32.0에서 더한 함께 진행, 기준 브랜치, 병합 위치, Antigravity 작업자, Codex·Antigravity 관리자와 두 도구의 플러그인 설치는 아직 시범으로 돌려 보지 않았다. 바뀐 내용은 [design.md](docs/design.md) "변경 이력"에 있다.
+> 0.32.1(2026-12-01), 계약 `vstack-contract@7`. 시범 저장소와 실제 프로젝트에서 맡기기와 지휘를 끝까지 돌렸다([pilot-6.md](docs/pilot-6.md)). 0.26.0~0.32.0에서 더한 함께 진행, 기준 브랜치, 병합 위치, Antigravity 작업자, Codex·Antigravity 관리자는 아직 시범으로 돌려 보지 않았다. 세 도구에 플러그인으로 설치하는 것은 사용자 컴퓨터에서 확인했다. 바뀐 내용은 [design.md](docs/design.md) "변경 이력"에 있다.
 
 ## 설치
 
@@ -14,7 +14,7 @@ Claude Code 플러그인이자 Codex CLI·Antigravity CLI에서도 쓰는 스킬
 
 vstack은 mattpocock-skills(`claude-plugins-official` 마켓플레이스)에 기댄다. 그 마켓플레이스가 없으면 vstack도 로드되지 않는다. 맡기기와 지휘에는 [Orca](https://github.com/stablyai/orca)와 `claude`·`codex` 명령이 있어야 한다. Gemini 모델을 쓰려면 Antigravity CLI(`agy`)를 설치하고 로그인해 둔다. 없으면 Antigravity 자리는 건너뛴다. 설치에서 막히면 [문제 해결](docs/guide/troubleshooting.md)을 본다.
 
-관리자를 Codex CLI나 Antigravity CLI에서 돌리려면 같은 저장소를 그 도구의 플러그인으로 설치하고(Codex `codex plugin marketplace add vananaHope/vstack`, Antigravity `agy plugin install https://github.com/vananaHope/vstack`), 프로젝트 설정 "관리자" 절로 그 도구를 고른다. 실행 표기는 Codex `$v-mode`, Antigravity `/v-mode`다. [관리자 도구 고르기 →](docs/guide/manager-tools.md)
+관리자를 Codex CLI나 Antigravity CLI에서 돌리려면 같은 저장소를 그 도구의 플러그인으로 설치하고(Codex `codex plugin marketplace add vananaHope/vstack` 뒤 `codex plugin add vstack@vstack`, Antigravity `agy plugin install https://github.com/vananaHope/vstack`), 프로젝트 설정 "관리자" 절로 그 도구를 고른다. 두 도구 모두 스킬 이름에 플러그인 이름이 붙어 실행 표기는 Codex `$vstack:v-mode`, Antigravity `/vstack:v-mode`다. [관리자 도구 고르기 →](docs/guide/manager-tools.md)
 
 ## 처음 쓰기
 

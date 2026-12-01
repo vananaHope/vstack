@@ -18,7 +18,7 @@
 
 **"이 프로젝트의 관리자 도구는 ○○이다".** 프로젝트 설정 "관리자" 절이 고른 도구와 다른 도구에서 v-mode를 실행했다. 바로 갈래만 하고 맡기기와 지휘는 하지 않는다. 그 도구에서 다시 실행하거나 설정 스킬로 관리자 도구를 바꾼다([manager-tools.md](manager-tools.md)).
 
-**Codex나 Antigravity에서 vstack 스킬이 보이지 않는다.** 플러그인이 설치되고 켜져 있는지 본다(Codex는 플러그인 목록, Antigravity는 `agy plugin list`). 설치 뒤에는 도구를 다시 시작한다(Antigravity는 `/skills reload`도 된다). Codex는 먼저 `codex plugin marketplace add vananaHope/vstack`으로 마켓플레이스를 더해야 플러그인 목록에 vstack이 나온다.
+**Codex나 Antigravity에서 vstack 스킬이 보이지 않는다.** 플러그인이 설치되고 켜져 있는지 본다(Codex는 플러그인 목록, Antigravity는 `agy plugin list`). 설치 뒤에는 도구를 다시 시작한다(Antigravity는 `/skills reload`도 된다). Codex는 먼저 `codex plugin marketplace add vananaHope/vstack`으로 마켓플레이스를 더하고 `codex plugin add vstack@vstack`으로 설치한다. 스킬 이름에는 `vstack:`이 붙는다(Codex `$vstack:v-mode`, Antigravity `/vstack:v-mode`).
 
 **지휘가 설정 창부터 띄운다.** 프로젝트 설정이 없을 때의 정상 동작이다. 저장하면 원래 요청을 이어 간다. 창을 닫으면 지휘를 시작하지 않는다([settings.md](settings.md)).
 
