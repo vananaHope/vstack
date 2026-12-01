@@ -30,7 +30,7 @@
 - 실행 조건: <레시피의 실행 조건> · 실창: <잠금 명령(desktop.md) 또는 "해당 없음">
 - 검토 범위: <첫 구현(새 수정·새 구현·새 리팩토링)이면 "브랜치 전체(`git diff <B>...<H>`)". 지적 수정이면 "고칠 지적 <목록>의 해결 + 수정 diff(`git diff <이전 H>..<H>`) + 브랜치 전체". rebase면 "rebase diff(`git range-diff <rebase 전 H>...<H>`) + 브랜치 전체">
 - 깨뜨릴 범위 점검: <[vstack.md](vstack.md) "교차 검토 배정"의 조건에 들면 "`<vstack>/skills/blast-radius/SKILL.md`를 읽고 검토 항목 9에서 따른다". 아니면 "해당 없음">
-- 주석 점검: `<vstack>/skills/no-comments/review-check.md`의 "검토의 주석 점검"을 읽고 검토 항목 10에서 따른다. 주석을 판정하는 규칙은 그 파일이 가리키는 `<vstack>/skills/no-comments/comment-sicko.md`에 있다.
+- 주석 점검: `<vstack>/skills/no-comments/review-check.md`의 "검토의 주석 점검"을 읽고 검토 항목 10에서 따른다. 주석을 판정하는 규칙은 그 파일이 가리키는 `<vstack>/agents/comment-sicko.md`에 있다. 구현자의 완료 보고에 "주석 정리" 항목이 있으면 남긴 주석과 열어 둔 지목의 근거도 본다. 검토자는 서브에이전트를 띄우지 않는다.
 - 준비·정리: <verify 스킬 절대 경로 또는 명세의 절차>. 구현자가 띄운 서버·포트·DB를 재사용하지 않고 새 상태에서 시작한다.
 - git 무시: 관리자가 이 worktree git의 `info/exclude`에 `.vstack/`(Codex fast를 쓰면 `/.codex/`도)를 넣었다. 증거 폴더와 scratch에 써도 `git status`는 비어 있어야 한다. 무시 규칙을 정하는 파일(`.gitignore`, `info/exclude`)은 만들거나 고치지 않는다. 실행 환경 입력(예: `.env.local`)을 만들거나 고쳐도 되는지는 명세의 실행 조건이 정한다.
 - 증거 폴더: `<worktree>/.vstack/evidence/<작업 이름>/<시도 ID>/`
