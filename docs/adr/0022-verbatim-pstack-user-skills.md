@@ -41,6 +41,7 @@ pstack의 나머지는 vstack 구조 때문에 원문 그대로 둘 수 없거�
 
 - 사용자만 실행하는 스킬이 35개에서 45개로 늘고(스킬은 모두 46개), 명령 목록에 열 개가 더 뜬다.
 - pstack 버전을 올릴 때 원문 그대로인 스킬은 덮기만 하면 된다. 손으로 다시 맞출 사본은 여섯(검증 스킬 한 쌍, `blast-radius`, `ketchup`, `no-comments`, `comment-sicko`)이다.
+- `pstack-skills.md`는 v-mode를 거칠 때만 읽힌다. v-mode를 읽지 않은 대화에서 사용자가 `/vstack:how` 같은 명령을 바로 치면 원문만 실리고, 관리자는 Cursor의 이름으로 쓰인 원문을 그대로 따른다(`Explore`로 바꿔 띄우기, `arena`를 실행하지 않기, 핵심 주장을 다시 읽기가 빠진다). 원문을 고치지 않는 한 스킬에 머리말을 붙일 수 없다. 사용 안내에 v-mode로 요청하라고 적었다. 세 도구에 함께 듣는 자동 싣기(훅)는 두지 않았다. PR #66의 Codex 자동 리뷰가 짚었다.
 - `unslop`과 `technical-writing`은 영어 글을 기준으로 쓰였다. 한국어 문서에는 뜻이 통하는 규칙만 쓰고, 프로젝트의 문서 규칙과 용어집이 먼저다.
 - 되돌리려면 8단계 스킬 폴더 열 개와 `pstack-skills.md`, `principles.md`를 지우고, 조사 레시피와 `benchmark-checklist`, `blast-radius`의 두 문장을 0.35.0의 것으로 되돌린다.
 

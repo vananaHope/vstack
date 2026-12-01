@@ -50,7 +50,7 @@ vstack은 세 출처의 스킬을 층으로 묶는다([design.md](../design.md) 
 
 - **레시피**는 한 작업 유형을 하는 방법이다. 일곱 개가 있다: `bug-fix`, `feature`, `refactoring`, `ui-polish`, `investigation`, `correct`, `perf`. 지휘는 `bug-fix`, `feature`, `refactoring`만 받는다. 형식은 [FORMAT.md](../../skills/v-mode/recipes/FORMAT.md)에 있다.
 - **원칙**은 pstack에서 원문 그대로 가져온 24개다(`skills/principle-*`). v-mode가 요청마다 후보 원칙을 고른다.
-- **pstack 원문 스킬**은 pstack에서 원문 그대로 가져온 사용자 명령 열 개다. 코드 설명(`/vstack:how`, `/vstack:why`, `/vstack:teach`), 설계 스케치(`/vstack:architect`), 요청 다듬기(`/vstack:in-your-own-words`, `/vstack:sharpen`, `/vstack:reframe`), 글 고치기(`/vstack:unslop`, `/vstack:technical-writing`), `/vstack:typescript-best-practices`다. 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 원문을 vstack에서 읽는 법은 [pstack-skills.md](../../skills/v-mode/pstack-skills.md)에 있다([ADR 0022](../adr/0022-verbatim-pstack-user-skills.md)).
+- **pstack 원문 스킬**은 pstack에서 원문 그대로 가져온 사용자 명령 열 개다. 코드 설명(`/vstack:how`, `/vstack:why`, `/vstack:teach`), 설계 스케치(`/vstack:architect`), 요청 다듬기(`/vstack:in-your-own-words`, `/vstack:sharpen`, `/vstack:reframe`), 글 고치기(`/vstack:unslop`, `/vstack:technical-writing`), `/vstack:typescript-best-practices`다. 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 원문을 vstack에서 읽는 법은 [pstack-skills.md](../../skills/v-mode/pstack-skills.md)에 있다([ADR 0022](../adr/0022-verbatim-pstack-user-skills.md)). 그 파일은 v-mode를 거칠 때만 읽힌다. v-mode를 실행하지 않은 대화에서 이 명령들을 바로 치면 원문만 실리므로, v-mode를 먼저 실행하거나 v-mode로 요청한다.
 
 ## 계약과 병합 관문
 
