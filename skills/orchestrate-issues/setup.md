@@ -32,12 +32,12 @@
 | 테스트 | 없음. 작업자가 저장소 문서에서 찾는다 | 명령 | 예 |
 | UI 작업 | 없음. UI도 등급 목록으로 맡긴다 | 작업 나누기 | 아니오 |
 | 간단한 구현에서 뺄 영역 | 없음. 등급 기준만으로 정한다 | 작업 나누기 | 아니오 |
-| 등급별 배치 | [tiers.md](tiers.md)의 기본 배치. 표에 검토 목록 열, `UI` 줄, 2차 의견 줄이 없으면 그 부분만 기본값 | 등급별 배치, 검토 배치 | 아니오 |
+| 등급별 배치 | [tiers.md](tiers.md)의 기본 배치. 표에 검토 목록 열, `UI` 줄, 2차 의견 줄, 배치 방식 줄이 없으면 그 부분만 기본값(배치 방식은 `고정`) | 등급별 배치, 검토 배치 | 아니오 |
 | 명세 점검 (선택) | `claude`(Claude Code 관리자면 관리자와 같은 모델). Codex는 쓰지 않는다([spec-check.md](spec-check.md) "누구에게") | 명세 점검 | 아니오 |
 | 추가 완료 조건 | 없음 | 명령 | 예 |
 | 실창 검사 (선택) | 실창 잠금을 명세에 넣지 않는다 | 작업 나누기 | 예 |
 | 확인 자료 (선택) | 없음 | 훑기 | 예 |
-| 맡기기 배치 (선택) | 구현자 `claude:opus`, 검토자 `codex` → `antigravity` → `claude`([delegate.md](../v-mode/delegate.md) "배치") | 맡기기 배치 | 예 |
+| 맡기기 배치 (선택) | 구현자 `claude:opus`, 검토자 `codex` → `antigravity` → `claude`, 배치 방식 `고정`([delegate.md](../v-mode/delegate.md) "배치") | 맡기기 배치 | 예 |
 | 관리자 (선택) | `claude`(Claude Code)([manager-tools.md](../v-mode/manager-tools.md)) | 관리자 | 예 |
 
 "맡기기도 읽음"이 "예"인 절은 맡기기가 빠졌을 때 저장소를 훑어 정한다(delegate.md "프로젝트 설정"). `맡기기 배치`는 빠지면 기본값이고, 지휘는 읽지 않는다. "아니오"인 절과 `Codex fast`는 지휘에서만 쓴다.
@@ -62,11 +62,12 @@
    - 병합 위치(`원격`: 이슈마다 PR로 병합 (추천) / `로컬`: 기본 브랜치가 아닌 기준 브랜치에서는 이슈를 로컬로 병합하고 기본 브랜치에 넣을 때만 PR)도 다음 창에 더한다. `로컬`의 설명에 "이슈마다 PR 기록과 원격 백업이 없다"를 적는다. `로컬`이면 병합 방법 선택지에서 `rebase`를 뺀다([base-branch.md](base-branch.md)).
 2. **이슈**: 종류에 맞춰 맡길 이슈 표시(찾은 라벨·마일스톤·상태 값), 선행 관계, 완료 기준 위치. 로컬 md면 이슈 파일 위치와 상태 표시를, 아티팩트면 URL을 묻는다(URL은 "Other"로 받는다).
 3. **작업 나누기**: UI 작업 범위(찾은 프런트엔드 폴더, 여러 개 고름), 간단한 구현에서 뺄 영역(여러 개 고름), 실창 검사가 필요한 앱인지.
-4. **등급별 배치**([tiers.md](tiers.md)): 질문 3개. `light`·`standard`·`hard` 구현 목록을 하나씩 묻는다. `max`는 관리자 몫이라 묻지 않는다.
+4. **등급별 배치**([tiers.md](tiers.md)): 질문 4개. `light`·`standard`·`hard` 구현 목록을 하나씩 묻고, 마지막으로 배치 방식을 묻는다. `max`는 관리자 몫이라 묻지 않는다.
    - 선택지는 목록 묶음이다. 첫 선택지는 [tiers.md](tiers.md)의 기본 배치에 "(추천)"을 붙인다. 나머지는 강도를 한 단계 올리거나 내린 묶음, 순서를 바꾼 묶음으로 채운다. 예: `light`면 "codex@medium → claude (추천)", "codex@low → claude", "claude → codex@medium".
    - 설명에 지금 기본 모델을 적는다: Codex는 `$CODEX_HOME/config.toml`(없으면 `~/.codex/config.toml`. Orca는 계정마다 `CODEX_HOME`을 따로 둔다)의 `model`·`model_reasoning_effort`.
    - 기본 배치에는 Antigravity가 있다. `agy` 명령이 없으면 첫 선택지(추천)를 기본 배치에서 `antigravity` 항목을 뺀 묶음으로 내고, 설명에 "`agy`가 없어 Antigravity를 뺐다"를 적는다. `agy`가 있으면 넷째 선택지로 Antigravity를 뺀 묶음을 낸다. 설명에 `agy models`가 보여 주는 기본 모델을 적는다.
    - 다른 모델이나 강도는 "Other"로 `에이전트[:모델][@강도]` 표기를 받는다. 에이전트는 `codex`, `claude`, `antigravity`다.
+   - 배치 방식([tiers.md](tiers.md) "배치 방식") 선택지: "고정 (추천)"(목록 앞부터 첫 `ok` 항목. 지금까지의 동작), "여유 균형"(계열 사이 주간 여유 차이가 격차 25%p 이상이면 여유가 큰 계열로 옮김, 짧은 창 60% 이상인 계열로는 옮기지 않음). 격차·짧은 창 상한을 바꾸려면 "Other"로 `여유 균형(격차 20%p, 짧은 창 70%)` 꼴을 받는다. 설명에 "`여유 균형`은 구현자 고르기에만 쓰고 검토자 고르기는 그대로다"를 적는다.
    - 답을 받으면 세 목록의 표기를 모두 `python -I <스킬 폴더>/scripts/check_tiers.py <표기...>`로 본다. 경고가 나오면 막지 않고, 경고와 가까운 이름을 질문에 적어 그 등급만 다시 묻는다. 첫 선택지는 가까운 이름으로 고친 표기 "(추천)", 둘째는 입력한 그대로다.
 5. **검토 배치**([tiers.md](tiers.md) "검토자 고르기"): 질문 4개. `light`·`standard`·`hard` 검토 목록을 하나씩 묻고, 마지막으로 2차 의견을 묻는다. `UI` 검토 목록은 "UI 작업" 절이 있을 때만 묻고, 그때는 질문이 5개가 되므로 2차 의견을 다음 창으로 넘긴다.
    - 첫 선택지는 [tiers.md](tiers.md)의 기본 검토 목록에 "(추천)"을 붙인다. 나머지는 Codex를 앞에 둔 묶음(Claude 몫을 줄임), 강도를 한 단계 올린 묶음으로 채운다. 예: `standard`면 "claude → codex (추천)", "codex@high → claude", "claude@high → codex@high".
@@ -80,10 +81,11 @@
    - Antigravity 점검자는 "Other"로 `antigravity[:모델][@강도]`를 받아 목록 맨 앞에 둔다. 표기는 `check_tiers.py`로 본다.
    - 답으로 목록을 만든다. 쓰지 않는 항목은 뺀다. 예: `codex@medium → claude:sonnet`, Codex를 쓰지 않으면 `claude:sonnet`. 모델을 설정·관리자 그대로 두면 모델을 뺀다(`claude`). Codex 표기는 `check_tiers.py`로 본다(4와 같이 처리).
 7. **명령**: 환경 준비 명령, 관련 테스트 명령, 추가 완료 조건. 찾은 명령(`package.json` scripts, `Makefile`, 설정 스크립트)을 선택지로 낸다.
-8. **맡기기 배치**([delegate.md](../v-mode/delegate.md) "배치"): 질문 2개. 구현자와 검토자 목록을 묻는다.
-   - 구현자: "claude:opus (추천)", "codex@high", "antigravity@high". `codex`나 `agy` 명령이 없으면 그 선택지를 뺀다.
+8. **맡기기 배치**([delegate.md](../v-mode/delegate.md) "배치"): 질문 2개. 구현자와 검토자 목록을 묻는다. 구현자로 목록을 고르면 배치 방식을 다음 창에서 묻는다.
+   - 구현자: "claude:opus (추천)", "codex@high", "antigravity@high", "claude:opus → codex@high → antigravity@high"(목록: 한도가 `ok`가 아닌 항목을 건너뜀). `codex`나 `agy` 명령이 없으면 그 선택지와 목록의 그 항목을 뺀다. 다른 목록은 "Other"로 받는다.
+   - 배치 방식: 구현자가 목록일 때만 묻는다. 선택지와 설명은 4의 배치 방식과 같다. 구현자가 하나면 묻지 않고 줄을 쓰지 않는다. 목록이 모두 한 계열이어도 묻지 않는다.
    - 검토자 목록: 첫 선택지는 기본값 "codex → antigravity → claude (추천)"(`agy`가 없으면 "codex → claude"). 설명에 "구현자와 같은 계열은 건너뛴다"를 적는다. 다른 순서는 "Other"로 받는다.
-   - 둘 다 기본값이면 절을 쓰지 않는다. 표기는 `check_tiers.py`로 본다.
+   - 모두 기본값이면 절을 쓰지 않는다. 표기는 `check_tiers.py`로 본다.
 9. **작성 규칙**: 메시지 언어(최근 커밋 메시지·PR에서 찾은 언어를 추천), PR 서명 줄(관리자 도구의 줄, 예: "🤖 Generated with Claude Code")을 넣을지. `AGENTS.md`에 이미 정해져 있으면 이 창은 건너뛴다.
 10. **관리자**([manager-tools.md](../v-mode/manager-tools.md)): 질문 1개. 맡기기와 지휘를 어느 도구에서 관리할지 묻는다. 선택지는 "Claude Code (`claude`)", "Codex (`codex`)", "Antigravity CLI (`antigravity`)"이고, 지금 이 설정을 돌리는 도구에 "(추천)"을 붙인다. 설명에 "고른 도구에서 v-mode를 실행해야 맡기기와 지휘가 돈다. 다른 도구에서는 바로 갈래만 한다"를 적는다.
    - Claude Code가 아닌 도구를 고르면 설명에 그 도구의 플러그인 설치 명령과 v-mode 실행 표기를 적는다([manager-tools.md](../v-mode/manager-tools.md) "설치와 실행").
@@ -162,6 +164,7 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 | `UI` | claude | <예: codex → claude. "UI 작업" 절이 없으면 줄을 지운다> |
 
 - 2차 의견: <같은 계열 검토일 때만 / standard 이상 / 모든 검토>
+- 배치 방식: <고정 / 여유 균형. 여유 균형(격차 25%p, 짧은 창 60%)처럼 기본값을 바꿀 수 있다. 비우면 고정>
 
 ## Codex fast (선택)
 
@@ -181,8 +184,9 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 
 ## 맡기기 배치 (선택)
 
-- 구현자: <예: claude:opus. 비우면 claude:opus>
+- 구현자: <예: claude:opus, 또는 목록 claude:opus → codex@high → antigravity@high(한도가 ok가 아닌 항목은 건너뛴다). 비우면 claude:opus>
 - 검토자: <예: codex → antigravity → claude. 구현자와 같은 계열은 건너뛴다. 비우면 이 기본값>
+- 배치 방식: <고정 / 여유 균형. 구현자가 목록일 때만 쓴다. 비우면 고정>
 
 ## 관리자 (선택)
 
