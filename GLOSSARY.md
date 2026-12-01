@@ -47,12 +47,16 @@ _Avoid_: 리뷰어, rev 작업자
 _Avoid_: 패밀리, 벤더
 
 **서브에이전트**:
-관리자나 구현자가 자기 안에서 띄우는 에이전트. 작업자가 아니다. 둘이 있다. 읽기 전용 조사 에이전트(`vstack:explorer`)와, 구현자가 주석 정리 스킬을 따를 때 띄워 주석을 지우게 하는 Comment Sicko(`vstack:comment-sicko`)다.
+관리자나 구현자가 자기 안에서 띄우는 에이전트. 작업자가 아니다. 둘이 있다. 읽기 전용 조사 에이전트(`vstack:explorer`)와, 구현자가 주석 정리 스킬을 따를 때 띄워 주석을 지우게 하는 Comment Sicko(`vstack:comment-sicko`)다. 이 밖에 관리자가 원문 스킬 `how`를 따를 때 그 스킬이 정한 읽기 전용 서브에이전트를 띄운다.
 _Avoid_: 하위 에이전트, 조사 작업자
 
 **swarm**:
 Antigravity의 `/swarm`. 맡기기의 Antigravity 구현자가 조정자가 되어 구현 조각을 구성원 여럿에게 병렬로 나누는 수단이다. 구성원은 구현자의 Dispatch 안에서 돌고, 작업자도 서브에이전트도 아니다.
 _Avoid_: 스웜, swarm 작업자, 에이전트 팀
+
+**원문 스킬**:
+pstack에서 원문 그대로 가져온 사용자 명령 스킬 열 개(`how`, `why`, `teach`, `architect` 등). 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 원문을 vstack에서 읽는 법은 `skills/v-mode/pstack-skills.md`에 있다. 원칙 24개도 원문 그대로지만 원칙이라고 부른다.
+_Avoid_: pstack 명령, 유틸리티 스킬
 
 ## 장소
 

@@ -73,6 +73,8 @@ const md = [
   '',
   'verbatim 원문 안의 참조는 가리키는 곳이 vstack 안이든 밖이든 모두 **출처 참조**다. 작업자는 따라가지 않는다([priority.md](priority.md) "출처 참조").',
   '',
+  '관리자가 사용자 명령으로 따르는 pstack 원문 스킬(`how`, `teach` 등)은 [pstack-skills.md](../pstack-skills.md)대로 읽는다. 그때 관리자는 vstack 안을 가리키는 참조를 따라간다. 작업자의 규칙은 그대로다.',
+  '',
   '## vstack에 없는 스킬을 가리키는 참조',
   '',
   '원문이 "그 스킬을 실행하라"고 해도 실행하지 않는다. 같은 일이 필요하면 오른쪽 열을 따른다.',
@@ -97,6 +99,7 @@ function replacement(name) {
     'benchmark-checklist': '수치 주장은 원칙 `explain-the-number` 본문의 절차만 따른다',
     'typescript-best-practices': '원칙 `type-system-discipline` 본문만 따른다',
     'maintain-verification-skill': '첫 버전 미포함. 기능 지도가 낡았으면 관리자에게 알린다',
+    arena: '실행하지 않는다. 혼자 스케치한 것이라고 밝히고, 다른 계열의 두 번째 의견이 필요한지 사용자에게 묻는다([pstack-skills.md](../pstack-skills.md))',
   };
   return table[name] ?? '관리자에게 묻는다';
 }

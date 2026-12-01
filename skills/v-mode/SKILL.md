@@ -138,11 +138,12 @@ disable-model-invocation: true
 | 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate.md](delegate.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
 | 마지막 메시지 뒤로 무엇이 바뀌었고 무엇을 정해야 하는지("따라잡기", "남은 게 뭐야", `/vstack:ketchup`) | 바로 갈래다(읽기 전용). 위 "고르기" 0의 첫 문단(따라잡기만 요청했을 때)을 따른다 |
 | 직전 답을 다시 설명해 달라는 요청 | 위 "답 쓰기"의 다시 설명 요청 |
+| pstack 원문 스킬(설계 스케치 `architect`, 가르치기 `teach`, 목표 되짚기 `in-your-own-words`, 요청문 다듬기 `sharpen`, 전문 용어 `reframe`, 글 고치기 `unslop`·`technical-writing`, `typescript-best-practices`, `how`·`why`) | 바로 갈래다. [pstack-skills.md](pstack-skills.md)를 읽고 그 스킬을 따른다. 제품 코드는 쓰지 않는다 |
 | 자율 실행 | 첫 버전에 없다. 그렇게 알린다. 진행 중인 지휘 작업과 맡기기의 이어 가기와 중단은 위 "0"이다 |
 
 ## 후보 원칙
 
-원칙을 쓰려면 그 원칙의 원문(`../principle-<이름>/SKILL.md`)을 끝까지 읽는다. 레시피가 있는 작업은 레시피의 "후보 원칙"을 쓴다. 레시피가 없는 작업은 아래에서 고른다.
+원칙을 쓰려면 그 원칙의 원문(`../principle-<이름>/SKILL.md`)을 끝까지 읽는다. 레시피가 있는 작업은 레시피의 "후보 원칙"을 쓴다. 레시피가 없는 작업은 아래 표와 pstack의 원칙 색인([principles.md](principles.md))에서 "언제"가 이 일에 맞는 것을 고른다.
 
 | 경우 | 후보 원칙 |
 | --- | --- |

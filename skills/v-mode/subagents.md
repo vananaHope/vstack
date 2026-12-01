@@ -8,7 +8,7 @@
 
 - 바로와 맡기기 갈래에서 일하는 Claude: 맡기기의 구현자, 명세를 준비하거나 바로 갈래를 처리하는 관리자.
 - 적용하지 않는 곳: 지휘의 계약 작업자(조사 서브에이전트를 띄우지 않는다. 구현자의 Comment Sicko만 예외다, [contracts/worker-contract.md](contracts/worker-contract.md)), 맡기기의 검토자.
-- 사용자가 실행한 스킬(예: mattpocock-skills의 코드 검토 스킬)이 자기 서브에이전트를 정하면 그 스킬을 따른다. 맡기기의 구현자가 이 줄을 근거로 아래 제한을 스스로 풀지는 않는다.
+- 사용자가 실행한 스킬(예: mattpocock-skills의 코드 검토 스킬, pstack 원문 스킬 `how`)이 자기 서브에이전트를 정하면 그 스킬을 따른다. 원문 스킬은 [pstack-skills.md](pstack-skills.md) "Cursor 이름 읽기"대로 띄운다. 맡기기의 구현자가 이 줄을 근거로 아래 제한을 스스로 풀지는 않는다.
 
 ## 무엇을 쓰는가
 

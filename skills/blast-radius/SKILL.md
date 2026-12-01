@@ -4,13 +4,13 @@ description: "Find what a change could break somewhere else before it ships, bey
 disable-model-invocation: true
 ---
 
-> vstack copy of pstack `blast-radius` (0.15.46). Local edits are listed in UPSTREAM.md. In a vstack task, "the manager" is whoever assigned the task; outside one, it is the user.
+> vstack copy of pstack `blast-radius` (0.15.50). Local edits are listed in UPSTREAM.md. In a vstack task, "the manager" is whoever assigned the task; outside one, it is the user.
 
 # Blast radius
 
 Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
 
-This is a different question from what the code does or why it's shaped that way. Blast radius tells you what it breaks somewhere else.
+Companion to `how` and `why`. `how` tells you what the code does. `why` tells you why it's shaped that way. Blast radius tells you what it breaks somewhere else.
 
 Listing the callers is not the job. The agent can grep those in a second. The job is the breakage grep won't show you.
 
@@ -47,7 +47,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 - **Cleared.** What you checked and why it's fine.
 - **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
 
-Write it plainly, cite real code, and strip anything private before it goes anywhere public.
+Write it through [`unslop`](../unslop/SKILL.md), cite real code, and strip anything private before it goes anywhere public.
 
 ## Where the proof lives
 

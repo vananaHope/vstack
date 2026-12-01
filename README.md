@@ -2,7 +2,7 @@
 
 Claude Code 플러그인이자 Codex CLI·Antigravity CLI에서도 쓰는 스킬 묶음. `v-mode` 라우터가 요청에 맞는 레시피를 고르고, 레시피는 원칙과 검증 계약을 지키며 일한다. mattpocock 정렬 스킬(무엇을, 왜), pstack 원칙과 검증(어떻게 제대로), 지휘(누가, 언제)를 하나로 묶는다.
 
-> 0.35.0(2026-12-01), 계약 `vstack-contract@8`. 시범 저장소와 실제 프로젝트에서 맡기기와 지휘를 끝까지 돌렸다([pilot-6.md](docs/pilot-6.md)). 0.26.0~0.35.0에서 더한 함께 진행, 기준 브랜치, 병합 위치, Antigravity 작업자, Codex·Antigravity 관리자, 여유 균형 배치, Antigravity 구현자의 swarm, 주석 정리(Comment Sicko 서브에이전트)는 아직 시범으로 돌려 보지 않았다. 세 도구에 플러그인으로 설치하는 것은 사용자 컴퓨터에서 확인했다. 바뀐 내용은 [design.md](docs/design.md) "변경 이력"에 있다.
+> 1.0.0(2026-12-01), 계약 `vstack-contract@8`. 시범 저장소와 실제 프로젝트에서 맡기기와 지휘를 끝까지 돌렸다([pilot-6.md](docs/pilot-6.md)). 0.26.0~1.0.0에서 더한 함께 진행, 기준 브랜치, 병합 위치, Antigravity 작업자, Codex·Antigravity 관리자, 여유 균형 배치, Antigravity 구현자의 swarm, 주석 정리(Comment Sicko 서브에이전트), pstack에서 원문 그대로 가져온 사용자 명령 스킬 열 개는 아직 시범으로 돌려 보지 않았다. 세 도구에 플러그인으로 설치하는 것은 사용자 컴퓨터에서 확인했다. 바뀐 내용은 [design.md](docs/design.md) "변경 이력"에 있다.
 
 ## 설치
 

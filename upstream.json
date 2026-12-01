@@ -4,8 +4,8 @@
     "pstack": {
       "repo": "https://github.com/cursor/plugins",
       "path": "pstack",
-      "version": "0.15.46",
-      "commit": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "version": "0.15.50",
+      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Lauren Tan",
       "license_file": "licenses/pstack-LICENSE"
@@ -33,7 +33,7 @@
     }
   },
   "modes": {
-    "verbatim": "원문 그대로. 고치지 않는다. 안의 다른 스킬 언급은 출처 참조이며 실행하지 않는다.",
+    "verbatim": "원문 그대로. 고치지 않는다. 안의 다른 스킬 언급은 출처 참조이며 작업자는 실행하지 않는다. 관리자가 사용자 명령으로 따르는 원문 스킬(8단계)은 skills/v-mode/pstack-skills.md대로 읽는다.",
     "adapted": "복사한 뒤 고친다. 고친 내용은 UPSTREAM.md에 적는다. 실행 경로이므로 링크·표기·closure 검사 대상이다.",
     "extracted": "원문의 일부만 떼어 새 파일로 만든다. 원문이 가리키는 파일 가운데 가져오지 않는 것은 dropped에 이유와 함께 적는다.",
     "moved": "vstack이 이어받아 소유한다. 원본 저장소는 아카이브한다. 원본과 대조하지 않으므로 closure 검사 대상이 아니다."
@@ -291,7 +291,7 @@
       "source": "pstack",
       "from": "skills/benchmark-checklist",
       "to": "skills/benchmark-checklist",
-      "mode": "adapted"
+      "mode": "verbatim"
     },
     {
       "stage": 7,
@@ -313,6 +313,89 @@
       "from": "agents/comment-sicko.md",
       "to": "agents/comment-sicko.md",
       "mode": "adapted"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/architect",
+      "to": "skills/architect",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/how",
+      "to": "skills/how",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/in-your-own-words",
+      "to": "skills/in-your-own-words",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/reframe",
+      "to": "skills/reframe",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/sharpen",
+      "to": "skills/sharpen",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/teach",
+      "to": "skills/teach",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/technical-writing",
+      "to": "skills/technical-writing",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/typescript-best-practices",
+      "to": "skills/typescript-best-practices",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/unslop",
+      "to": "skills/unslop",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/why",
+      "to": "skills/why",
+      "mode": "verbatim"
+    },
+    {
+      "stage": 8,
+      "source": "pstack",
+      "from": "skills/poteto-mode/SKILL.md",
+      "to": "skills/v-mode/principles.md",
+      "mode": "extracted",
+      "dropped": [
+        {
+          "path": "playbooks/prototype.md",
+          "reason": "원칙 색인(Principles 절)만 떼어 온다. 플레이북은 가져오지 않는다(프로토타입은 mattpocock-skills의 prototype과 겹친다)"
+        }
+      ]
     }
   ],
   "own": [
@@ -391,6 +474,10 @@
     {
       "stage": 7,
       "to": "skills/no-comments/before-review.md"
+    },
+    {
+      "stage": 8,
+      "to": "skills/v-mode/pstack-skills.md"
     }
   ],
   "runtime_commands": {
