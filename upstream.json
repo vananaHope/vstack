@@ -1,5 +1,5 @@
 {
-  "contract": "vstack-contract@7",
+  "contract": "vstack-contract@8",
   "sources": {
     "pstack": {
       "repo": "https://github.com/cursor/plugins",
@@ -311,7 +311,7 @@
       "stage": 7,
       "source": "pstack",
       "from": "agents/comment-sicko.md",
-      "to": "skills/no-comments/comment-sicko.md",
+      "to": "agents/comment-sicko.md",
       "mode": "adapted"
     }
   ],
@@ -387,6 +387,10 @@
     {
       "stage": 7,
       "to": "skills/no-comments/review-check.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/no-comments/before-review.md"
     }
   ],
   "runtime_commands": {

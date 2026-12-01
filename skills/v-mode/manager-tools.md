@@ -54,7 +54,7 @@
 - Claude Code: [subagents.md](subagents.md)대로 `vstack:explorer`를 쓴다.
 - Codex, Antigravity: 서브에이전트를 쓰지 않고 관리자가 직접 찾아 읽는다. 두 도구에도 서브에이전트가 있지만 vstack의 읽기 전용 정의(도구 제한)를 옮기지 않았고 돌려 보지 않았다.
 
-맡기기의 구현자는 관리자 도구가 아니라 자기 계열을 따른다([delegate-spec.md](delegate-spec.md) "서브에이전트 규칙"). Antigravity 구현자는 서브에이전트 대신 swarm으로 구현을 나눈다([swarm.md](swarm.md)). 관리자 도구가 Antigravity여도 관리자는 swarm을 쓰지 않는다.
+맡기기의 구현자는 관리자 도구가 아니라 자기 계열을 따른다([delegate-spec.md](delegate-spec.md) "서브에이전트 규칙"). Antigravity 구현자는 서브에이전트 대신 swarm으로 구현을 나눈다([swarm.md](swarm.md)). 주석 정리 스킬의 Comment Sicko 서브에이전트는 구현자만 띄우고, 구현자의 도구에 없으면 구현자가 직접 한다([subagents.md](subagents.md) "Comment Sicko"). 관리자는 어느 도구에서도 띄우지 않는다. 관리자 도구가 Antigravity여도 관리자는 swarm을 쓰지 않는다.
 
 ## 새 세션에 묻기
 

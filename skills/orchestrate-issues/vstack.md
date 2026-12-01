@@ -53,7 +53,7 @@
 6. **명세 채우기**: [task-template.md](task-template.md) 또는 [review-template.md](review-template.md)의 "vstack 계약" 절을 채운다. 증거 폴더는 `<worktree>/.vstack/evidence/<작업 이름>/<시도 ID>/`, scratch는 `<worktree>/.vstack/scratch/<시도 ID>/`.
 7. **띄우기**: 바로 전에 archive.md "준비" 5(띄우기 직전 `HEAD`·status 기록)를 한다. 그다음 `--worktree path:<worktree 경로>`. 결과의 `dispatchId`, `terminal`(세션)을 시도 표에 적는다.
 
-`state.md`는 state-and-rollback.md "state.md 형식"으로 쓴다(셋째 줄 `workflow: vstack · contract: vstack-contract@7 · recipe: <id>@<버전> · 소유: vstack`, 수용 기준·시도·관문 절).
+`state.md`는 state-and-rollback.md "state.md 형식"으로 쓴다(셋째 줄 `workflow: vstack · contract: vstack-contract@8 · recipe: <id>@<버전> · 소유: vstack`, 수용 기준·시도·관문 절).
 
 ## 완료 보고를 받으면
 
@@ -145,6 +145,7 @@ steps.md 4단계에서:
 - 대상이 바뀐 뒤의 첫 rev 시도는 `scope: review`다. `rerun-only`는 대상이 그대로이고 일부 수용 기준만 다시 돌릴 때만 쓴다.
 - `review`는 필수 수용 기준 **전부**를 맡는다. 대상은 구현자 시도의 결과 대상이다.
 - 검토자를 구현자와 같은 worktree에 띄우기 전에 구현자가 멈췄는지 본다(완료 보고를 보냈다). 두 역할이 같은 worktree에 동시에 쓰지 않는다.
+- **검토 전 주석 정리**: 구현 명세(첫 구현, 지적 수정)의 "검토 전 주석 정리" 줄을 늘 채운다([before-review.md](../no-comments/before-review.md)). 구현자가 승인 증거를 만들기 전에 자기 변경이 더한 줄에 주석 정리 스킬을 돌리고, 결과를 완료 보고의 "주석 정리" 항목에 적는다. 구현자는 이때만 Comment Sicko 서브에이전트를 띄울 수 있다(worker-contract.md "일하는 방식"). 열어 둔 지목과 강제되지 않은 제약은 5단계 판정에서 검토 지적과 같이 처분한다. rebase와 재검증 명세는 "해당 없음"이다. 지휘에서 돌려 보지 않았다.
 - **주석 점검**: `scope: review` 명세에는 늘 "주석 점검" 줄을 넣는다([review-check.md](../no-comments/review-check.md) "검토의 주석 점검"). 검토자가 변경이 더한 주석과 검사 억제를 읽기 전용으로 보고, 우회를 정당화하는 주석과 정확성·안전 억제가 변명하는 코드를 지적으로 적는다. 지적은 5단계 판정에서 다른 지적과 같이 처분한다. 뿌리가 이 이슈의 범위 밖이면 "다른 이슈로 넘김"이나 "사용자에게 물음"으로 둔다. `rerun-only` 명세는 "해당 없음"이다. 이 점검은 지휘에서 돌려 보지 않았다.
 - **깨뜨릴 범위 점검**: `scope: review` 명세에서, 다음 가운데 하나면 "깨뜨릴 범위 점검" 줄에 [blast-radius](../blast-radius/SKILL.md)를 넣는다. 아니면 "해당 없음"으로 둔다. `rerun-only` 명세는 늘 "해당 없음"이다(수용 기준 재실행만 하고 지적을 쓰지 않는다). 재검토는 `review`이므로 같은 조건으로 다시 넣는다.
   - 등급이 `hard`다.

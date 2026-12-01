@@ -52,7 +52,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 7 | pstack | `skills/benchmark-checklist` | 같음 | adapted |
 | 7 | pstack | `skills/ketchup` | 같음 | adapted |
 | 7 | pstack | `skills/no-comments` | 같음 | adapted |
-| 7 | pstack | `agents/comment-sicko.md` | `skills/no-comments/comment-sicko.md` | adapted(에이전트 정의가 아니라 스킬 폴더의 규칙 파일로 둔다) |
+| 7 | pstack | `agents/comment-sicko.md` | 같음 | adapted(원본처럼 에이전트 정의로 싣는다) |
 
 ## 고친 내용
 
@@ -138,47 +138,49 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 37, 43 | `/visualize` 언급 → "a chart" | `visualize`는 vstack에 없다 |
 | (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
-### `skills/no-comments/SKILL.md`(pstack 0.15.46, 7단계, vstack 0.34.0)
+### `skills/no-comments/SKILL.md`(pstack 0.15.46, 7단계, vstack 0.35.0)
 
-원본에는 딸린 파일이 없다. 원본이 이름으로 가리키던 것은 에이전트 `comment-sicko`, 스킬 `poteto-mode`·`why`·`architect`, 원칙 둘이다. vstack에서는 맡기기의 구현자가 경로로 읽는다(`skills/v-mode/delegate.md` "주석 정리"). 원본은 부모 대화가 Comment Sicko 서브에이전트를 띄워 주석을 찾게 하고, 그 보고를 따져 받아들인 것을 부모가 고친다. vstack은 그 역할을 이렇게 옮겼다.
+원본에는 딸린 파일이 없다. 원본이 이름으로 가리키던 것은 에이전트 `comment-sicko`, 스킬 `poteto-mode`·`why`·`architect`, 원칙 둘이다. 사용자가 pstack과 최대한 같게 두기로 정했다(2026-12-01, [ADR 0021](docs/adr/0021-comment-sicko-subagent.md)). 그래서 Comment Sicko 서브에이전트를 띄우는 것, 그 보고를 따지고 거절하면 한 번 다시 돌리는 것, 뿌리를 고치는 것, 제약을 장치로 옮기자고 제안하는 것은 원본 그대로다. 다른 것은 vstack에 없는 것(부모 대화가 코드를 쓰는 것, `/why`, `/architect`, 사용자와 직접 말하는 것)뿐이다.
 
 | 원본의 역할 | vstack에서 |
 | --- | --- |
-| 부모 대화(스킬을 실행하고 코드를 고친다) | 맡기기의 구현자. 관리자는 제품 코드를 쓰지 않는다([ADR 0010](docs/adr/0010-manager-writes-no-product-code.md)) |
-| Comment Sicko 서브에이전트(주석을 쓰지 않은 새 눈) | 같은 구현자. 새 세션에서 시작해 그 주석을 쓰지 않았다. 서브에이전트는 읽기 전용 조사에만 쓰고 코드 검토를 맡기지 않으며([ADR 0009](docs/adr/0009-cross-family-review-via-orca-codex.md)), Codex와 Antigravity 작업자에게는 vstack의 서브에이전트 정의가 없다 |
-| 부모가 Sicko의 보고를 따진다(2단계) | 구현자가 한 번 따지고, 다른 계열의 검토자가 다시 따진다(`skills/no-comments/review-check.md` "주석 정리의 검토"). 관리자가 지적마다 고칠지 정한다 |
-| 사용자의 승인(5단계) | 맡기기 전에 사용자가 정한 "제약 인코딩" 값, 또는 구현자의 `ask`를 받은 관리자가 사용자에게 물어 답한다 |
+| 부모 대화(스킬을 실행하고 코드를 고친다) | 구현자(맡기기와 지휘). 관리자는 제품 코드를 쓰지 않는다([ADR 0010](docs/adr/0010-manager-writes-no-product-code.md)) |
+| Comment Sicko 서브에이전트 | 같다. `agents/comment-sicko.md`로 싣고 구현자가 띄운다. 구현자의 도구가 그 이름으로 띄우지 못하면 구현자가 정의를 읽고 직접 한다 |
+| 검토 전에 늘 돌린다(`poteto-mode` "Before review → **no-comments**") | 같다. 구현자가 완료 보고 전에 자기 변경에 돌린다(`skills/no-comments/before-review.md`) |
+| 사용자의 승인(5단계) | 명세의 "제약 인코딩" 값. 주석 정리 맡기기에서는 구현자의 `ask`를 받은 관리자가 사용자에게 물어 답할 수도 있다 |
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
-| 3 | description: "Spawn Comment Sicko, …" → "Hunt a scope's comments as Comment Sicko, …". `/vstack:no-comments`와 "맡은 구현자가 경로로 읽는다"를 더함 | 서브에이전트를 띄우지 않는다. Claude Code의 플러그인 명령 접두사 |
-| 6 뒤 | "vstack copy of pstack …"과, 맡기는 일이고 관리자는 단계를 직접 하지 않으며 구현자가 Comment Sicko 역할을 하고 다른 계열의 검토자가 따진다는 머리말 | 다른 adapted 사본과 같다. 위 역할 표 |
-| 9, 11 | "Spawn Comment Sicko." → "Hunt as Comment Sicko.". 11줄 뒤에 "그럴듯하게 들리는지가 아니라 comment-sicko.md로 판정한다" | 구현자가 그 역할을 한다 |
-| 15 | "Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree." → 명세가 적은 파일이나 diff 범위. 없으면 손대기 전에 관리자에게 묻는다. 프로젝트 규칙이 쓰라고 정한 주석은 남긴다 | 구현자는 기준 커밋의 깨끗한 새 worktree에서 시작하므로 작업 트리의 변경이 없고, 범위는 관리자가 맡기기 전에 정한다. 주석을 요구하는 프로젝트 규칙과 부딪치지 않게 |
-| 19 | "Spawn `Task` with `subagent_type: "comment-sicko"`. Pass the scope. Pick each subagent's reasoning level …, per the Subagents section of the **poteto-mode** skill." → comment-sicko.md를 읽고 직접 찾는다. 지운 것만 따로 커밋한다(주석만 바뀐다). `MUST KILL` 억제는 그 심볼을 고치는 커밋에서, 제약 주석은 5단계에서 지운다. 찾은 결과를 6단계까지 가지고 있는다 | `poteto-mode`는 vstack에 없다. 주석만 지운 커밋을 따로 두면 검토자가 "코드를 건드리지 않았다"를 diff로 확인한다. 억제를 먼저 지우면 검사 명령이 그 커밋에서 실패한다. 원본은 제약 주석을 찾을 때 지우는지 5단계에서 지우는지 적지 않아서 5단계로 정했다 |
-| 20 | "Inspect its report and diff." → "검토자가 볼 방식으로 찾은 결과와 diff를 본다". "run `/why` on it" → "이력을 읽는다". "Revert and rerun one rejected report with the failure named. Reject a second, report it open, and fail `/no-comments`." → 따져서 바뀐 것을 주석 커밋에 합치고, 검토를 받은 뒤의 수정은 새 커밋으로 한다. 거절 목록과 판정 규칙은 그대로다 | `why`는 vstack에 없다(조사 레시피는 관리자가 바로 갈래에서 따른다). 거절하고 다시 돌릴 따로 선 보고가 없다. 검토자의 지적은 맡기기의 수정과 재검토(두 번까지)로 간다 |
-| 21 | "run `/architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements." → 스케치를 직접 한 번 쓴다(데이터 모양 먼저). 모양이 모듈 경계나 공용 인터페이스를 넘거나 범위를 벗어나면 만들지 않고 관리자에게 묻고, 만들라는 답이 없으면 열어 둔다 | `architect`는 vstack에 없다. 맡기기는 한 단위의 일이고, 공용 인터페이스를 바꾸는 일은 묻는다(`correct` 레시피의 구조 층과 같은 경계) |
-| 22 | 지목마다 커밋 하나, 열어 둔 지목의 억제는 그대로 둔다는 문장을 더함. 원칙 둘의 이름을 링크로 | 실행 경로 표기(`FORMAT.md`). 검사 명령이 `H`에서 통과해야 한다 |
-| 23 | "Wait for interactive approval. Unattended and eval require caller pre-approval." → 승인은 사용자의 것이다. 명세가 사전 승인이면 진행, 묻는다면 제안을 `ask` 하나에 모아 관리자에게 보내고 턴을 끝냄, 하지 않는다면 모두 거절로 본다. 제약마다 커밋 하나 | 작업자는 사용자와 직접 말하지 않는다 |
-| 24 | "reruns, architect sketch" → 남긴 주석과 그 예외, `MUST KILL` 지목마다 심볼과 고침·열어 둠, 스케치. 보고는 명세의 완료 보고에 싣는다 | 검토자가 남긴 주석의 근거를 따질 수 있게. 다시 돌리기가 없다 |
+| 3 | description에 `/vstack:no-comments`와 "구현자가 검토 전마다 경로로 읽는다"를 더함 | Claude Code의 플러그인 명령 접두사. 누가 읽는지 |
+| 6 뒤 | "vstack copy of pstack …"과, 관리자는 단계를 직접 하지 않고 구현자가 두 곳(검토 전, 주석 정리 맡기기)에서 따르며 다른 계열의 검토자가 따진다는 머리말 | 다른 adapted 사본과 같다. 위 역할 표 |
+| 15 | "Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree." → 명세가 적은 파일이나 diff 범위. 없으면 손대기 전에 관리자에게 묻는다. 프로젝트 규칙이 쓰라고 정한 주석은 남긴다 | 기준 브랜치가 `main`이 아닐 수 있고(기준 브랜치는 지휘마다 정한다), 범위는 명세가 정한다. 주석을 요구하는 프로젝트 규칙과 부딪치지 않게 |
+| 19 | "Spawn `Task` with `subagent_type: "comment-sicko"`." → "Spawn the `comment-sicko` subagent (`vstack:comment-sicko` in Claude Code)." "Pick each subagent's reasoning level …, per the Subagents section of the **poteto-mode** skill."을 지움. 도구가 그 이름으로 띄우지 못하면 정의를 읽고 직접 하고 보고에 적는다, 다른 서브에이전트로 대신하지 않는다를 더함 | 플러그인 에이전트의 이름공간. `poteto-mode`는 vstack에 없다. Codex와 Antigravity 작업자가 이 정의를 서브에이전트로 읽는지 돌려 보지 않았다 |
+| 20 | "run `/why` on it" → "read its history (`git log -S`, `git blame`)". "Reject a second, report it open, and fail `/no-comments`." → "Reject a second, revert it, and report the hunt failed and open." 받아들인 삭제만 따로 커밋한다, `MUST KILL` 억제는 그 심볼을 고치는 커밋에서 지운다를 더함 | `why`는 vstack에 없다. 실패는 완료 보고로 알린다. 주석만 지운 커밋을 따로 두면 검토자가 "코드를 건드리지 않았다"를 diff로 확인한다. 억제를 먼저 지우면 검사 명령이 그 커밋에서 실패한다 |
+| 21 | "run `/architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements." → 스케치를 직접 한 번 쓴다(데이터 모양 먼저). 모양이 모듈 경계나 공용 인터페이스를 넘거나 범위를 벗어나면 만들지 않고 스케치와 함께 열어 둔 것으로 보고한다 | `architect`는 vstack에 없다. 맡은 일의 범위를 넘는 모양은 따로 맡기거나 지휘한다 |
+| 22 | 지목마다 커밋 하나, 열어 둔 지목의 억제는 그대로 둔다는 문장을 더함. 원칙 둘의 이름을 링크로 | 실행 경로 표기(`FORMAT.md`). 검사 명령이 마지막 커밋에서 통과해야 한다 |
+| 23 | "Wait for interactive approval. Unattended and eval require caller pre-approval." → 작업자는 사람 없이 돌므로 승인은 명세가 싣는다. 사전 승인이면 장치로 옮기고 지움, 묻는다면 제안을 `ask` 하나에 모아 관리자에게 보내고 턴을 끝냄, 값이 없거나 하지 않는다면 지우고 열어 둠 | 원본의 사람 없는 실행 규칙을 vstack의 명세로 옮겼다. 작업자는 사용자와 직접 말하지 않는다 |
+| 24 | "architect sketch" → "sketches". 남긴 주석과 그 예외, `MUST KILL` 지목마다 심볼과 고침·열어 둠을 더함. 보고는 명세의 완료 보고에 싣는다 | 검토자가 남긴 주석의 근거를 따질 수 있게 |
 | (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 사용자가 부를 때만 돌게([manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
-### `skills/no-comments/comment-sicko.md`(pstack 0.15.46 `agents/comment-sicko.md`, 7단계, vstack 0.34.0)
+### `agents/comment-sicko.md`(pstack 0.15.46 `agents/comment-sicko.md`, 7단계, vstack 0.35.0)
 
-원본은 플러그인의 에이전트 정의(`subagent_type: "comment-sicko"`)다. vstack은 에이전트로 싣지 않고 스킬 폴더의 규칙 파일로 둔다. `agents/`에 두면 Claude Code가 도구 제한 없는 서브에이전트로 올리는데, vstack의 서브에이전트는 읽기 전용 조사 하나(`vstack:explorer`)뿐이다(ADR 0009). 예외 목록, 억제 규칙, 냄새 규칙, `MUST KILL` 규칙, 말투는 그대로다.
+원본과 같이 플러그인의 에이전트 정의로 싣는다(Claude Code에서 `vstack:comment-sicko`). 도구 제한과 모델 줄이 없는 것도 원본과 같다. 예외 목록, 억제 규칙, 냄새 규칙, `MUST KILL` 규칙, 말투, 첫 출력은 그대로다. vstack에서 파일을 고치는 서브에이전트는 이것 하나다([ADR 0021](docs/adr/0021-comment-sicko-subagent.md), `skills/v-mode/subagents.md` "Comment Sicko"). 검토자는 이 파일의 판정 규칙만 읽고 띄우지 않는다.
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
-| 1~4 | frontmatter(`name`, `description`)를 지우고 "vstack copy of pstack …" 머리말을 둠: 서브에이전트 정의가 아니다, 이 파일을 읽는 작업자가 찾는 동안 Comment Sicko 역할을 한다, 주석 정리의 구현자는 지우고 검토자는 지우지 않고 보고서에 적는다 | 에이전트로 띄우지 않는다. 읽는 쪽이 둘(구현자, 검토자)이고 권한이 다르다 |
-| 8~10 | "My first output when spawned is exactly this." / "Yes... Ha ha ha... Yes!"를 지움 | 띄우는 일이 없고, 작업자의 출력은 완료 보고나 검토 보고서다 |
-| 12 | "Feed me the parent scoped files or diff. If none exists, feed me the current diff against `main`." → "Feed me the scope the spec names." | 범위는 명세가 정한다 |
+| 3 | description 끝에 "Spawned only by the no-comments skill."을 더함 | 주석을 지우는 에이전트를 모델이 다른 일에서 스스로 고르지 않게 |
+| 12 | "If none exists, feed me the current diff against `main`." → "If none exists, I stop and say so." | 기준 브랜치가 `main`이 아닐 수 있다. 범위는 띄우는 구현자가 늘 넘긴다 |
 | 26 | "run `/why` from the **why** skill on it" → "read its history (`git log -S`, `git blame`, the pull request that added it)" | `why`는 vstack에 없다 |
 
-### `skills/no-comments/review-check.md`(vstack이 씀, 0.34.0)
+### `skills/no-comments/before-review.md`(vstack이 씀, 0.35.0)
 
-검토자가 `comment-sicko.md`의 규칙을 읽기 전용으로 쓰는 법이다. 분류는 `own`이다. 두 절이 있다.
+구현자가 검토 전에 주석 정리 스킬을 돌리는 때와 범위다. 분류는 `own`이다. pstack에서는 `poteto-mode/SKILL.md`의 한 줄("Before review → **no-comments**")이 이 일을 한다. vstack은 그 줄을 맡기기와 지휘의 구현 명세에 넣고, 명세가 이 파일을 가리킨다. vstack이 정한 것: 마지막 검증(맡기기의 수용 기준 명령, 지휘의 승인 증거) 전에 한다, 범위는 이 작업이 더하거나 고친 줄이고 옮기기만 한 코드의 주석은 뺀다, 범위를 넘는 수정은 묻지 않고 열어 둔다, 명세에 값이 없으면 제약 인코딩은 하지 않는다.
 
-- **검토의 주석 점검**: 맡기기의 검토와 지휘의 `scope: review` 검토에 늘 넣는다. pstack은 검토 전에 `/no-comments`를 돌린다(`poteto-mode/SKILL.md` "Before review → **no-comments**"). vstack에서 주석을 쓰지 않은 새 눈은 다른 계열의 검토자이므로 그 자리에 둔다. 원본과 달리 변경이 더한 줄만 보고, 찾는 것을 셋(우회를 정당화하는 주석, 정확성·안전 억제, 강제되지 않는 제약 주장)으로 좁혔다. 설명 주석까지 지적하면 지휘에서는 고칠 때마다 대상이 바뀌어 재검토가 한 번씩 더 든다. 그 밖의 주석은 다섯 개 이상일 때 수만 알린다(다섯은 vstack이 정한 값이고 검증된 값이 아니다). 제약 주장은 지적이 아니라 사람이 확인할 항목으로 적는다(원본 5단계의 승인이 사용자의 것이기 때문이다).
+### `skills/no-comments/review-check.md`(vstack이 씀, 0.35.0)
+
+검토자가 Comment Sicko 정의의 판정 규칙을 읽기 전용으로 쓰는 법이다. 분류는 `own`이다. pstack에는 없는 것이다. 두 절이 있다.
+
+- **검토의 주석 점검**: 맡기기의 검토와 지휘의 `scope: review` 검토에 늘 넣는다. 구현자가 검토 전에 주석 정리를 돌린 뒤에 남은 것을 다른 계열이 다시 본다. 구현자의 도구가 서브에이전트를 띄우지 못해 직접 했을 때는 자기 주석을 스스로 판정한 것이라 이 점검이 뒤를 받친다. 변경이 더한 줄만 보고, 찾는 것은 셋(우회를 정당화하는 주석, 정확성·안전 억제, 강제되지 않는 제약 주장)이다. 그 밖의 주석은 다섯 개 이상일 때 수만 알린다(다섯은 vstack이 정한 값이고 검증된 값이 아니다). 제약 주장은 지적이 아니라 사람이 확인할 항목으로 적는다(원본 5단계의 승인이 사용자의 것이기 때문이다).
 - **주석 정리의 검토**: 원본 2단계의 거절 목록을 검토자의 항목 아홉으로 옮겼다. 인코딩한 장치를 어겨 보아 실패하는지 보는 항목은 vstack이 더했다.
 
 ### `skills/benchmark-checklist/SKILL.md`(pstack 0.15.46, 처음 0.15.36, 7단계)
@@ -307,6 +309,7 @@ vstack이 더한 것: 누구에게 적용하는가(바로와 맡기기 갈래의
 
 레시피는 vstack이 쓴 것(`own`)이라 출처와 대조하지 않는다. 버전을 올린 변경만 적는다.
 
+- `bug-fix@11`, `feature@7`, `refactoring@8`, `investigation@7`, `correct@6`, `perf@7`, `ui-polish@9`(2026-12-01, 0.35.0): 머리말의 `contract`를 `vstack-contract@8`로 올렸다. 절차는 그대로다. `correct@6`은 "쓰지 않을 때"에 한 번 나온 우회 주석과의 경계를, "입력" 1에 주석 정리의 완료 보고를 더했다.
 - `bug-fix@7`, `feature@3`, `refactoring@4`, `investigation@3`, `correct@2`, `perf@3`, `ui-polish@5`(2026-11-14, #22): 머리말의 `contract`를 `vstack-contract@4`로 올렸다. `ui-polish@5`는 출처 문장에 "agent-orchestra(아카이브됨)"도 적었다. 절차는 그대로다.
 - `perf@2`(2026-11-14, #21, 처음 싣는 버전): 반영 전 초안 `perf@1`(시범에서 그 사본을 씀)에서 Codex 검토로 바꿨다. 비교 기준을 현재 확인 기준 `C`로, 판정 절차(횟수, 개선 판정식, 다시 재기)를 맡길 때 고정하게, 목표 미달과 판단 못 함은 누가 쟀든 사용자 선택으로 잇게 했다.
 - `bug-fix@6`(2026-11-14, #21): "쓰지 않을 때"의 "성능 레시피(첫 버전 미포함)"를 `perf` 레시피로 바꿨다.
