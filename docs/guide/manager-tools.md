@@ -9,12 +9,12 @@
 | 도구 | 설치 | 갱신 | v-mode 실행 | 설정 |
 | --- | --- | --- | --- | --- |
 | Claude Code | [first-run.md](first-run.md) "설치" | `/plugin update vstack` | `/vstack:v-mode` | `/vstack:configure` |
-| Codex CLI | `codex plugin marketplace add vananaHope/vstack` 뒤 플러그인 목록에서 `vstack` 설치 | `codex plugin marketplace upgrade` | `$v-mode` | `$configure` |
-| Antigravity CLI | `agy plugin install https://github.com/vananaHope/vstack` | 같은 명령을 다시 실행 | `/v-mode` | `/configure` |
+| Codex CLI | `codex plugin marketplace add vananaHope/vstack` 뒤 `codex plugin add vstack@vstack` | `codex plugin marketplace upgrade` | `$vstack:v-mode` | `$vstack:configure` |
+| Antigravity CLI | `agy plugin install https://github.com/vananaHope/vstack` | 같은 명령을 다시 실행 | `/vstack:v-mode` | `/vstack:configure` |
 
 - 한 저장소에 매니페스트가 둘 있다. Claude Code는 `.claude-plugin/plugin.json`을, Codex와 Antigravity는 뿌리의 `plugin.json`을 읽는다. 버전은 `.claude-plugin/plugin.json`이 정본이고 검사 스크립트가 둘을 맞춘다. Codex는 마켓플레이스로 `.claude-plugin/marketplace.json`을 그대로 읽는다.
 - 원칙 같은 내부 스킬은 세 도구 모두 스스로 부르지 않는다. Claude Code와 Antigravity는 SKILL.md의 `disable-model-invocation`, Codex는 스킬 폴더의 `agents/openai.yaml`을 본다.
-- 플러그인 스킬은 플러그인 이름으로 묶이므로, mattpocock-skills의 같은 이름 스킬(`tdd`, `diagnosing-bugs`)과 함께 설치해도 된다(문서로 본 것이고 돌려 보지 않았다).
+- 세 도구 모두 플러그인 스킬 이름에 플러그인 이름이 붙는다(`vstack:v-mode`). 그래서 mattpocock-skills의 같은 이름 스킬(`tdd`, `diagnosing-bugs`)과 함께 설치해도 된다. Codex에서 `~/.agents/skills/`의 두 스킬과 함께 로드되는 것을 확인했다.
 - mattpocock-skills(정렬 단계)는 Claude Code에서만 vstack과 함께 설치된다. Codex·Antigravity에서 정렬 단계를 쓰려면 그 도구에 따로 설치한다.
 
 ## 관리자 도구 정하기
@@ -41,6 +41,10 @@
 
 작업자는 관리자 도구와 관계없이 Orca가 띄운다. 어느 도구든 Orca 안의 터미널에서 연다. Antigravity 계열의 명세 점검·2차 의견·한도 측정은 관리자 도구와 관계없이 `agy -p`를 쓴다(0.30.0과 같다).
 
+## 확인한 것
+
+사용자 컴퓨터(Windows)의 격리 환경에서 0.32.0을 설치해 봤다(2026-12-01). Claude Code 2.1.333과 Codex CLI 0.172.0은 설치와 스킬 35개 로드가 오류 없이 됐다. Codex는 `.claude-plugin/marketplace.json`과 뿌리 `plugin.json`을 읽었다. Antigravity CLI 1.5.20은 설치와 다시 설치가 됐지만, SKILL.md를 24,000바이트까지만 읽어 긴 SKILL.md 둘이 잘렸고 `agents/explorer.md`의 `tools` 줄을 읽지 못했다. 0.32.1에서 둘 다 고쳤다(SKILL.md를 20,000바이트 아래로 나누고 `check-manifests.mjs`가 본다).
+
 ## 아직 돌려 보지 않은 것
 
-Codex와 Antigravity에 플러그인으로 설치해 쓰는 것, 두 도구의 관리자로 하는 맡기기와 지휘, Orca가 그 관리자를 깨우는지(못 깨우면 말을 걸 때마다 받은 편지함을 읽는다), `claude -p`의 계획 모드는 아직 시범이 없다. 처음 쓸 때 관리자가 그 사실을 알리고 진행한다.
+두 도구의 관리자로 하는 맡기기와 지휘, Orca가 그 관리자를 깨우는지(못 깨우면 말을 걸 때마다 받은 편지함을 읽는다), `claude -p`의 계획 모드는 아직 시범이 없다. 처음 쓸 때 관리자가 그 사실을 알리고 진행한다.

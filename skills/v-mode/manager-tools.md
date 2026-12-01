@@ -25,14 +25,15 @@
 | 할 일 | Claude Code | Codex | Antigravity |
 | --- | --- | --- | --- |
 | 매니페스트 | `.claude-plugin/plugin.json` | 뿌리의 `plugin.json` | 뿌리의 `plugin.json` |
-| 설치 | `/plugin marketplace add vananaHope/vstack`, `/plugin install vstack@vstack` | `codex plugin marketplace add vananaHope/vstack`(마켓플레이스는 `.claude-plugin/marketplace.json`) 뒤 플러그인 목록에서 `vstack` 설치 | `agy plugin install https://github.com/vananaHope/vstack` |
+| 설치 | `/plugin marketplace add vananaHope/vstack`, `/plugin install vstack@vstack` | `codex plugin marketplace add vananaHope/vstack`(마켓플레이스는 `.claude-plugin/marketplace.json`) 뒤 `codex plugin add vstack@vstack` | `agy plugin install https://github.com/vananaHope/vstack` |
 | 갱신 | `/plugin update vstack` | `codex plugin marketplace upgrade` | 같은 설치 명령을 다시 실행 |
-| v-mode 실행 | `/vstack:v-mode` | `$v-mode` | `/v-mode`(또는 `/vstack:v-mode`) |
-| 설정 | `/vstack:configure` | `$configure` | `/configure` |
+| v-mode 실행 | `/vstack:v-mode` | `$vstack:v-mode` | `/vstack:v-mode` |
+| 설정 | `/vstack:configure` | `$vstack:configure` | `/vstack:configure` |
 
 - 버전은 `.claude-plugin/plugin.json`이 정본이고, 뿌리의 `plugin.json`은 같은 값을 갖는다(`node <vstack>/scripts/check-manifests.mjs`가 본다).
 - mattpocock-skills(정렬 단계의 `grill-with-docs`, `to-spec`, `to-tickets`)는 Claude Code에서만 의존성으로 함께 설치된다. Codex와 Antigravity의 플러그인은 의존성을 받지 않으므로 그 도구에 따로 설치한다. 없으면 v-mode 지휘 1단계대로 사용자가 쓰는 다른 방법을 받는다.
-- 이 문서와 다른 실행 문서의 `/vstack:<스킬>`은 Claude Code의 표기다. 다른 도구에서는 위 표의 표기로 읽는다.
+- 세 도구 모두 플러그인 스킬 이름에 플러그인 이름이 붙는다(`vstack:<스킬>`). 실행 문서의 `/vstack:<스킬>`은 Claude Code와 Antigravity의 표기이고, Codex에서는 `$vstack:<스킬>`로 읽는다.
+- Antigravity는 SKILL.md를 24,000바이트까지만 읽는다. 그래서 SKILL.md는 20,000바이트 아래로 두고 긴 절차는 링크한 파일로 뺀다(`node <vstack>/scripts/check-manifests.mjs`가 본다).
 
 ## 스킬 폴더와 `<vstack>`
 
@@ -64,7 +65,7 @@
   - 셸 도구의 시간 제한은 10분 이상으로 둔다.
   - 답을 쓰기 전에 종료 코드 0, JSON의 `is_error`가 `false`, `result`에 답이 있는지 본다. 표준 오류를 파이프로 버리지 않는다.
   - 건너뛰는 조건: Claude의 한도가 `ok`·`warning`이 아니다([../orchestrate-issues/limits.md](../orchestrate-issues/limits.md)), `claude` 명령이 없다, 로그인이 없다, 종료 코드가 0이 아니다.
-  - 이 길은 아직 돌려 보지 않았다. 처음 쓸 때 걸린 시간과 확인한 값을 `spec-check.md`에 적는다.
+  - 이 길은 아직 돌려 보지 않았다. 처음 쓸 때 걸린 시간과 확인한 값을 [spec-check.md](../orchestrate-issues/spec-check.md)에 적는다.
 
 ## 관리자 계열
 

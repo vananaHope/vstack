@@ -50,15 +50,8 @@ disable-model-invocation: true
 
 크기를 보기 전에, 요청이 메인 저장소에서 이미 지휘 중인 작업에 속하는지 본다. 메인 저장소의 `.local/vstack/*/state.md` 가운데 첫 줄이 `끝`이 아닌 것, 그 작업의 브랜치·PR·worktree가 기준이다([contracts/state-and-rollback.md](contracts/state-and-rollback.md) "소유권").
 
-- 속하면 크기와 관계없이 지휘 절차로 보낸다. 그 작업의 수정, 검토 반영, "PR 올려", "병합해", "병합됐어", "그만둬"는 [../orchestrate-issues/SKILL.md](../orchestrate-issues/SKILL.md) 6단계 표와 [../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md) "그만둘 때"를 따른다. 지휘 중인 작업의 코드를 이 대화가 직접 고치지 않는다(관리자는 작업자 역할을 맡지 않는다, [contracts/worker-contract.md](contracts/worker-contract.md)).
-  - 사용자가 그 작업의 코드를 고쳐 달라고 하면(작은 수정 포함) 검토 지적처럼 받는다. 요청을 `.local/vstack/<작업 이름>/user-request-<k>.md`에 지적 형식(심각도, 내용, 근거: 사용자 요청과 시각)으로 적는다. orchestrate-issues 5단계 판정으로 `지금 고침`에 넣고 [../orchestrate-issues/fixes.md](../orchestrate-issues/fixes.md)대로 지적 수정을 맡긴다. 수정 명세의 "검토 보고서 경로"에는 그 파일(검토 보고서가 있으면 함께)을 적는다. 그 worktree에서 작업자가 일하는 중이면 그 작업자의 보고를 받은 뒤에 맡긴다(두 역할이 같은 worktree에 동시에 쓰지 않는다). 수정은 대상을 바꾸므로 재검증과 새 `review` 시도가 따른다. 그 비용이 요청에 비해 크면 맡기기 전에 말한다(고정 규칙 6).
-  - 그 작업에 속하지 않는 새 일이면: 바로 갈래는 할 수 있다. 새 맡기기는 [delegate.md](delegate.md) "지휘와 함께 진행"의 조건(쓰는 곳과 검증 자원이 겹치지 않음)이 맞으면 함께 맡긴다. 그 지휘의 관리자가 다른 세션이면 "다른 관리자의 기록"도 따른다. 새 이슈 진행은 지휘 절차로 보낸다.
-- 관리자가 바뀌었거나 다시 시작했으면 orchestrate-issues가 `state.md`와 보관된 증거로 이어 간다([../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md) "관리자 재시작", [contracts/archive.md](contracts/archive.md) "중단 복구"). 시범으로 돌려 본 것은 구현 중에 끊긴 경우 하나다. 보관 도중에 끊긴 경우, 보고 없이 멈춘 작업자가 있는 경우는 아직이다. 이어 가기 전에 사용자에게 어느 경우인지와 그 사실을 알린다.
-- `소유: vstack`이 아닌 작업이면 건드리지 않고 사용자에게 알린다. agent-orchestra 때의 작업(`.local/orchestration/*/state.md`)도 이어받지 않는다.
-- **진행 중인 맡기기**도 여기서 본다. 메인 저장소의 `.local/vstack-delegate/*/state.md` 가운데 첫 줄이 `끝`으로 시작하지 않는 것이 기준이다.
-  - 진행 중인 맡기기는 여럿일 수 있다. 요청이 어느 맡기기에 속하는지 이름, 브랜치, 하는 일로 가리고, 가릴 수 없으면 묻는다. "병합해"처럼 되돌리기 어려운 지시는 어느 맡기기인지 이름으로 확인한다.
-  - 요청이 그 일에 속하면(수정, 추가 요구, 상태, 중단, 이어 가기, 반영) [delegate.md](delegate.md)로 간다. 그 기록의 관리자가 이 세션이 아니면 그 파일의 "관리자가 다시 시작했을 때"부터다. 맡긴 worktree의 코드를 이 대화가 직접 고치지 않는다.
-  - 다른 새 일이면: 바로 갈래는 할 수 있다. 새 맡기기는 [delegate.md](delegate.md) "여러 맡기기"의 조건(서로 독립, 동시에 셋까지)이 맞으면 함께 맡긴다. 지휘도 함께 시작할 수 있다. 지휘가 고르는 이슈마다 진행 중인 맡기기와 겹치는지 [../orchestrate-issues/SKILL.md](../orchestrate-issues/SKILL.md) "새 작업 시작 조건"이 보고, 겹치는 이슈만 그 맡기기가 끝난 뒤로 미룬다. 그 맡기기의 관리자가 이 세션이 아니어도 이어받지 않고 함께 진행한다. 그 기록은 겹침 판정에만 읽는다([delegate.md](delegate.md) "다른 관리자의 기록").
+- 속하면 크기와 관계없이 지휘 절차로 보낸다. 진행 중인 맡기기에 속하면 [delegate.md](delegate.md)로 보낸다. 어느 쪽이든 그 작업의 코드를 이 대화가 직접 고치지 않는다.
+- 속하는지 가리는 법, 사용자가 그 작업의 코드를 고쳐 달라고 할 때, 속하지 않는 새 일을 함께 진행하는 조건, 관리자 재시작, 진행 중인 맡기기는 [in-progress.md](in-progress.md)를 따른다. 진행 중인 작업이나 맡기기가 하나라도 있으면 그 파일을 끝까지 읽는다.
 
 ### 1. 크기
 
@@ -131,13 +124,7 @@ disable-model-invocation: true
 
    어느 단계가 남았는지 알려 주고, 사용자가 그 명령을 실행하게 한다. 설치돼 있지 않으면 그렇게 알리고, 사용자가 쓰는 다른 방법(직접 쓴 이슈 등)을 받는다.
 2. **vstack 절 채우기**: 맡길 티켓마다 "vstack" 절이 있어야 한다. 티켓에는 바뀌지 않는 입력만 적는다: 레시피 ID와 버전, 수용 기준(`AC-<n>@<버전>`, 필수 여부, 관찰 가능한 결과, 검증 명령), seam, 실행 조건, 준비·정리(verify 스킬 경로), 건드리지 말 영역, 그리고 레시피별 입력(`bug-fix`: 재현 경로·간헐 반복, `feature`: 데이터 모양(정했으면)·범위 밖, `refactoring`: 고정 명령·목표 구조·전환 방식과 단계·영향 범위). 리팩토링의 원래 동작 기준 SHA는 배정할 때 명세에 넣는다.
-   - 역할, 시도별 증거 폴더·scratch·보고서 경로, 보관 준비처럼 [contracts/intake.md](contracts/intake.md)의 나머지 항목은 orchestrate-issues가 배정 전에 명세에 채운다. 티켓에 적지 않는다.
-   - 절이 없으면 티켓 본문과 코드로 초안을 쓰고, 사용자에게 보여 승인을 받은 뒤 티켓에 더한다(티켓 수정은 외부로 나가는 동작이다). 사용자만 정할 수 있는 항목(필수 여부, 제품 동작)은 묻는다.
-   - 검증 명령이 없으면 고정 규칙 7을 먼저 한다. 수용 기준의 검증 명령은 배정 전에 정해져야 한다([contracts/intake.md](contracts/intake.md)). 둘을 나눈다.
-     - **실행 기반**(테스트 러너, verify 스킬과 그 스크립트의 시나리오, 환경 준비): 명령이 쓰는 것이 아직 없으면 지휘를 시작하기 전에 그 지휘의 기준 브랜치([../orchestrate-issues/SKILL.md](../orchestrate-issues/SKILL.md) "기준 브랜치")에 들어가야 한다.
-     - **레시피가 작업 브랜치에서 만드는 테스트**(버그의 회귀 테스트, 기능의 동작 테스트, 리팩토링의 특성화 테스트): 미리 넣지 않는다. 명세에 그 테스트를 어디에 두고 어떤 명령으로 돌리는지(예: `node --test test/`, 그 테스트가 실행 목록에 있다)만 적으면 맡길 수 있다. 필수 수용 기준을 빼는 이유가 되지 않는다.
-     - 실행 기반을 넣는 준비 변경은 지휘 중 작업의 원격 반영([../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md) "원격 반영", 기준 브랜치에 push하지 않음)과 별개다. 그 변경은 이 대화가 쓰지 않고 맡기기로 만든다([delegate.md](delegate.md) "검증 수단이 없을 때"). 반영 방법(별도 PR, 기준 브랜치에 로컬 병합 등)을 사용자에게 확인받고, 그 방법으로 반영된 뒤에 지휘를 맡긴다.
-   - 프로젝트 설정 "이슈 저장소" 절과 [../orchestrate-issues/trackers.md](../orchestrate-issues/trackers.md)의 그 종류 절이 요구하는 것도 함께 본다: 맡길 이슈 표시(GitHub 라벨·마일스톤, 로컬 md·아티팩트의 상태 값 등 프로젝트가 정한 것)와 완료 기준의 위치(예: 본문 체크리스트). 빠졌으면 vstack 절 초안과 함께 보이고, 승인을 받아 그 종류의 방법으로 표시하고 완료 기준을 이슈에 남긴다(trackers.md 공통).
+   - 티켓에 적지 않는 항목, 절이 없을 때 초안 쓰기, 검증 명령이 없을 때, 이슈 저장소가 요구하는 표시는 [vstack-section.md](vstack-section.md)를 따른다.
 3. **지휘**: [../orchestrate-issues/SKILL.md](../orchestrate-issues/SKILL.md)를 읽고 따른다. vstack 계약 연결은 그 스킬이 가리키는 [../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md)에 있다.
 
 ## 그 밖의 요청
