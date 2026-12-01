@@ -27,7 +27,7 @@ skills/v-mode/
   delegate*.md           한 단위의 일을 작업자에게 맡기는 절차와 명세 양식(구현, 검토)
   main-repo.md           메인 저장소와 관리자 작업 트리를 정하는 규칙
   subagents.md           바로·맡기기 갈래에서 서브에이전트를 쓰는 규칙
-  pstack-skills.md       pstack 원문 스킬 열 개의 목록과 원문을 vstack에서 읽는 법(Cursor 이름, 갈래, 참조)
+  pstack-skills.md       원문 스킬 열 개의 목록과 원문을 vstack에서 읽는 법(Cursor 이름, 갈래, 참조)
   principles.md          pstack의 원칙 색인(원문 그대로 떼어 옴). 레시피 없는 일의 후보 원칙을 고를 때 봄
   swarm.md               맡기기의 Antigravity 구현자가 /swarm으로 구현을 나누는 규칙
   manager-tools.md       관리자 도구(Claude Code, Codex CLI, Antigravity CLI)마다 다른 것. 다른 실행 문서는 도구 이름 대신 이 파일을 가리킨다
@@ -42,7 +42,7 @@ skills/benchmark-checklist/
                          성능 측정이 믿을 만한지 따지는 점검표(pstack 원문 그대로. perf 레시피가 경로로 읽음)
 skills/architect/, skills/how/, skills/why/, skills/teach/, skills/in-your-own-words/, skills/sharpen/,
 skills/reframe/, skills/unslop/, skills/technical-writing/, skills/typescript-best-practices/
-                         pstack의 사용자 명령 스킬 열 개(원문 그대로. v-mode가 pstack-skills.md를 거쳐 경로로 읽음)
+                         원문 스킬 열 개(pstack의 사용자 명령 스킬, 원문 그대로. 넷은 제목 아래에 pstack-skills.md를 읽으라는 한 줄이 더 있음)
 skills/maintain-verification-skill/
                          검증 스킬과 기능 지도가 앱과 맞는지 점검하는 스킬(pstack에서 고쳐 쓴 사본. 맡기기의 구현자가 경로로 읽음)
 skills/blast-radius/     변경이 다른 곳에서 깨뜨릴 것을 찾아 실행으로 증명하는 스킬
@@ -65,7 +65,7 @@ upstream.json            가져오는 파일 목록(정본)
 UPSTREAM.md              출처, 고친 내용, 갱신 절차
 licenses/                출처별 라이선스 원문
 scripts/
-  import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번)
+  import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번, --skip-missing-sources로 준 출처만)
   collect-references.mjs 출처 참조 목록(reference-policy.md) 생성
   check-links.mjs        실행 경로의 링크 검사
   check-manifests.mjs    세 도구의 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기(20,000바이트 이하. Antigravity는 24,000바이트까지만 읽는다), 에이전트 tools 목록 형식 검사(--write로 뿌리 plugin.json을 다시 씀)

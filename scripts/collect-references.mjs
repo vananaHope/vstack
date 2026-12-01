@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadUpstream, walkMarkdown, rel, plannedSkillNames } from './lib.mjs';
+import { loadUpstream, walkMarkdown, rel, plannedSkillNames, withAdapterLine } from './lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -41,7 +41,9 @@ for (const entry of upstream.imports.filter((e) => e.mode === 'verbatim')) {
   if (!existsSync(base)) throw new Error(`source path not found: ${base}`);
   const files = base.endsWith('.md') ? [base] : walkMarkdown(base);
   for (const file of files) {
-    const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+    // Line numbers are those of the vstack copy, so an adapter line shifts them like it does there.
+    const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    const lines = withAdapterLine(upstream, entry, rel(base, file), text).split('\n');
     lines.forEach((line, idx) => {
       for (const { kind, re } of PATTERNS) {
         for (const m of line.matchAll(re)) {
@@ -73,7 +75,7 @@ const md = [
   '',
   'verbatim 원문 안의 참조는 가리키는 곳이 vstack 안이든 밖이든 모두 **출처 참조**다. 작업자는 따라가지 않는다([priority.md](priority.md) "출처 참조").',
   '',
-  '관리자가 사용자 명령으로 따르는 pstack 원문 스킬(`how`, `teach` 등)은 [pstack-skills.md](../pstack-skills.md)대로 읽는다. 그때 관리자는 vstack 안을 가리키는 참조를 따라간다. 작업자의 규칙은 그대로다.',
+  '관리자가 사용자 명령으로 따르는 원문 스킬(`how`, `teach` 등)은 [pstack-skills.md](../pstack-skills.md)대로 읽는다. 그때 관리자는 vstack 안을 가리키는 참조를 따라간다. 작업자의 규칙은 그대로다. `upstream.json`에 `adapterLine`이 붙은 원문 스킬은 제목 아래에 그 파일을 읽으라는 한 줄이 더 있고, 아래 줄 번호는 그 한 줄이 들어간 vstack의 사본 기준이다.',
   '',
   '## vstack에 없는 스킬을 가리키는 참조',
   '',
@@ -99,7 +101,7 @@ function replacement(name) {
     'benchmark-checklist': '수치 주장은 원칙 `explain-the-number` 본문의 절차만 따른다',
     'typescript-best-practices': '원칙 `type-system-discipline` 본문만 따른다',
     'maintain-verification-skill': '첫 버전 미포함. 기능 지도가 낡았으면 관리자에게 알린다',
-    arena: '실행하지 않는다. 혼자 스케치한 것이라고 밝히고, 다른 계열의 두 번째 의견이 필요한지 사용자에게 묻는다([pstack-skills.md](../pstack-skills.md))',
+    arena: '실행하지 않는다. 혼자 스케치한 것이라고 밝힌다. 작업자는 완료 보고에 그렇게 적고, 두 번째 의견을 받을지는 관리자가 정한다. 관리자는 다른 계열의 두 번째 의견이 필요한지 사용자에게 묻는다([pstack-skills.md](../pstack-skills.md))',
   };
   return table[name] ?? '관리자에게 묻는다';
 }

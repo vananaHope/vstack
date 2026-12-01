@@ -5,6 +5,14 @@ export function loadUpstream(root) {
   return JSON.parse(readFileSync(join(root, 'upstream.json'), 'utf8'));
 }
 
+// pstack's own Claude Code tree puts one adapter line under the H1 of every skill that uses Cursor
+// names (cursor/plugins scripts/generate-pstack-harness-trees.mjs). vstack does the same for verbatim
+// entries marked `adapterLine: true`: the copy is the source plus `upstream.adapterLine`, nothing else.
+export function withAdapterLine(upstream, entry, inSrc, text) {
+  if (!entry.adapterLine || inSrc !== 'SKILL.md') return text;
+  return text.replace(/^(# .*)\n+/m, `$1\n\n${upstream.adapterLine}\n\n`);
+}
+
 export function walkFiles(dir, filter = () => true) {
   if (!existsSync(dir)) return [];
   if (statSync(dir).isFile()) return filter(dir) ? [dir] : [];

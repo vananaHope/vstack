@@ -1,6 +1,6 @@
 # 서브에이전트
 
-서브에이전트를 쓸 때의 규칙이다. 서브에이전트는 둘이다. 읽기 전용 조사 에이전트 `vstack:explorer`와, 주석 정리 스킬이 띄우는 `vstack:comment-sicko`다. 아래 절들은 조사 에이전트의 규칙이고 바로와 맡기기 갈래의 Claude에게 적용한다. 둘째는 "Comment Sicko" 절에 따로 있고, 맡기기와 지휘의 구현자(계열과 관계없이)에게 적용한다. 맡기기 구현 명세([delegate-spec.md](delegate-spec.md) "서브에이전트 규칙")와 v-mode "바로"가 이 파일을 가리킨다. 관리자 도구가 Claude Code가 아니면 관리자는 서브에이전트를 쓰지 않고 직접 찾아 읽는다([manager-tools.md](manager-tools.md) "조사 서브에이전트").
+서브에이전트를 쓸 때의 규칙이다. vstack이 정의한 서브에이전트는 둘이다. 읽기 전용 조사 에이전트 `vstack:explorer`와, 주석 정리 스킬이 띄우는 `vstack:comment-sicko`다. 아래 절들은 조사 에이전트의 규칙이고 바로와 맡기기 갈래의 Claude에게 적용한다. 둘째는 "Comment Sicko" 절에 따로 있고, 맡기기와 지휘의 구현자(계열과 관계없이)에게 적용한다. 맡기기 구현 명세([delegate-spec.md](delegate-spec.md) "서브에이전트 규칙")와 v-mode "바로"가 이 파일을 가리킨다. 관리자 도구가 Claude Code가 아니면 관리자는 서브에이전트를 쓰지 않고 직접 찾아 읽는다([manager-tools.md](manager-tools.md) "조사 서브에이전트").
 
 이 파일은 `<vstack>/skills/v-mode/subagents.md`다.
 
@@ -8,13 +8,13 @@
 
 - 바로와 맡기기 갈래에서 일하는 Claude: 맡기기의 구현자, 명세를 준비하거나 바로 갈래를 처리하는 관리자.
 - 적용하지 않는 곳: 지휘의 계약 작업자(조사 서브에이전트를 띄우지 않는다. 구현자의 Comment Sicko만 예외다, [contracts/worker-contract.md](contracts/worker-contract.md)), 맡기기의 검토자.
-- 사용자가 실행한 스킬(예: mattpocock-skills의 코드 검토 스킬, pstack 원문 스킬 `how`)이 자기 서브에이전트를 정하면 그 스킬을 따른다. 원문 스킬은 [pstack-skills.md](pstack-skills.md) "Cursor 이름 읽기"대로 띄운다. 맡기기의 구현자가 이 줄을 근거로 아래 제한을 스스로 풀지는 않는다.
+- 사용자가 실행한 스킬(예: mattpocock-skills의 코드 검토 스킬, 원문 스킬 `how`)이 자기 서브에이전트를 정하면 그 스킬을 따른다. `how`는 사용자가 `/vstack:how`를 실행했거나 사용자가 실행한 `teach`가 부를 때만 여기에 든다. v-mode가 조사 레시피로 보낸 질문은 들지 않는다. 띄우는 법은 [pstack-skills.md](pstack-skills.md) "Cursor 이름 읽기"에 있다(Claude Code의 읽기 전용 종류 `Explore`). 맡기기의 구현자가 이 줄을 근거로 아래 제한을 스스로 풀지는 않는다.
 
 ## 무엇을 쓰는가
 
 vstack 플러그인의 조사 에이전트 `vstack:explorer`를 띄운다. 정의([agents/explorer.md](../../agents/explorer.md))가 모델(`sonnet`)과 도구(읽기·검색 셋, 셸 없음)를 정하고, 에이전트가 지킬 규칙(읽기 전용, 판단하지 않음, 사실마다 파일과 줄)도 거기 있다. 부를 때 모델이나 종류를 따로 적지 않는다. 읽기 전용 조사에만 쓴다.
 
-`vstack:explorer`가 목록에 없으면(플러그인이 이 버전보다 오래됨) 서브에이전트를 쓰지 않고 직접 찾아 읽는다. 다른 종류로 대신 띄우지 않는다.
+`vstack:explorer`가 목록에 없으면(플러그인이 이 버전보다 오래됨) 서브에이전트를 쓰지 않고 직접 찾아 읽는다. 조사 에이전트를 다른 종류로 대신 띄우지 않는다.
 
 ## 언제 쓰는가
 

@@ -835,13 +835,15 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **바꾼 것.**
 
-- **원문 그대로 가져온 스킬 열 개**(8단계): `architect`, `how`, `why`, `teach`, `in-your-own-words`, `sharpen`, `reframe`, `unslop`, `technical-writing`, `typescript-best-practices`. v-mode "그 밖의 요청"이 `skills/v-mode/pstack-skills.md`로 보낸다. 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 스킬마다 Codex용 `agents/openai.yaml`을 두었다.
+- **원문 스킬 열 개**(8단계): `architect`, `how`, `why`, `teach`, `in-your-own-words`, `sharpen`, `reframe`, `unslop`, `technical-writing`, `typescript-best-practices`. v-mode "그 밖의 요청"이 `skills/v-mode/pstack-skills.md`로 보낸다. 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 스킬마다 Codex용 `agents/openai.yaml`을 두었다.
+- **넷에는 제목 아래 한 줄을 더했다.** Cursor의 이름이나 다른 스킬의 이름을 쓰는 `architect`, `how`, `teach`, `technical-writing`은 사용자가 v-mode 없이 `/vstack:how`처럼 바로 실행해도 `pstack-skills.md`가 읽히게, 그 파일을 먼저 읽으라는 한 줄을 제목 아래에 둔다. pstack이 Claude Code용 생성본(`harness/pstack/claude-code/`)의 같은 네 스킬에 넣는 줄과 같은 자리다. `upstream.json`의 `adapterLine`으로 표시하고 `scripts/import.mjs`가 넣는다. 그 한 줄 말고는 원문과 같다. 나머지 여섯은 글자까지 같다. 독립 리뷰와 Codex 자동 리뷰가 이 길이 비어 있다고 짚어서 더했다.
 - **`skills/v-mode/pstack-skills.md`**: 열 개의 목록, 갈래, Cursor 이름을 세 관리자 도구에서 읽는 법, 다른 스킬을 가리키는 참조를 다루는 법. 원문과 다르게 읽을 것은 이 파일에만 있다.
 - **`skills/v-mode/principles.md`**: pstack `poteto-mode`의 원칙 색인을 원문 그대로 떼어 왔다. v-mode "후보 원칙"이 레시피 없는 일의 후보를 여기서도 고른다.
 - **`benchmark-checklist`를 원문으로 되돌렸다.** Windows 명령, 숫자를 싣는 곳, 플레이북 언급을 읽는 법은 성능 레시피의 "실행 조건"으로 옮겼다(`perf@8`).
-- **`blast-radius`의 두 문장을 원문으로 되돌렸다**(`how`·`why`와의 관계, `unslop`으로 쓴다).
-- **조사 레시피를 줄였다**(`investigation@8`). pstack 플레이북의 순서대로 코드를 따라가고, 어떻게는 `how`를, 왜는 `why`를 읽고 따른다. 크기 나누기, 각도별 조사 에이전트, 근거 범주, 신뢰 단계 표는 뺐다.
-- **출처 참조 목록을 다시 만들었다.** 바깥 참조는 `architect`의 `arena` 하나다. 관리자가 사용자 명령으로 따를 때 vstack 안을 가리키는 참조를 따라간다는 문장을 더했다. 작업자의 규칙은 그대로다.
+- **`blast-radius`의 두 문장을 원문으로 되돌렸다**(`how`·`why`와의 관계, `unslop`으로 쓴다). `no-comments`도 `why`와 `architect`를 풀어 썼던 두 문장을 되돌렸다.
+- **조사 레시피를 줄였다**(`investigation@8`). pstack 플레이북의 순서대로 관리자가 코드를 직접 따라가고, 왜를 묻는 질문은 `why`를 읽고 따른다. 넓게 훑어야 하면 지금처럼 조사 에이전트를 쓴다. `how`는 부르지 않는다. pstack에서도 `how`는 사용자가 실행하는 별도 명령이다. 크기 나누기, 각도별 조사 에이전트, 코드 기준점 명령, 근거 범주, 신뢰 단계 표는 뺐다. 그래서 "왜" 답에서 찾아본 곳 목록과 신뢰 단계, 기록끼리 다를 때 나란히 적으라는 규칙이 사라진다.
+- **출처 참조 목록을 다시 만들었다.** 바깥 참조는 `architect`의 `arena` 하나다. 대신 따를 것을 작업자와 관리자로 나눠 적었다. 관리자가 사용자 명령으로 따를 때 vstack 안을 가리키는 참조를 따라간다는 문장을 더했다. 작업자의 규칙은 그대로다.
+- **`scripts/import.mjs`에 `--skip-missing-sources`를 더했다.** 주지 않은 출처의 항목은 건너뛴다. pstack 원본만 주고 원문 그대로인 항목을 덮거나(`--check`로) 견줄 수 있다.
 - 고쳐 쓴 사본의 첫머리 버전 표시를 0.15.50으로 고쳤다.
 
 **그대로 둔 것.** v-mode, 세 갈래, 계약(`vstack-contract@8`), 레시피 `bug-fix`·`feature`·`refactoring`·`ui-polish`·`correct`, 맡기기와 지휘의 절차, 프로젝트 설정, 서브에이전트 규칙. 고쳐 쓴 사본 `ketchup`, `create-verification-skill`, `maintain-verification-skill`은 남은 차이가 모두 작업자 계약이나 vstack 기록 읽기라서 그대로다.
@@ -850,7 +852,7 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **버전.** 사용자 결정으로 1.0.0이다. 계약 번호는 올리지 않았다. 작업자가 따르는 규칙과 판정식이 그대로다.
 
-**검사.** `node scripts/check-links.mjs --source pstack=<cursor/plugins> --source mattpocock-skills=<설치본>`, `node scripts/collect-references.mjs --check`, `node scripts/check-manifests.mjs`, python 단위 테스트가 통과한다. 원문 그대로인 스킬 35개(원칙 24, `benchmark-checklist`, 8단계 열 개)가 0.15.50 원문과 같음을 `diff -r`로 확인했다.
+**검사.** `node scripts/check-links.mjs --source pstack=<cursor/plugins> --source mattpocock-skills=<설치본>`, `node scripts/collect-references.mjs --check`, `node scripts/check-manifests.mjs`, python 단위 테스트가 통과한다. 원문 그대로인 스킬 35개(원칙 24, `benchmark-checklist`, 8단계 열 개)를 `node scripts/import.mjs --stage 8 --source pstack=<cursor/plugins> --skip-missing-sources --check`로 0.15.50 원문과 견줬다. 31개는 글자까지 같고, 넷은 제목 아래 한 줄만 다르다.
 
 **돌려 보지 않았다.** 새 스킬 열 개와 줄인 조사 레시피를 세 도구 어디에서도 실행해 보지 않았다.
 
@@ -943,4 +945,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 세 계열 여유 균형 배치(플러그인 0.33.0, 31절): 배치 방식 `고정`(기본)·`여유 균형`을 지휘의 "등급별 배치"와 맡기기의 "맡기기 배치"에 더했다. `여유 균형`은 구현자를 고를 때 주간 여유가 목록 앞 후보보다 격차(기본 25%p) 이상 큰 계열로 옮기고, 짧은 창 상한(기본 60%)과 다른 계열 검토자를 지킨다. 맡기기의 구현자가 목록을 받는다. `agy_limit.py`에 `elapsed_percent`와 5분 보관(`--max-age`)을 더했다. 계약은 그대로다(`vstack-contract@7`).
 - 맡기기의 Antigravity 구현자는 swarm으로(플러그인 0.34.0, 32절, ADR 0020): 맡기기에서 고른 구현자가 `antigravity`면 구현자가 조정자가 되어 Antigravity의 `/swarm`으로 구현 조각을 병렬로 나눈다(`swarm.md`). 구성원은 한 worktree에서 겹치지 않는 파일을 고치고, 커밋·수용 기준 실행·완료 보고는 조정자가 한다. `/swarm`을 시작하지 못하면 혼자 구현한다. 지휘, 관리자, 검토자, Claude·Codex 구현자는 그대로다. 계약은 그대로다(`vstack-contract@7`).
 - 주석 정리를 pstack처럼(플러그인 0.35.0, 33절, ADR 0021, 계약 `vstack-contract@8`): pstack `no-comments`를 `skills/no-comments/`로, 에이전트 `comment-sicko`를 `agents/comment-sicko.md`로 가져왔다(adapted). 구현자가 완료 보고 전에 자기 변경에 주석 정리 스킬을 늘 돌리고, 그 스킬이 Comment Sicko 서브에이전트를 띄워 주석을 지우게 한다(`before-review.md`, 맡기기와 지휘의 구현 명세). 도구가 띄우지 못하면 구현자가 직접 한다. 이미 있는 코드의 주석 정리는 맡기기의 레시피 없는 일이다. 검토에는 주석 점검(우회를 정당화하는 주석, 정확성·안전 억제, 강제되지 않는 제약 주장)이 늘 들어간다. 작업자 계약에 구현자의 Comment Sicko 예외를 더했고, 레시피 버전을 올렸다(`correct@6`은 주석 정리와의 경계도 더했다). mattpocock-skills와 겹치지 않는다. 시범으로 돌려 보지 않았다.
-- pstack과 같게 맞추기와 1.0.0(플러그인 1.0.0, 34절, ADR 0022): pstack 기준을 0.15.50으로 올렸다. 사용자 명령 스킬 열 개(`architect`, `how`, `why`, `teach`, `in-your-own-words`, `sharpen`, `reframe`, `unslop`, `technical-writing`, `typescript-best-practices`)와 원칙 색인을 원문 그대로 가져오고, 다르게 읽을 것은 `pstack-skills.md`에 모았다. `benchmark-checklist`를 원문으로 되돌리고(`perf@8`), `blast-radius`의 두 문장을 되돌리고, 조사 레시피를 pstack 플레이북에 맞춰 줄였다(`investigation@8`). 계약은 그대로다(`vstack-contract@8`).
+- pstack과 같게 맞추기와 1.0.0(플러그인 1.0.0, 34절, ADR 0022): pstack 기준을 0.15.50으로 올렸다. 원문 스킬 열 개(`architect`, `how`, `why`, `teach`, `in-your-own-words`, `sharpen`, `reframe`, `unslop`, `technical-writing`, `typescript-best-practices`)와 원칙 색인을 원문 그대로 가져오고, 다르게 읽을 것은 `pstack-skills.md`에 모았다. 넷에는 그 파일을 읽으라는 한 줄만 제목 아래에 더했다. `benchmark-checklist`를 원문으로 되돌리고(`perf@8`), `blast-radius`와 `no-comments`의 문장을 되돌리고, 조사 레시피를 pstack 플레이북에 맞춰 줄였다(`investigation@8`). 계약은 그대로다(`vstack-contract@8`).

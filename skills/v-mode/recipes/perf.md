@@ -43,7 +43,7 @@ pstack의 `playbooks/perf-issue.md`를 따른다. 고치는 일마다 측정을 
 - 맡기기의 구현 명세가 정한 권한을 따른다.
 - 비교 기준 `C`를 재는 사본은 worktree 밖 OS 임시 폴더의 새 폴더에 `git archive <C>`로 풀어 만든다. 명세의 "사본 입력"대로 무시 파일(설치한 의존성 등)을 넣는다. 끝나면 지운다.
 - 프로파일러와 추적 도구는 결과를 늦추므로 보고하는 측정과 따로 돌린다(benchmark-checklist 1). 그 출력은 OS 임시 폴더에 둔다.
-- [benchmark-checklist](../../benchmark-checklist/SKILL.md)는 pstack 원문 그대로다. 이렇게 읽는다. 부하와 코어 수를 보는 `uptime`·`nproc`는 Windows에서 `Get-Counter '\Processor(_Total)\% Processor Time'`과 `Get-CimInstance Win32_Processor`로 본다. "Report"의 "PR body"는 완료 보고다. 머리 숫자는 하나만 두고, 실행 기록과 범위와 한계 요인의 근거는 완료 보고에 싣는다. 끝의 "Used by"가 말하는 플레이북은 출처 참조이고, 따르는 절차는 이 레시피다.
+- [benchmark-checklist](../../benchmark-checklist/SKILL.md)는 pstack 원문 그대로다. 이렇게 읽는다. 부하와 코어 수를 보는 `uptime`·`nproc`는 Windows에서 `Get-Counter '\Processor(_Total)\% Processor Time'`과 `Get-CimInstance Win32_Processor`로 본다. "Report"의 "PR body"는 완료 보고다. 머리 숫자는 하나만 두고, 실행 기록과 범위와 한계 요인의 근거는 완료 보고에 싣는다. 끝의 "Other perf material"이 말하는 플레이북은 출처 참조이고, 따르는 절차는 이 레시피다.
 
 ## 구현자: 새 개선
 
