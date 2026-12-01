@@ -9,6 +9,8 @@
 - 모드를 바꾸거나 되돌리기 직전
 - 메모리나 기록에 "한도 소진"이 있을 때
 - Codex와 Claude는 사용량이 들지 않으므로 깨어날 때마다 봐도 된다. Antigravity는 `agy -p /usage`가 사용량을 쓰는지 모르므로 지휘를 시작할 때와 Antigravity에게 새 작업을 맡기기 직전에만 잰다. 단, Codex 측정이 `codex exec`로 넘어간 동안(`source`가 `exec`)은 직전 측정이 30분 넘게 지났을 때만 다시 잰다.
+- `agy_limit.py`는 5분 안의 보고를 보관했다가 다시 쓴다(`source`가 `cache`). 같은 깨어남에서 여러 번 불러도 `agy -p /usage`는 한 번 돈다.
+- 배치 방식이 `여유 균형`이면([tiers.md](tiers.md) "배치 방식") Antigravity가 기준 후보가 아닌 비교 대상일 때는 `agy_limit.py --json --max-age 21600`으로 6시간 안의 보고를 다시 쓴다. 주간 창의 사용률은 Antigravity에 맡기지 않는 동안 거의 움직이지 않고, `elapsed_percent`는 스크립트가 지금 시각으로 다시 계산한다. 보관한 뒤 창이 초기화됐으면 스크립트가 새로 잰다. 비교 끝에 Antigravity를 고르면 위 "맡기기 직전" 측정(기본 5분 보관)을 그대로 하고, 그 결과가 `ok`가 아니거나 짧은 창이 상한 이상이면 다시 고른다. 그래서 `여유 균형`이 늘리는 `agy -p /usage` 호출은 6시간 넘게 재지 않았을 때의 한 번과 Antigravity에게 실제로 더 맡긴 만큼이다.
 
 ## 판정에 따른 처리
 

@@ -28,13 +28,13 @@
 | 테스트 | 없음. 작업자가 저장소 문서에서 찾는다 | 예 |
 | UI 작업 | 없음. UI도 등급 목록으로 맡긴다 | 아니오 |
 | 간단한 구현에서 뺄 영역 | 없음. 등급 기준만으로 정한다 | 아니오 |
-| 등급별 배치 | [tiers.md](../../skills/orchestrate-issues/tiers.md)의 기본 배치 | 아니오 |
+| 등급별 배치 | [tiers.md](../../skills/orchestrate-issues/tiers.md)의 기본 배치, 배치 방식 `고정` | 아니오 |
 | Codex fast (선택) | [codex-fast.md](../../skills/orchestrate-issues/codex-fast.md)의 기본값 | 아니오 |
 | 명세 점검 (선택) | `claude`(Claude Code 관리자면 관리자와 같은 모델) | 아니오 |
 | 추가 완료 조건 | 없음 | 예 |
 | 실창 검사 (선택) | 실창 잠금을 명세에 넣지 않는다 | 예 |
 | 확인 자료 (선택) | 없음 | 예 |
-| 맡기기 배치 (선택) | 구현자 `claude:opus`, 검토자 `codex` → `antigravity` → `claude` | 예(맡기기만) |
+| 맡기기 배치 (선택) | 구현자 `claude:opus`, 검토자 `codex` → `antigravity` → `claude`, 배치 방식 `고정` | 예(맡기기만) |
 | 관리자 (선택) | `claude`(Claude Code). [manager-tools.md](manager-tools.md) | 예 |
 
 ## 병합 절 예시
@@ -49,6 +49,27 @@
 ```
 
 병합 방식·방법·위치의 뜻은 [orchestrate.md](orchestrate.md) "병합 설정"에 있다.
+
+## 배치 방식
+
+세 계열(`claude`, `codex`, `antigravity`)의 주간 한도가 한쪽에 남은 채 초기화되는 일을 줄이려면 배치 방식을 `여유 균형`으로 둔다. 지휘는 "등급별 배치" 절, 맡기기는 "맡기기 배치" 절에 따로 적는다. 줄이 없으면 `고정`(목록 앞부터 한도가 `ok`인 첫 항목)이다.
+
+```
+## 등급별 배치
+
+| 등급 | 구현 목록(앞부터) | 검토 목록(앞부터) |
+| --- | --- | --- |
+| `standard` | codex@medium → antigravity@medium → claude | claude → codex → antigravity |
+
+- 배치 방식: 여유 균형
+
+## 맡기기 배치 (선택)
+
+- 구현자: claude:opus → codex@high → antigravity@high
+- 배치 방식: 여유 균형(격차 20%p)
+```
+
+`여유 균형`은 평소에는 목록 순서대로 고르고, 계열의 여유(주간 창이 지난 비율 − 사용률)가 목록 앞 후보보다 격차(기본 25%p) 이상 큰 계열이 있으면 그 계열로 옮긴다. 5시간 창 같은 짧은 창을 상한(기본 60%) 넘게 쓴 계열로는 옮기지 않고, 옮기면 다른 계열 검토자가 남지 않는 경우도 옮기지 않는다. 구현자를 고를 때만 쓰고 검토자 고르기는 그대로다. 맡기기는 구현자가 목록일 때만 쓴다. 규칙은 [tiers.md](../../skills/orchestrate-issues/tiers.md) "배치 방식"에 있다.
 
 ## 전제 확인
 
