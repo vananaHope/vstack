@@ -27,6 +27,7 @@ skills/v-mode/
   delegate*.md           한 단위의 일을 작업자에게 맡기는 절차와 명세 양식(구현, 검토)
   main-repo.md           메인 저장소와 관리자 작업 트리를 정하는 규칙
   subagents.md           바로·맡기기 갈래에서 서브에이전트를 쓰는 규칙
+  swarm.md               맡기기의 Antigravity 구현자가 /swarm으로 구현을 나누는 규칙
   manager-tools.md       관리자 도구(Claude Code, Codex CLI, Antigravity CLI)마다 다른 것. 다른 실행 문서는 도구 이름 대신 이 파일을 가리킨다
   agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(사용자만 실행하는 스킬 34개에 같은 파일)
 agents/explorer.md       읽기 전용 조사 에이전트 vstack:explorer(Sonnet, 읽기·검색 도구만)
