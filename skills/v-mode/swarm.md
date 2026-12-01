@@ -13,7 +13,7 @@ Antigravity CLI와 앱의 `/swarm <일>` 명령이다(preview). 지금 대화가
 ## 누구에게 적용하는가
 
 - 맡기기의 Antigravity 구현자. 구현자가 조정자다.
-- 적용하지 않는 곳: Claude·Codex 구현자([subagents.md](subagents.md)), 맡기기의 검토자(계열이 무엇이든 혼자 검토한다), 지휘의 계약 작업자(다른 작업자나 서브에이전트를 띄우지 않는다, [contracts/worker-contract.md](contracts/worker-contract.md)), 관리자(관리자 도구가 Antigravity여도 관리자는 제품 코드를 쓰지 않는다).
+- 적용하지 않는 곳: Claude·Codex 구현자([subagents.md](subagents.md)), 맡기기의 검토자(계열이 무엇이든 혼자 검토한다), 지휘의 계약 작업자(다른 작업자를 띄우지 않고, 서브에이전트는 구현자의 Comment Sicko 하나만 띄운다, [contracts/worker-contract.md](contracts/worker-contract.md)), 관리자(관리자 도구가 Antigravity여도 관리자는 제품 코드를 쓰지 않는다).
 - 구성원은 vstack의 작업자도 서브에이전트도 아니다. Orca가 감독하지 않고, 관리자는 구성원과 직접 말하지 않는다.
 
 ## 구현자(조정자)가 지킬 것
@@ -28,6 +28,7 @@ Antigravity CLI와 앱의 `/swarm <일>` 명령이다(preview). 지금 대화가
 8. **밖과 말하는 것은 조정자뿐이다.** 관리자에게 묻는 것(`ask`)과 완료 보고(`worker_done`)는 조정자가 한다. 구성원의 질문 가운데 관리자가 정할 것은 조정자가 모아 묻는다. 조정자와 구성원은 Orca 작업자를 띄우지 않는다.
 9. **끝내기.** 완료 보고 전에 모든 구성원이 끝났거나 내보내졌는지, `git status`가 깨끗한지 본다. 구성원이 쓰는 중에 보고하지 않는다.
 10. **후속 지시**(지적 수정, 기준 맞추기)는 조정자가 혼자 한다. 고칠 조각이 여럿이고 서로 겹치지 않으면 다시 swarm을 써도 된다.
+11. **검토 전 주석 정리**(명세 "따를 절차"의 그 줄)는 조정자가 모든 구성원이 끝난 뒤, 수용 기준을 마지막으로 돌리기 전에 한다. Comment Sicko는 swarm 구성원이 아니다. 서브에이전트로 띄울 수 있으면 띄우고, 없으면 조정자가 직접 한다([../no-comments/before-review.md](../no-comments/before-review.md)).
 
 ## 쓰지 못할 때
 

@@ -15,7 +15,7 @@ status: accepted
 
 **바꾸지 않는 것.**
 
-- 지휘의 계약 작업자는 다른 작업자나 서브에이전트를 띄우지 않는다(`worker-contract.md`). Antigravity 작업자여도 지휘에서는 swarm을 쓰지 않는다. 계약(`vstack-contract@7`)은 그대로다.
+- 지휘의 계약 작업자는 다른 작업자나 서브에이전트를 띄우지 않는다(`worker-contract.md`). Antigravity 작업자여도 지휘에서는 swarm을 쓰지 않는다. 계약(`vstack-contract@7`)은 그대로다. (그 뒤 `@8`에서 지휘의 구현자가 Comment Sicko 서브에이전트 하나를 띄울 수 있게 됐다. [ADR 0021](0021-comment-sicko-subagent.md). swarm은 여전히 쓰지 않는다.)
 - 관리자는 관리자 도구가 Antigravity여도 swarm을 쓰지 않는다([ADR 0010](0010-manager-writes-no-product-code.md)).
 - 맡기기의 검토자는 `antigravity`여도 혼자 검토한다.
 - 교차 검토와 관리자의 구현 확인은 줄이지 않는다. swarm의 `@verifier`는 같은 계열이라 교차 검토가 아니다([ADR 0009](0009-cross-family-review-via-orca-codex.md), [ADR 0017](0017-antigravity-family.md)).

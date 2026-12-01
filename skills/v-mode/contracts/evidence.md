@@ -16,14 +16,14 @@
 
 ```json
 {
-  "contract": "vstack-contract@7",
+  "contract": "vstack-contract@8",
   "task": "issue-42",
   "attempt": "rev-3ecbf1e7-1",
   "role": "rev",
   "scope": "review",
   "executor": "claude",
   "session": "3ecbf1e7",
-  "recipe": "bug-fix@10",
+  "recipe": "bug-fix@11",
   "target": { "head": "<40자 SHA>", "base": "<40자 SHA>", "base_ref": "main" },
   "tree_before": "",
   "env": {
