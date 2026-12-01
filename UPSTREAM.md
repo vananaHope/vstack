@@ -6,11 +6,11 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 | 출처 | 버전 | 커밋 | 라이선스 |
 | --- | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | 0.15.46 | `7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9` | MIT, Copyright (c) 2026 Lauren Tan. [`licenses/pstack-LICENSE`](licenses/pstack-LICENSE) |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | 0.15.50 | `43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9` | MIT, Copyright (c) 2026 Lauren Tan. [`licenses/pstack-LICENSE`](licenses/pstack-LICENSE) |
 | mattpocock-skills(claude-plugins-official) | 1.3.1 | `49dd158d1076134a641b33efb035946536778336` | MIT, Copyright (c) 2026 Matt Pocock. [`licenses/mattpocock-skills-LICENSE`](licenses/mattpocock-skills-LICENSE) |
 | [agent-orchestra](https://github.com/vananaHope/agent-orchestra)(아카이브된 원본, 2026-11-14) | 0.20.0 | `c62be33381a546fb7127088795a83378cfe35371` | MIT, Copyright (c) 2026 vananaHope. [`licenses/agent-orchestra-LICENSE`](licenses/agent-orchestra-LICENSE) |
 
-- pstack 커밋은 가져올 때 받은 `cursor/plugins` 저장소의 HEAD다. 처음 가져온 것은 0.15.36(`6b03002`)이고, 2026-11-22에 0.15.46으로 올렸다(아래 "pstack 0.15.46 대조").
+- pstack 커밋은 가져올 때 받은 `cursor/plugins` 저장소의 HEAD다. 처음 가져온 것은 0.15.36(`6b03002`)이고, 2026-11-22에 0.15.46으로(아래 "pstack 0.15.46 대조"), 2026-12-01에 0.15.50으로 올렸다(아래 "pstack 0.15.50 대조").
 - mattpocock-skills와 agent-orchestra 커밋은 설치 기록(`installed_plugins.json`의 `gitCommitSha`)에서 읽었다. 설치 캐시 내용이 그 커밋과 같은지는 해시로 검증하지 않았다.
 - agent-orchestra는 아카이브된 원본이다(2026-11-14, vstack 0.20.0). 옮겨 온 파일은 vstack이 소유하고, 원본과 다시 대조하지 않는다. 그래서 `check-links`의 closure 검사는 `moved` 항목을 보지 않고, `--source agent-orchestra`가 필요 없다.
 
@@ -18,7 +18,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 | 방식 | 뜻 |
 | --- | --- |
-| `verbatim` | 원문 그대로. 고치지 않는다. 안의 다른 스킬·원칙 언급과 링크는 가리키는 곳이 vstack 안이든 밖이든 출처 참조이며, 작업자는 따라가지 않는다([reference-policy.md](skills/v-mode/contracts/reference-policy.md)) |
+| `verbatim` | 원문 그대로. 고치지 않는다. 안의 다른 스킬·원칙 언급과 링크는 가리키는 곳이 vstack 안이든 밖이든 출처 참조이며, 작업자는 따라가지 않는다([reference-policy.md](skills/v-mode/contracts/reference-policy.md)). 관리자가 사용자 명령으로 따르는 원문 스킬(8단계)은 [pstack-skills.md](skills/v-mode/pstack-skills.md)대로 읽는다. `upstream.json`에서 `adapterLine`이 붙은 항목은 SKILL.md의 제목 아래에 그 파일을 읽으라는 한 줄만 더한다(아래 "원문 스킬 넷의 제목 아래 한 줄") |
 | `adapted` | 복사한 뒤 고친다. 고친 내용은 아래 "고친 내용"에 적는다. 실행 경로라서 검사 대상이다: 경로는 표준 형태로 바꾸고(링크 또는 `<vstack>/` 경로, [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기"), 남는 스킬 이름은 vstack 스킬이어야 하며, 특정 런타임의 스킬 도구 문장은 없앤다. 원본이 가리키던 파일은 가져오거나 `dropped`에 이유와 함께 적는다 |
 | `extracted` | 원문의 일부만 떼어 새 파일로 만든다. 원본이 가리키던 파일 가운데 가져오지 않는 것은 `dropped`에 적는다 |
 | `moved` | vstack이 이어받아 소유한다. 원본 저장소는 아카이브한다. 원본과 대조하지 않으므로 closure 검사 대상이 아니다 |
@@ -49,10 +49,12 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 3 | agent-orchestra | `skills/orchestrate-issues`, `skills/check-limits`, `skills/configure` | 같음 | moved |
 | 7 | pstack | `skills/blast-radius` | 같음 | adapted |
 | 7 | pstack | `skills/maintain-verification-skill` | 같음 | adapted |
-| 7 | pstack | `skills/benchmark-checklist` | 같음 | adapted |
+| 7 | pstack | `skills/benchmark-checklist` | 같음 | verbatim(0.35.0까지 adapted, 1.0.0에서 원문으로 되돌림) |
 | 7 | pstack | `skills/ketchup` | 같음 | adapted |
 | 7 | pstack | `skills/no-comments` | 같음 | adapted |
 | 7 | pstack | `agents/comment-sicko.md` | 같음 | adapted(원본처럼 에이전트 정의로 싣는다) |
+| 8 | pstack | `skills/architect`, `skills/how`, `skills/in-your-own-words`, `skills/reframe`, `skills/sharpen`, `skills/teach`, `skills/technical-writing`, `skills/typescript-best-practices`, `skills/unslop`, `skills/why`(10개) | 같음 | verbatim(`architect`, `how`, `teach`, `technical-writing` 넷은 제목 아래 한 줄을 더함) |
+| 8 | pstack | `skills/poteto-mode/SKILL.md`의 "Principles" 절 | `skills/v-mode/principles.md` | extracted(`playbooks/prototype.md`는 dropped) |
 
 ## 고친 내용
 
@@ -95,7 +97,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 - 뺀 절: Deep vs shallow 그림, Designing for testability(`mocking.md`와 겹침), Going deeper.
 - `dropped`: `DEEPENING.md`(용어 참고 범위 밖), `DESIGN-IT-TWICE.md`(하위 에이전트 3개 이상을 띄우는 절차라 작업자 계약과 맞지 않음).
 
-### `skills/create-verification-skill/SKILL.md`(pstack 0.15.46, 처음 0.15.36)
+### `skills/create-verification-skill/SKILL.md`(pstack 0.15.50, 처음 0.15.36)
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
@@ -108,7 +110,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 `references/feature-map-example/`은 원문 그대로.
 
-### `skills/maintain-verification-skill/SKILL.md`(pstack 0.15.46, 처음 0.15.36, 7단계)
+### `skills/maintain-verification-skill/SKILL.md`(pstack 0.15.50, 처음 0.15.36, 7단계)
 
 원본에는 딸린 파일이 없다. 맡기기의 구현자가 경로로 읽는다(`skills/v-mode/delegate.md` "검증 스킬 점검"). 원본의 판정(clean / changed / blocked), 편집 범위, 단계 0~6과 실행 확인의 세 불변식은 그대로 두었다.
 
@@ -125,7 +127,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 37 | changed의 "one PR of proven corrections" → 작업 브랜치에 커밋. clean의 "no PR" → 커밋 없음. blocked의 "no PR" → 증명한 수정만 커밋하고 증명하지 못한 수정은 되돌려 diff로 보고(작업 트리를 깨끗하게). 어느 결과든 다룬 기능, `verified-unreachable` 전제, 확인된 어긋남, 고친 실행 수단, 찾은 제품 고장을 보고 | 맡기기의 권한과 관리자의 수용 기준(`delegate.md` "검증 스킬 점검"). blocked에서 이미 증명한 수정을 버리지 않으면서 관리자의 확인(깨끗한 작업 트리)과 사용자의 선택(이어 가기, 증명된 것만 받기, 그만두기)으로 이어지게 했다 |
 | 39 | scratch → 저장소 밖(OS 임시 폴더) | 작업 트리를 깨끗하게 둔다 |
 
-### `skills/ketchup/SKILL.md`(pstack 0.15.46, 처음 0.15.36, 7단계)
+### `skills/ketchup/SKILL.md`(pstack 0.15.50, 처음 0.15.36, 7단계)
 
 원본에는 딸린 파일이 없다. v-mode "그 밖의 요청"이 경로로 읽고, 바로 갈래에서 관리자가 따른다(읽기 전용). 모으기·답 쓰기·그림 규칙과 낱말 수는 그대로다.
 
@@ -138,9 +140,9 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 37, 43 | `/visualize` 언급 → "a chart" | `visualize`는 vstack에 없다 |
 | (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
-### `skills/no-comments/SKILL.md`(pstack 0.15.46, 7단계, vstack 0.35.0)
+### `skills/no-comments/SKILL.md`(pstack 0.15.50, 7단계, vstack 0.35.0, 1.0.0에서 두 문장을 되돌림)
 
-원본에는 딸린 파일이 없다. 원본이 이름으로 가리키던 것은 에이전트 `comment-sicko`, 스킬 `poteto-mode`·`why`·`architect`, 원칙 둘이다. 사용자가 pstack과 최대한 같게 두기로 정했다(2026-12-01, [ADR 0021](docs/adr/0021-comment-sicko-subagent.md)). 그래서 Comment Sicko 서브에이전트를 띄우는 것, 그 보고를 따지고 거절하면 한 번 다시 돌리는 것, 뿌리를 고치는 것, 제약을 장치로 옮기자고 제안하는 것은 원본 그대로다. 다른 것은 vstack에 없는 것(부모 대화가 코드를 쓰는 것, `/why`, `/architect`, 사용자와 직접 말하는 것)뿐이다.
+원본에는 딸린 파일이 없다. 원본이 이름으로 가리키던 것은 에이전트 `comment-sicko`, 스킬 `poteto-mode`·`why`·`architect`, 원칙 둘이다. 사용자가 pstack과 최대한 같게 두기로 정했다(2026-12-01, [ADR 0021](docs/adr/0021-comment-sicko-subagent.md)). 그래서 Comment Sicko 서브에이전트를 띄우는 것, 그 보고를 따지고 거절하면 한 번 다시 돌리는 것, 뿌리를 고치는 것, 제약을 장치로 옮기자고 제안하는 것은 원본 그대로다. 다른 것은 vstack에 없는 것(부모 대화가 코드를 쓰는 것, 사용자와 직접 말하는 것)뿐이다. 0.35.0에서는 `/why`와 `/architect`도 vstack에 없어서 풀어 썼다. 1.0.0에서 두 스킬을 원문 그대로 가져왔으므로([ADR 0022](docs/adr/0022-verbatim-pstack-user-skills.md)) 그 두 문장을 원문으로 되돌리고 경로로 적었다.
 
 | 원본의 역할 | vstack에서 |
 | --- | --- |
@@ -155,14 +157,14 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 6 뒤 | "vstack copy of pstack …"과, 관리자는 단계를 직접 하지 않고 구현자가 두 곳(검토 전, 주석 정리 맡기기)에서 따르며 다른 계열의 검토자가 따진다는 머리말 | 다른 adapted 사본과 같다. 위 역할 표 |
 | 15 | "Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree." → 명세가 적은 파일이나 diff 범위. 없으면 손대기 전에 관리자에게 묻는다. 프로젝트 규칙과 레시피가 쓰라고 정한 주석과 억제는 남긴다 | 기준 브랜치가 `main`이 아닐 수 있고(기준 브랜치는 지휘마다 정한다), 범위는 명세가 정한다. 주석을 요구하는 프로젝트 규칙과 부딪치지 않게 |
 | 19 | "Spawn `Task` with `subagent_type: "comment-sicko"`." → "Spawn the `comment-sicko` subagent (`vstack:comment-sicko` in Claude Code)." "Pick each subagent's reasoning level …, per the Subagents section of the **poteto-mode** skill."을 지움. 변경을 커밋하지 말고 범위 밖을 건드리지 말라고 전한다, 띄우기 전 `HEAD`를 적어 두고 `HEAD`를 옮긴 보고는 거절한다, 도구가 그 이름으로 띄우지 못하면 정의를 읽고 직접 하고 보고에 적는다, 다른 서브에이전트로 대신하지 않는다를 더함 | 플러그인 에이전트의 이름공간. `poteto-mode`는 vstack에 없다. Codex와 Antigravity 작업자가 이 정의를 서브에이전트로 읽는지 돌려 보지 않았다 |
-| 20 | "run `/why` on it" → "read its history (`git log -S`, `git blame`)". "Reject a second, report it open, and fail `/no-comments`." → "Reject a second, revert it, and report the hunt failed and open." 받아들인 삭제만 따로 커밋한다, `MUST KILL` 억제는 그 심볼을 고치는 커밋에서 지운다를 더함 | `why`는 vstack에 없다. 실패는 완료 보고로 알린다. 주석만 지운 커밋을 따로 두면 검토자가 "코드를 건드리지 않았다"를 diff로 확인한다. 억제를 먼저 지우면 검사 명령이 그 커밋에서 실패한다 |
-| 21 | "run `/architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements." → 스케치를 직접 한 번 쓴다(데이터 모양 먼저). 모양이 모듈 경계나 공용 인터페이스를 넘거나 범위를 벗어나면 만들지 않고 스케치와 함께 열어 둔 것으로 보고한다 | `architect`는 vstack에 없다. 맡은 일의 범위를 넘는 모양은 따로 맡기거나 지휘한다 |
+| 20 | "run `/why` on it" → `run [why](../why/SKILL.md) on it`로 경로만 붙임(0.35.0에서는 "read its history (`git log -S`, `git blame`)"). "Reject a second, report it open, and fail `/no-comments`." → "Reject a second, revert it, and report the hunt failed and open." 받아들인 삭제만 따로 커밋한다, `MUST KILL` 억제는 그 심볼을 고치는 커밋에서 지운다를 더함 | 실행 경로 표기(`FORMAT.md`). 실패는 완료 보고로 알린다. 주석만 지운 커밋을 따로 두면 검토자가 "코드를 건드리지 않았다"를 diff로 확인한다. 억제를 먼저 지우면 검사 명령이 그 커밋에서 실패한다 |
+| 21 | "run `/architect` once" → `run [architect](../architect/SKILL.md) once`로 경로만 붙임(0.35.0에서는 구현자가 직접 스케치하게 풀어 썼다). 모양이 모듈 경계나 공용 인터페이스를 넘거나 범위를 벗어나면 만들지 않고 스케치와 함께 열어 둔 것으로 보고한다는 문장을 더함 | 실행 경로 표기(`FORMAT.md`). 맡은 일의 범위를 넘는 모양은 따로 맡기거나 지휘한다. `architect` 원문 끝의 `arena`는 출처 참조라 작업자가 따르지 않는다 |
 | 22 | 지목마다 커밋 하나, 열어 둔 지목의 억제는 그대로 둔다는 문장을 더함. 원칙 둘의 이름을 링크로 | 실행 경로 표기(`FORMAT.md`). 검사 명령이 마지막 커밋에서 통과해야 한다 |
 | 23 | "Wait for interactive approval. Unattended and eval require caller pre-approval." → 작업자는 사람 없이 돌므로 승인은 명세가 싣는다. 사전 승인이면 장치로 옮기고 지움, 묻는다면 제안을 `ask` 하나에 모아 관리자에게 보내고 턴을 끝냄, 값이 없거나 하지 않는다면 지우고 열어 둠 | 원본의 사람 없는 실행 규칙을 vstack의 명세로 옮겼다. 작업자는 사용자와 직접 말하지 않는다 |
-| 24 | "architect sketch" → "sketches". 남긴 주석과 그 예외, `MUST KILL` 지목마다 심볼과 고침·열어 둠을 더함. 보고는 명세의 완료 보고에 싣는다 | 검토자가 남긴 주석의 근거를 따질 수 있게 |
+| 24 | 남긴 주석과 그 예외, `MUST KILL` 지목마다 심볼과 고침·열어 둠을 더함. 보고는 명세의 완료 보고에 싣는다 | 검토자가 남긴 주석의 근거를 따질 수 있게 |
 | (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 사용자가 부를 때만 돌게([manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
-### `agents/comment-sicko.md`(pstack 0.15.46 `agents/comment-sicko.md`, 7단계, vstack 0.35.0)
+### `agents/comment-sicko.md`(pstack 0.15.50 `agents/comment-sicko.md`, 7단계, vstack 0.35.0)
 
 원본과 같이 플러그인의 에이전트 정의로 싣는다(Claude Code에서 `vstack:comment-sicko`). 도구 제한과 모델 줄이 없는 것도 원본과 같다. 예외 목록, 억제 규칙, 냄새 규칙, `MUST KILL` 규칙, 말투, 첫 출력은 그대로다. vstack에서 파일을 고치는 서브에이전트는 이것 하나다([ADR 0021](docs/adr/0021-comment-sicko-subagent.md), `skills/v-mode/subagents.md` "Comment Sicko"). 검토자는 이 파일의 판정 규칙만 읽고 띄우지 않는다.
 
@@ -170,7 +172,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | --- | --- | --- |
 | 3 | description 끝에 "Spawned only by the no-comments skill."을 더함 | 주석을 지우는 에이전트를 모델이 다른 일에서 스스로 고르지 않게 |
 | 12 | "If none exists, feed me the current diff against `main`." → "If none exists, I stop and say so." | 기준 브랜치가 `main`이 아닐 수 있다. 범위는 띄우는 구현자가 늘 넘긴다 |
-| 26 | "run `/why` from the **why** skill on it" → "read its history (`git log -S`, `git blame`, the pull request that added it)" | `why`는 vstack에 없다 |
+| 26 | "run `/why` from the **why** skill on it" → "read its history (`git log -S`, `git blame`, the pull request that added it)" | 0.35.0에서는 `why`가 vstack에 없었다. 1.0.0에서 `why`를 가져왔지만 이 문장은 그대로 둔다. 서브에이전트는 본문만 받고 자기 정의 파일의 위치를 모르므로 상대 경로로 `why`를 가리킬 수 없다(추론, 돌려 보지 않았다). 적어 둔 것은 `why`가 하는 일과 같다 |
 
 ### `skills/no-comments/before-review.md`(vstack이 씀, 0.35.0)
 
@@ -183,7 +185,9 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 - **검토의 주석 점검**: 맡기기의 검토와 지휘의 `scope: review` 검토에 늘 넣는다. 구현자가 검토 전에 주석 정리를 돌린 뒤에 남은 것을 다른 계열이 다시 본다. 구현자의 도구가 서브에이전트를 띄우지 못해 직접 했을 때는 자기 주석을 스스로 판정한 것이라 이 점검이 뒤를 받친다. 변경이 더한 줄만 보고, 찾는 것은 셋(우회를 정당화하는 주석, 정확성·안전 억제, 강제되지 않는 제약 주장)이다. 그 밖의 주석은 다섯 개 이상일 때 수만 알린다(다섯은 vstack이 정한 값이고 검증된 값이 아니다). 제약 주장은 지적이 아니라 사람이 확인할 항목으로 적는다(원본 5단계의 승인이 사용자의 것이기 때문이다).
 - **주석 정리의 검토**: 원본 2단계의 거절 목록을 검토자의 항목 아홉으로 옮겼다. 인코딩한 장치를 어겨 보아 실패하는지 보는 항목은 vstack이 더했다.
 
-### `skills/benchmark-checklist/SKILL.md`(pstack 0.15.46, 처음 0.15.36, 7단계)
+### `skills/benchmark-checklist/SKILL.md`(pstack 0.15.50, verbatim. 0.35.0까지 adapted)
+
+**1.0.0에서 원문 그대로(`verbatim`)로 되돌렸다.** 고친 줄 넷은 vstack 구조가 요구한 것이 아니었다. Windows 명령, 숫자를 싣는 곳(완료 보고), 플레이북 언급을 읽는 법은 이 스킬을 경로로 읽는 성능 레시피의 "실행 조건"으로 옮겼다(`perf@8`). 첫머리의 "vstack copy" 줄과 description의 덧말은 지웠다. 아래는 0.35.0까지의 기록이다.
 
 원본에는 딸린 파일이 없다. 성능 레시피(`skills/v-mode/recipes/perf.md`)와 그 검토 명세가 경로로 읽는다. 질문 1~7과 "Report"의 앞 세 항목은 그대로다(마지막 항목은 아래 34줄).
 
@@ -215,21 +219,21 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 분류는 `own`이다(원문 문장을 복사하지 않았다).
 
-### `skills/blast-radius/SKILL.md`(pstack 0.15.46, 처음 0.15.36, 7단계)
+### `skills/blast-radius/SKILL.md`(pstack 0.15.50, 처음 0.15.36, 7단계)
 
-원본에는 딸린 파일이 없다. 원본이 이름으로 가리키던 스킬(`how`, `why`, `arena`, `unslop`)은 vstack에 없어서, 그 문장을 지우거나 같은 뜻의 문장으로 바꿨다.
+원본에는 딸린 파일이 없다. 원본이 이름으로 가리키던 스킬 가운데 `arena`는 vstack에 없어서 그 문장을 같은 뜻의 문장으로 바꿨다. `how`, `why`, `unslop`은 1.0.0에서 원문 그대로 가져왔으므로 그 문장을 원문으로 되돌렸다.
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | description에 `/vstack:blast-radius` 추가 | Claude Code의 플러그인 명령 접두사 |
 | (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 6 뒤 | "vstack copy of pstack …" 한 줄 | 다른 adapted 사본과 같다 |
-| 11 | "Companion to `how` and `why` …" → 두 스킬의 이름 없이 "코드가 무엇을 하는지, 왜 그런 모양인지와는 다른 질문이다" | `how`·`why`는 vstack에 없다 |
+| 11 | (1.0.0에서 원문으로 되돌림. 0.35.0까지는 두 스킬의 이름 없이 "코드가 무엇을 하는지, 왜 그런 모양인지와는 다른 질문이다") | `how`·`why`를 원문 그대로 가져왔다 |
 | 33 | "Pull the PR and its commits."(0.15.36은 "Use `why` step 2 to pull the PR and commits.") → 그 명령(`git log`, `gh pr view`)을 직접 적고, vstack 작업이면 대상이 `git diff <B>...<H>`라고 적음 | 원본은 명령을 적지 않는다. 0.15.36이 가리키던 `why`는 vstack에 없다. 0.15.36의 36줄 "Same rules as `why`."는 vstack이 지웠던 것을 0.15.46 원본도 지웠다 |
 | 37 | 끝에 "스크립트는 아래 'Where the proof lives'가 말한 곳에 두고 제품 트리에 두지 않는다" | 검토자는 제품 소스·테스트를 고치지 않는다(작업자 계약) |
 | 38 | "run it as an `arena`. Ask more than one model …" → "한 번 읽은 것으로는 부족하다고 보고하고 가장 자신 없는 부분을 적는다. 다른 계열의 두 번째 읽기는 관리자가 정한다. 스스로 다른 에이전트를 띄우지 않는다" | `arena`는 vstack에 없고, 작업자는 다른 작업자를 띄우지 않는다 |
 | 43 | "If you couldn't prove it, write unproven." 뒤에 "돌려 보니 사실이 거짓이면(일부 조건에서만 거짓이어도) disproven이라고 쓰고 조건을 적고, 깨지는 것을 Risks에 적는다" | 평가에서 검토자가 "증명됨/증명 못 함" 둘뿐이라 반증된 경우의 표기를 스스로 만들었다 |
-| 48 | "Write it through `unslop`" → "Write it plainly" | `unslop`은 vstack에 없다 |
+| 48 | `Write it through unslop` → `Write it through [unslop](../unslop/SKILL.md)`(0.35.0까지는 "Write it plainly"). 뒤에 "(in a report that is not in English, apply only the rules that carry over)"를 더함 | `unslop`을 원문 그대로 가져왔다. 작업자가 경로로 읽게 링크로 적는다(실행 경로 표기). `unslop`의 규칙은 영어 글 기준인데, 그 말이 관리자가 읽는 `pstack-skills.md`에만 있어 검토자가 읽는 이 문장 옆에도 둔다 |
 | 48 뒤 | "Where the proof lives" 절 추가: vstack 작업이면 스크립트는 명세의 scratch, 명령과 출력은 증거 폴더 `process/`, 결과는 검토 보고서의 지적(증명 못 한 사실은 지적이나 사람이 확인할 항목). 5단계(실행 중인 앱)는 명세가 준 verify 스킬이나 준비 절차로만 띄우고, 실창이 뜨면 명세의 잠금 명령 안에서만. 작업 밖에서는 스크립트를 요청한 쪽이 정한 폴더(없으면 OS 임시 폴더)에 두고 앱 실행은 그 프로젝트의 안내를 따름 | 증거 계약과 역할별 권한에 맞춤 |
 | 50 | Reply의 "either proven or marked unproven" → "proven, disproven, or unproven"으로, unproven은 증명도 반증도 못 한 경우라고 적음 | 43줄에 더한 disproven과 맞춤 |
 
@@ -320,6 +324,8 @@ vstack이 더한 것: 누구에게 적용하는가(바로와 맡기기 갈래의
 
 ### `skills/v-mode/recipes/investigation.md`(vstack이 씀, pstack 0.15.36 `poteto-mode/playbooks/investigation.md`·`how`·`why`에서, 7단계)
 
+**1.0.0(`investigation@8`)에서 지금의 pstack에 맞춰 줄였다.** pstack은 0.15.46에서 `how`를 서브에이전트 하나가 탐색과 설명을 한 번에 하는 스킬로, `why`를 "기록에서 답한다"는 한 문단으로 줄였다. vstack은 두 스킬을 원문 그대로 가져왔고(8단계), 레시피는 pstack `playbooks/investigation.md`의 순서(코드를 따라간다 → 왜는 `why`로 → 정해진 절의 답 → `unslop`)를 따른다. 코드는 관리자가 직접 따라가고(넓으면 `subagents.md`의 조사 에이전트), `why`와 `unslop`만 경로로 읽는다. `how`는 pstack에서처럼 사용자가 실행하는 별도 명령이라 레시피가 부르지 않는다. 레시피에 남긴 vstack의 것은 "바로 갈래에서 관리자가 따른다", 쓰지 않을 때(`bug-fix`, `research` 안내, `perf`), 고정 규칙 2의 표시, 후보 원칙이다. 이 표의 "가져옴" 가운데 크기 나누기와 각도별 조사 에이전트, 코드 기준점 명령, 근거 범주 일곱, 신뢰 단계 다섯과 말투, 왜 질문의 답 절(질문 … 신뢰 요약), Preserve / Change / Avoid / Risk는 레시피에서 뺐다. pstack이 스스로 지운 것들이다. 아래는 `investigation@7`까지의 기록이다.
+
 조사 레시피다. 바로 갈래에서 관리자가 따른다(읽기 전용, ADR 0010). 고정 커밋의 원문 `playbooks/investigation.md`(14줄), `how/SKILL.md`(36줄)와 `references/explainer-prompt.md`·`explorer-prompt.md`, `why/SKILL.md`(98줄)와 `references/epistemics.md`·`synthesizer-prompt.md`·`source-playbook.md`를 읽었다.
 
 | 원본 | vstack에서 |
@@ -379,6 +385,39 @@ vstack이 더한 것: 누구에게 적용하는가(바로와 맡기기 갈래의
 
 mattpocock-skills 1.3.1에는 에이전트 정의가 없다(설치본에서 확인). 겹치지 않는다. 분류는 `own`이다(원문 문장을 복사하지 않았다).
 
+### `skills/v-mode/principles.md`(pstack 0.15.50 `skills/poteto-mode/SKILL.md`의 "Principles" 절, 8단계, vstack 1.0.0)
+
+원칙 24개를 언제 쓰는지 한 줄씩 적은 색인이다. 원문 31~72줄을 그대로 떼어 왔고(`extracted`), 앞에 한국어 머리말 한 문단만 붙였다. v-mode "후보 원칙"이 레시피 없는 일의 후보를 고를 때 이 색인을 본다. 그 전에는 v-mode의 표가 지휘·이어받기와 정렬 두 경우만 다뤘다. 작업자가 명세와 레시피가 준 원칙만 쓰는 규칙은 그대로다. `dropped`: `playbooks/prototype.md`(원문의 "Non-negotiables"가 가리킨다. 색인 절 밖이고 플레이북은 가져오지 않는다).
+
+### `skills/v-mode/pstack-skills.md`(vstack이 씀, 8단계, vstack 1.0.0)
+
+8단계 원문 스킬 열 개의 목록과, 원문을 vstack에서 읽는 법이다. 분류는 `own`이다. Cursor 이름 대응표는 pstack `docs/harness/claude-code.md`의 "Tools"·"Subagent fields"에서 이 열 개가 쓰는 줄만 뜻을 가져와 세 관리자 도구에 맞췄다.
+
+| pstack `docs/harness/claude-code.md` | vstack에서 |
+| --- | --- |
+| 다른 pstack 스킬은 `<pstack>/skills/<name>/SKILL.md`를 읽고 따른다. 사용자에게는 `/pstack:<name>` | 가져옴. `<vstack>/skills/<이름>/SKILL.md`, `/vstack:<이름>` |
+| `readonly: true` → `subagent_type: "Explore"`. 요청문에 "do not edit files", 끝나면 `git status` | 가져옴(Claude Code). Codex와 Antigravity 관리자는 띄우지 않고 직접 읽는다(`manager-tools.md` "조사 서브에이전트"와 같다) |
+| `AskQuestion` → `AskUserQuestion` | `manager-tools.md` "사용자에게 묻기"로 |
+| 할 일 목록 | 가져옴 |
+| Models, setup-pstack, `poteto-agent`, Cursor-only features | 가져오지 않음. 모델 역할과 `poteto-mode`를 가져오지 않았다 |
+
+pstack은 Claude Code에 설치하는 생성본(`harness/pstack/claude-code/`)에서 Cursor의 이름이나 다른 스킬의 이름을 쓰는 스킬의 제목 아래에 이 대응표를 읽으라는 한 줄을 넣는다(`scripts/generate-pstack-harness-trees.mjs`). vstack도 같은 네 스킬에 같은 자리로 넣는다(아래 "원문 스킬 넷의 제목 아래 한 줄").
+
+vstack이 더한 것: 갈래(바로, 제품 코드를 쓰지 않음), 영어 글 기준 규칙을 한국어 글에 쓰는 법, `how`가 받은 설명의 핵심 주장을 관리자가 다시 읽어 확인하는 것, 안쪽 참조는 관리자가 따라가고 바깥 참조(`arena`)는 실행하지 않는 것. 1.0.0의 독립 리뷰 뒤에 더한 것: 답은 사용자의 언어로 쓴다, 작업자가 읽을 때의 절(사용자에게 묻지 않고 완료 보고에 적는다), `how`를 따르는 때를 사용자가 실행한 경우로 좁힌 것, pstack 플러그인이 함께 있어도 그쪽 스킬로 넘어가지 않는다.
+
+### 원문 스킬 넷의 제목 아래 한 줄(8단계, vstack 1.0.0)
+
+`skills/architect`, `skills/how`, `skills/teach`, `skills/technical-writing`의 SKILL.md는 원문에 한 줄을 더한 것이다. 분류는 `verbatim`이고 `upstream.json`의 항목에 `adapterLine: true`가 붙는다. 그 한 줄 말고는 원문과 같고, 안의 참조는 다른 원문처럼 출처 참조다.
+
+| 원본 줄 | 바꾼 것 | 이유 |
+| --- | --- | --- |
+| 제목(`# …`) 바로 아래 | `In vstack, read [pstack-skills.md](../v-mode/pstack-skills.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to the vstack manager tools.` 한 줄과 빈 줄을 더함 | 사용자가 v-mode 없이 `/vstack:how`처럼 바로 실행하면 `pstack-skills.md`가 읽히지 않는다. 그러면 `Task`·`generalPurpose`·`readonly`를 `Explore`로 바꿔 읽는 것과 `arena`를 실행하지 않는 것이 빠진다(PR #66의 Codex 자동 리뷰와 독립 리뷰가 짚음) |
+
+- pstack의 생성본이 넣는 줄은 `In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.`다. 자리와 꼴을 그대로 따랐다. 0.15.50의 생성본에서 열 개 가운데 그 줄이 든 것이 이 넷이다(`pstack/skills`와 `harness/pstack/claude-code/skills`를 `diff -r`로 견줌). 나머지 여섯은 원문과 생성본이 같다.
+- 손으로 넣지 않는다. `scripts/import.mjs`가 `upstream.json`의 `adapterLine` 문장을 넣고(`scripts/lib.mjs`의 `withAdapterLine`, pstack 스크립트와 같은 치환), `--check`는 원문에 그 줄을 넣은 것과 견준다. `scripts/collect-references.mjs`의 줄 번호도 그 줄이 들어간 사본 기준이다.
+- `adapted`로 바꾸지 않은 까닭: `adapted`가 되면 `collect-references.mjs`가 그 넷을 출처 참조 목록에서 빼서 `architect`의 `arena`에 대신 따를 것이 사라지고, `check-links.mjs`가 원문의 이름 참조(`arena`, `/how`)를 실행 경로 표기로 고치라고 한다. 그러면 원문을 여러 줄 고쳐야 한다.
+- pstack 버전을 올릴 때는 생성본에서 그 줄이 든 스킬이 바뀌었는지 보고 `adapterLine`을 맞춘다.
+
 ### pstack 0.15.46 대조(2026-11-22, vstack 0.25.0)
 
 0.15.36(`6b03002`)에서 0.15.46(`7a58391`)까지 pstack에 커밋 다섯이 들어왔다(#1236, #1249, #1283, #1284, #1292). 큰 흐름은 셋이다. 스킬 본문을 줄였다(`how`·`why`·`architect`·`reflect`의 참조 파일을 지우고 한 파일로 합침). 기본 모델을 Opus 5.5 중심으로 바꾸고 강도를 `xhigh`까지로 묶었다. 띄우는 에이전트에게 운영자의 규칙을 넘기는 `poteto-mode/worker.md`를 새로 두었다. `upstream.json`의 항목마다 `git diff 6b03002 7a58391 -- pstack/<from>`으로 비교했다.
@@ -405,6 +444,56 @@ mattpocock-skills 1.3.1에는 에이전트 정의가 없다(설치본에서 확�
 
 **mattpocock-skills와의 겹침(원칙 14개).** 이번에 손댄 원칙을 아래 "mattpocock-skills와의 겹침" 표에 채웠다. 비교한 것은 이 환경에 설치된 mattpocock-skills 1.3.2다(vstack이 가져온 기준은 1.3.1).
 
+### pstack 0.15.50 대조(2026-12-01, vstack 1.0.0)
+
+사용자 결정(2026-12-01)으로 지금의 vstack 구조(v-mode, 세 갈래, 계약, 프로젝트 설정, 세 도구의 플러그인)는 그대로 두고, pstack과 같게 갈 수 있는 것은 같게 맞췄다([ADR 0022](docs/adr/0022-verbatim-pstack-user-skills.md)). 0.15.46(`7a58391`)과 0.15.50(`43fc4fd`)의 차이를 보고, pstack의 스킬·에이전트·플레이북 전부를 다시 나눴다.
+
+**0.15.46 뒤로 바뀐 것.** 커밋 넷이 들어왔다(#1324, #1326, #1366, #1389). 새 스킬 `reframe`이 생겼고, `statechart`가 Lean 4 증명을 다루게 됐고, `poteto-help`와 README와 안내 문서(`docs/guide/02`, `06`)가 그 둘을 소개한다. vstack이 가져온 파일(원칙 24개, adapted 사본, `comment-sicko`)과 vstack이 쓴 파일의 바탕(`poteto-mode/SKILL.md`, 플레이북, `correct`, `how`, `why`, `agents/poteto-agent.md`)은 바뀌지 않았다(`git diff 7a58391 43fc4fd --stat -- pstack`). 원칙 24개가 0.15.50 원문과 같음을 `diff -r`로 확인했다.
+
+**나눈 결과.** "원문 그대로"는 `verbatim`이나 `extracted`로 원문 문장을 그대로 둔 것, "고쳐 씀"은 vstack 구조 때문에 고친 사본(`adapted`)이나 뜻만 가져와 새로 쓴 파일(`own`), "가져오지 않음"은 싣지 않은 것이다.
+
+| pstack | 판정 | 까닭 |
+| --- | --- | --- |
+| `principle-*`(24개) | 원문 그대로(2단계) | 바뀐 것이 없다 |
+| `how`, `why` | 원문 그대로(8단계, 새로. `how`는 제목 아래 한 줄을 더함) | 읽기 전용이다. 조사 레시피가 `why`를 경로로 읽는다. `how`는 사용자가 실행할 때만 따르고, 읽기 전용 서브에이전트는 `pstack-skills.md`의 대응표로 읽는다 |
+| `teach` | 원문 그대로(8단계, 새로. 제목 아래 한 줄을 더함) | `how`·`why`·`unslop`에만 기대고 셋 다 가져왔다 |
+| `architect` | 원문 그대로(8단계, 새로. 제목 아래 한 줄을 더함) | 스케치에서 멈추므로 관리자가 제품 코드를 쓰지 않는다. `arena`를 가리키는 한 줄은 출처 참조로 두고 대신 따를 것을 작업자와 관리자로 나눠 적었다 |
+| `in-your-own-words`, `sharpen`, `reframe` | 원문 그대로(8단계, 새로) | 다른 스킬에 기대지 않는 사용자 명령이다. `reframe`은 0.15.46 뒤에 생겼다 |
+| `unslop`, `technical-writing` | 원문 그대로(8단계, 새로. `technical-writing`은 제목 아래 한 줄을 더함) | 2026-11-14 전체 검수는 "실행 경로가 쓰는 단계가 아니다"로 뺐다. 이번에 `blast-radius`·`teach`·조사 레시피가 `unslop`을 쓰게 되어 실행 경로에 들어왔다 |
+| `typescript-best-practices` | 원문 그대로(8단계, 새로) | 전체 검수는 "언어별 규칙은 프로젝트의 몫"으로 뺐다. 원칙 `type-system-discipline`이 가리키는 스킬이라 가져오면 원칙의 바깥 출처 참조가 없어진다. 스스로 돌지 않고(`disable-model-invocation`) 사용자가 실행하거나 v-mode가 요청에서 고를 때만 관리자가 읽는다. 명세에는 싣지 않는다 |
+| `benchmark-checklist` | 원문 그대로(되돌림) | 고친 줄 넷이 vstack 구조 때문이 아니었다. 성능 레시피로 옮겼다 |
+| `poteto-mode/SKILL.md`의 "Principles" 절 | 원문 그대로(8단계, `principles.md`) | 원칙을 언제 쓰는지의 색인이다. 라우터 자체는 가져오지 않는다(아래) |
+| `blast-radius` | 고쳐 씀 | 검토자가 따른다. 증명 스크립트와 출력의 자리(증거 계약), 다른 작업자를 띄우지 않음(`arena`), 반증된 사실의 표기가 남는다. `how`·`why`·`unslop` 문장은 원문으로 되돌렸다 |
+| `ketchup` | 고쳐 씀 | vstack의 기록(맡기기, 지휘, Orca 받은 편지함)을 읽어야 따라잡기가 된다. `/bro`는 가져오지 않았고(아래), `/visualize`는 pstack 스킬이 아니다 |
+| `create-verification-skill`, `maintain-verification-skill` | 고쳐 씀 | 작업자가 따른다. 작업자는 관리자에게 묻고, PR을 만들지 않고, 증거 폴더에 쓴다(작업자 계약) |
+| `no-comments`, `agents/comment-sicko.md` | 고쳐 씀(0.35.0, ADR 0021) | 구현자가 따른다. 이번에 `architect`와 `why`를 가져왔으므로 스킬에서 그 둘을 가리키던 두 문장을 원문으로 되돌렸다. 에이전트 정의의 `why` 문장은 그대로다 |
+| `correct` | 고쳐 씀(`correct` 레시피) | 원본은 대화가 직접 고친다. 관리자는 제품 코드를 쓰지 않으므로 맡기기 레시피로 둔다(ADR 0010) |
+| 플레이북 `investigation` | 고쳐 씀(`investigation@8`) | 원문 순서에 맞춰 줄였다. 관리자가 코드를 직접 따라가고 `why`만 거친다. 바로 갈래, 고정 규칙 2, 넓게 훑을 때의 조사 에이전트만 vstack의 것이다 |
+| 플레이북 `bug-fix`, `feature`, `refactoring`, `perf-issue`, `hillclimb`, `visual-parity` | 고쳐 씀(레시피) | 원본은 대화가 서브에이전트에게 구현을 맡기고 PR을 연다. vstack은 작업자와 다른 계열 검토자, 계약, 증거를 쓴다 |
+| `poteto-mode`의 "Subagents" 절, `agents/poteto-agent.md` | 고쳐 씀(`subagents.md`, `agents/explorer.md`) | 원본의 서브에이전트는 코드를 쓰고 역할마다 모델을 고른다. vstack은 읽기 전용 조사에만 쓴다(ADR 0009) |
+| `poteto-mode`(라우터, `worker.md`, 스크립트), `poteto-help`, `setup-pstack` | 가져오지 않음 | vstack의 라우터는 v-mode이고, 작업자에게 규칙을 넘기는 것은 명세와 작업자 계약이고, 모델과 배치는 프로젝트 설정(`configure`)이 정한다. 사용자가 유지하기로 한 구조다 |
+| `arena`, `interrogate`, `swarm` | 가져오지 않음 | 여러 계열 모델의 서브에이전트가 코드를 쓰거나 판정한다. vstack에서 다른 계열은 Orca 작업자이고(ADR 0009), Claude Code의 서브에이전트는 Claude 모델만 쓴다. `swarm`은 Antigravity의 `/swarm`(ADR 0020)과 이름이 부딪친다 |
+| `figure-it-out`, `show-me-your-work` | 가져오지 않음 | `arena`와 다른 계열 서브에이전트의 검토에 기댄다. 결정과 증거의 기록은 vstack의 기록과 증거 계약이 맡는다 |
+| `bro` | 가져오지 않음 | mattpocock `wait-what`과 겹친다(아래 표) |
+| `tdd` | 가져오지 않음 | mattpocock `tdd`의 사본을 레시피가 쓴다(ADR 0003) |
+| 플레이북 `prototype` | 가져오지 않음 | mattpocock `prototype`과 겹친다(아래 표) |
+| 플레이북 `multi-phase-plan`, `authoring-a-skill` | 가져오지 않음 | 정렬·명세·티켓은 mattpocock 스킬로 사용자가 직접 한다(ADR 0003). 스킬 쓰기는 Cursor의 `create-skill`에 기댄다 |
+| 플레이북 `opening-a-pr`, `babysit`, `shipping`, `worktree-cleanup` | 가져오지 않음 | PR 양식, 병합 관문, 정리는 지휘와 맡기기의 절차가 맡는다 |
+| 플레이북 `autonomous-run`, `autopilot-full`, `autopilot-stack`, `session-pickup`, `pause-safely`, `eval` | 가져오지 않음 | Cursor의 `/loop`와 대화 기록 경로, `arena`에 기댄다. 이어받기와 중단은 v-mode `in-progress.md`와 기록이 맡는다 |
+| 플레이북 `runtime-forensics`, `trace-forensics` | 가져오지 않음(미룸) | 전체 검수의 판정 그대로다 |
+| `recall`, `reflect`, `automate-me` | 가져오지 않음 | Cursor의 대화 기록 경로와 스킬 폴더, `create-skill`에 기대어 원문 그대로 쓸 수 없다. `reflect`는 mattpocock `retro`와 맞닿는다 |
+| `statechart` | 가져오지 않음(미룸) | 파일이 498개이고 bun, TLC, Lean 도구가 있어야 돈다. vstack 구조와 닿지 않으므로 pstack 플러그인으로 그대로 쓸 수 있다 |
+| `create-formal-verification-skill`, `maintain-formal-verification-skill` | 가져오지 않음(미룸) | 검증 스킬 한 쌍처럼 맡기기에 맞춰 고쳐 써야 하는데 쓸 프로젝트가 아직 없다 |
+| `ketchup-video`, `make-bot-ui`, `automations/benny` | 가져오지 않음 | Cursor의 기능(영상 만들기, Automations)에 묶여 있다 |
+| `docs/harness/claude-code.md` | 뜻만(`pstack-skills.md`의 대응표) | pstack 자신의 이름(`pstack:poteto-agent`, 모델 규칙)을 다룬다 |
+| `harness/pstack/claude-code/`(Claude Code에 설치하는 생성본. `pstack` 폴더 밖, 저장소 뿌리에 있다) | 방식만(제목 아래 한 줄) | `pstack/skills`에서 스크립트가 만든 것이다. 가져오는 원본은 `pstack/skills`로 둔다. 같은 저장소를 세 도구에 싣기 때문이다(ADR 0019). 대응표를 읽으라는 한 줄을 넣는 방식만 따랐다(위 "원문 스킬 넷의 제목 아래 한 줄") |
+
+**adapted 다섯의 남은 차이.** `diff --strip-trailing-cr <원본> <vstack 파일>`로 다시 봤다. `benchmark-checklist`는 0이 됐다. `blast-radius`는 두 문장을 되돌렸다. `ketchup`, `create-verification-skill`, `maintain-verification-skill`은 그대로다. 남은 줄은 모두 작업자 계약(관리자에게 묻는다, PR을 만들지 않는다, 증거와 scratch의 자리, 다른 작업자를 띄우지 않는다), 플러그인 명령 접두사, vstack 기록 읽기 가운데 하나다.
+
+**출처 참조.** [reference-policy.md](skills/v-mode/contracts/reference-policy.md)를 다시 만들었다. 바깥 참조는 `typescript-best-practices`가 안으로 들어오고 `architect`의 `arena` 하나가 생겼다. 대신 따를 것은 작업자(완료 보고에 적는다)와 관리자(사용자에게 묻는다)로 나눠 적었다. `priority.md` "출처 참조"의 예도 `arena`로 바꿨다. 작업자가 참조를 따르지 않는다는 규칙은 그대로라서 계약 숫자는 올리지 않았다.
+
+**돌려 보지 않았다.** 새로 가져온 스킬 열 개를 세 도구 어디에서도 실행해 보지 않았다. `how`가 Claude Code에서 `Explore` 서브에이전트로 도는 것, Codex와 Antigravity 관리자가 서브에이전트 없이 따르는 것, 줄인 조사 레시피의 답이 앞 버전과 견줘 어떤지를 재지 않았다.
+
 ## mattpocock-skills와의 겹침
 
 pstack에서 가져온 것마다 "가져오는 방식"의 확인 결과를 적는다. 비교한 mattpocock-skills는 1.3.1(`49dd158`)이다.
@@ -425,10 +514,17 @@ pstack에서 가져온 것마다 "가져오는 방식"의 확인 결과를 적�
 | 원칙 `model-the-domain`(0.15.46) | `domain-modeling` | 겹치지 않음 | 이름은 닮았지만 `domain-modeling`은 대화 중에 `GLOSSARY.md`와 ADR로 용어와 결정을 다듬는 일이다. 원칙은 코드에서 조건문 대신 데이터 구조(상태 기계, 타입 모델, 표)를 고르는 일이다 |
 | 원칙 `fix-root-causes`, `prove-it-works`(0.15.46) | `diagnosing-bugs` | 일부 겹침 | `diagnosing-bugs`의 되먹임 고리, 재현, 계측이 앞 원칙의 "재현 먼저, 실제 상태를 읽는다"와 겹친다. 다른 점: `diagnosing-bugs`는 버그 하나를 진단하는 절차이고, 원칙은 고칠 곳(증상이 아니라 처음 잘못한 곳, 같은 결함 전부)과 확인 기준(대리 지표는 확인이 아니다)이다. vstack의 `diagnosing-bugs` 사본과 함께 레시피가 쓴다 |
 | 원칙 `attack-the-premise`, `build-the-lever`, `explain-the-number`, `foundational-thinking`, `make-operations-idempotent`, `separate-before-serializing-shared-state`, `type-system-discipline`(0.15.46) | 전체 스킬 설명 | 겹치지 않음 | 같은 역할의 스킬이 없다. `explain-the-number`가 가리키는 `benchmark-checklist`는 vstack 안에 있다. `setup-ts-deep-modules`는 패키지 경계 검사를 설치하는 일이라 `type-system-discipline`과 다르다 |
+| `skills/architect`(1.0.0) | `codebase-design`(`DESIGN-IT-TWICE.md` 포함), `improve-codebase-architecture`, `prototype` | 일부 겹침 | 셋 다 코드 전에 모양의 대안을 견준다. `codebase-design`은 깊은 모듈의 어휘와 원칙이고, 그 `DESIGN-IT-TWICE`는 이미 고른 모듈의 인터페이스를 서브에이전트 셋 이상이 서로 다르게 설계해 견준다. `improve-codebase-architecture`는 있는 코드에서 깊게 만들 곳을 찾아 HTML 보고서로 보이고 `grilling`으로 좁힌다. `architect`는 새 변경을 쓰기 전에 닿는 시스템을 따라가 모양 둘을 스케치하고 고르는 한 문단이다(상태의 주인 하나, 일마다 한 가지 길, 호출하는 쪽이 알 것이 가장 적은 쪽). 가져오는 이유: pstack의 `no-comments`와 플레이북이 이 스킬을 가리키고, 서브에이전트 없이 한 번에 끝난다. 모듈을 깊게 만드는 일은 mattpocock 스킬의 몫이다(2026-12-01, 위 넷의 원문을 읽음. mattpocock-skills 1.3.2) |
+| `skills/how`, `skills/why`, `skills/teach`(1.0.0) | `research`, `teach` | 일부 겹침(`how`·`why`), 겹치지 않음(`teach`) | `how`·`why`와 `research`의 겹침은 위 조사 레시피 줄과 같다. mattpocock `teach`는 이름만 같다. 지금 폴더를 배움터로 삼아 목표 문서, 수업 HTML, 배움 기록을 여러 세션에 걸쳐 쌓으며 어떤 주제든 가르친다. pstack `teach`는 이 저장소의 코드 한 덩이를 `how`와 `why`로 조사해 대화에서 한 설명으로 엮는다. 파일을 남기지 않는다. 플러그인 이름공간이 달라 명령은 부딪치지 않는다(`/vstack:teach`, `/mattpocock-skills:teach`) |
+| `skills/in-your-own-words`, `skills/sharpen`, `skills/reframe`(1.0.0) | `grilling`(`grill-me`, `grill-with-docs`), `wait-what`, `domain-modeling` | 겹치지 않음 | `grilling`은 설계의 결정 나무를 사용자에게 한 판씩 물어 좁힌다. `in-your-own-words`는 묻지 않고 사용자의 목표를 되짚어 말할 뿐이고, `sharpen`은 물음 넷에 스스로 답해 요청문을 다시 쓴다. `wait-what`은 에이전트의 직전 답을 다시 쓰는 일이라 방향이 반대다. `domain-modeling`은 프로젝트 자신의 용어집과 ADR을 대화 중에 다듬는다. `reframe`은 바깥 분야의 전문 용어를 링크를 확인해 가르친다 |
+| `skills/unslop`, `skills/technical-writing`(1.0.0) | `writing-for-agents`, `pr`, `wait-what` | 일부 겹침 | `writing-for-agents`는 에이전트가 읽는 문서(스킬, `AGENTS.md`)를 쓰는 법이다(맥락 포인터, 정보의 층, 완료 기준, 가지치기). 가지치기의 "뜻이 없는 문장을 지운다"가 `unslop`의 군말 지우기와 맞닿는다. `pr`은 PR 본문의 틀(요약 그림, 증거, 병합 위험)이고, `technical-writing`은 PR 설명에도 문장 규칙이 적용된다고만 한다. 틀과 문장이라 어긋나지 않는다. `wait-what`이 쓰라는 STE를 `technical-writing`이 규칙으로 풀어 적는다. 사람이 읽는 기술 문서의 종류와 문장 규칙, AI가 쓴 티가 나는 표현의 목록은 등록된 mattpocock 스킬에 없다(2026-11-14 전체 검수의 판정과 같고, 이번에 `writing-for-agents`와 `pr`의 원문을 다시 읽음) |
+| `skills/typescript-best-practices`(1.0.0) | `setup-ts-deep-modules`(`in-progress`), `migrate-to-shoehorn`(`misc`) | 겹치지 않음 | 앞의 것은 dependency-cruiser로 패키지 경계 규칙을 설치하고, 뒤의 것은 테스트의 `as`를 shoehorn으로 옮긴다. 둘 다 등록되지 않은 스킬이다. TypeScript를 쓰는 규칙 표(구별된 합집합, 브랜드 타입, 좁히기 순서, 경계에서 파싱)는 mattpocock에 없다 |
+| pstack `bro`(가져오지 않음) | `wait-what` | 겹침 | 둘 다 사용자가 실행해 에이전트의 직전 답을 쉬운 말로 다시 쓰게 하는 한 문단이다. `wait-what`은 맥락, STE, 용어집을 더 요구한다. v-mode "답 쓰기"가 이미 `wait-what`을 안내한다. 그래서 `ketchup` 사본의 "Use a plain voice"는 그대로 둔다 |
+| pstack 플레이북 `prototype`(가져오지 않음) | `prototype` | 겹침 | 둘 다 버릴 코드로 설계 질문에 답한다. 격리된 곳에 가장 가벼운 것으로 만들고, 대안을 전환기 하나 뒤에 두고, 다듬지 않고, 결정만 남긴다. mattpocock 것은 논리 갈래와 화면 갈래를 나눠 더 자세하다. v-mode는 `/mattpocock-skills:prototype`을 안내한다 |
 
 이 규칙을 두기 전에 pstack에서 가져온 것 가운데 원칙 10개(0.15.46에서 바뀌지 않음), `create-verification-skill`, 레시피 `bug-fix`·`feature`·`refactoring`의 바탕이 된 플레이북은 이 표에 없다. 다시 손댈 때 확인해 채운다. 원칙 14개는 0.15.46으로 올리며 채웠다(2026-11-22, mattpocock-skills 1.3.2의 스킬 설명 전부와 `tdd`·`codebase-design`·`domain-modeling`의 원문을 읽음). 이와 따로, `tdd`와 `diagnosing-bugs`는 pstack이 아니라 mattpocock-skills에서 고쳐 가져온 사본이고 레시피가 그 사본을 쓴다.
 
-앞으로 가져올 후보와 먼저 비교할 스킬: 프로토타입 ↔ `prototype`.
+앞으로 가져올 후보와 먼저 비교할 스킬: `statechart`, 형식 검증 스킬 한 쌍(`create-formal-verification-skill`, `maintain-formal-verification-skill`), 플레이북 `runtime-forensics`·`trace-forensics` ↔ `diagnosing-bugs`.
 
 ## 출처 참조
 
@@ -437,7 +533,7 @@ verbatim 원문 안에서 vstack에 없는 스킬을 가리키는 곳은 [`skill
 ## 갱신 절차
 
 0. pstack에서 새로 가져오는 것이면 "가져오는 방식"의 mattpocock-skills 겹침 확인을 먼저 하고 판정을 적는다.
-1. 출처의 새 버전을 받는다(pstack은 `cursor/plugins` 저장소, 나머지는 플러그인 캐시나 원격 저장소). 처음 가져올 때와 verbatim 갱신은 `node scripts/import.mjs --stage <n> --source …`로 한다. verbatim은 덮어쓰고, adapted는 파일이 없을 때만 원본으로 깔아 둔다(있으면 손대지 않는다). `--check`는 verbatim이 원본과 다른지만 본다.
+1. 출처의 새 버전을 받는다(pstack은 `cursor/plugins` 저장소, 나머지는 플러그인 캐시나 원격 저장소). 처음 가져올 때와 verbatim 갱신은 `node scripts/import.mjs --stage <n> --source …`로 한다. verbatim은 덮어쓰고, adapted는 파일이 없을 때만 원본으로 깔아 둔다(있으면 손대지 않는다). `--check`는 verbatim이 원본과 다른지만 본다. 받은 출처만 다루려면 `--skip-missing-sources`를 붙인다(예: pstack만 받았을 때 `node scripts/import.mjs --stage 8 --source pstack=<cursor/plugins> --skip-missing-sources`). 주지 않은 출처의 항목은 건너뛰고 몇 개인지 알린다.
 2. 받은 체크아웃이 깨끗한지(`git status --short`가 빈 출력) 확인한다.
 3. `upstream.json`의 각 항목을 이전 커밋과 비교한다. 경로는 출처의 `path`와 항목의 `from`을 이은 것이다. 예: pstack은 `git diff <이전 커밋> <새 커밋> -- pstack/skills/principle-prove-it-works`.
 4. `verbatim`은 원문을 그대로 덮는다. `adapted`·`extracted`는 바뀐 부분을 보고 "고친 내용"을 다시 적용한다.

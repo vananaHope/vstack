@@ -34,7 +34,7 @@ vstack은 세 출처의 스킬을 층으로 묶는다([design.md](../design.md) 
 - **관리자**는 사용자와 이야기하는 이 대화다. 일을 배정하고 결과를 판정하지만, 바로 갈래 말고는 제품 코드를 쓰지 않는다([ADR 0010](../adr/0010-manager-writes-no-product-code.md)).
 - **관리자 도구**는 관리자가 도는 도구다. Claude Code(기본), Codex CLI, Antigravity CLI 가운데 프로젝트 설정으로 고르고, 그 계열이 관리자 자신의 한도와 검토 목록의 `관리자`를 정한다([manager-tools.md](manager-tools.md), [ADR 0018](../adr/0018-manager-tool-choice.md)).
 - **작업자**는 Orca가 띄우고 감독하는 에이전트 세션이다. 맡은 역할에 따라 **구현자**나 **검토자**가 된다. 검토자는 구현자와 다른 계열 모델이다. 계열은 `codex`, `claude`, `antigravity`(Antigravity CLI로 Gemini 모델) 셋이다.
-- **서브에이전트**는 관리자나 구현자가 자기 안에서 띄우는 에이전트다. 작업자가 아니다. 읽기 전용 조사 에이전트(`vstack:explorer`)는 관리자 도구가 Claude Code일 때만 관리자가 쓴다. 구현자는 주석 정리 스킬을 따를 때 Comment Sicko(`vstack:comment-sicko`)를 띄워 주석을 지우게 한다([ADR 0021](../adr/0021-comment-sicko-subagent.md)).
+- **서브에이전트**는 관리자나 구현자가 자기 안에서 띄우는 에이전트다. 작업자가 아니다. 읽기 전용 조사 에이전트(`vstack:explorer`)는 관리자 도구가 Claude Code일 때만 관리자가 쓴다. 구현자는 주석 정리 스킬을 따를 때 Comment Sicko(`vstack:comment-sicko`)를 띄워 주석을 지우게 한다([ADR 0021](../adr/0021-comment-sicko-subagent.md)). 이 밖에 사용자가 원문 스킬 `how`를 실행하면 Claude Code의 읽기 전용 종류 `Explore`가 탐색과 설명을 한 번에 한다([ADR 0022](../adr/0022-verbatim-pstack-user-skills.md)).
 - **swarm**은 Antigravity의 `/swarm`이다. 맡기기의 구현자가 `antigravity`면 구현자가 조정자가 되어 구현 조각을 구성원 여럿에게 병렬로 나눈다. 구성원은 작업자도 서브에이전트도 아니다([ADR 0020](../adr/0020-antigravity-implementer-swarm.md)).
 - 관리자는 기록(맡기기 하나, 지휘 작업 하나)마다 하나다. 다른 세션이 관리하던 기록은 사용자 확인을 받고 이어받는다([ADR 0014](../adr/0014-one-manager-per-record.md)).
 
@@ -50,6 +50,7 @@ vstack은 세 출처의 스킬을 층으로 묶는다([design.md](../design.md) 
 
 - **레시피**는 한 작업 유형을 하는 방법이다. 일곱 개가 있다: `bug-fix`, `feature`, `refactoring`, `ui-polish`, `investigation`, `correct`, `perf`. 지휘는 `bug-fix`, `feature`, `refactoring`만 받는다. 형식은 [FORMAT.md](../../skills/v-mode/recipes/FORMAT.md)에 있다.
 - **원칙**은 pstack에서 원문 그대로 가져온 24개다(`skills/principle-*`). v-mode가 요청마다 후보 원칙을 고른다.
+- **원문 스킬**은 pstack에서 원문 그대로 가져온 사용자 명령 열 개다. 코드 설명(`/vstack:how`, `/vstack:why`, `/vstack:teach`), 설계 스케치(`/vstack:architect`), 요청 다듬기(`/vstack:in-your-own-words`, `/vstack:sharpen`, `/vstack:reframe`), 글 고치기(`/vstack:unslop`, `/vstack:technical-writing`), `/vstack:typescript-best-practices`다. 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 원문을 vstack에서 읽는 법은 [pstack-skills.md](../../skills/v-mode/pstack-skills.md)에 있다([ADR 0022](../adr/0022-verbatim-pstack-user-skills.md)). "X는 어떻게 동작해" 같은 질문은 조사 레시피로 가고 관리자가 코드를 직접 따라간다. 서브에이전트가 한 번에 쓴 설명을 원하면 `/vstack:how`를 실행한다. pstack 플러그인을 함께 설치했으면 이름이 같은 명령이 둘씩 뜬다. vstack을 쓰는 프로젝트에서는 `/vstack:` 쪽을 쓴다. `/mattpocock-skills:teach`는 다른 일이다(주제를 여러 세션에 걸쳐 배운다).
 
 ## 계약과 병합 관문
 

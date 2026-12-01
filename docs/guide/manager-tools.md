@@ -35,6 +35,7 @@
 | --- | --- | --- |
 | 설정 창 | 선택지 창 | 번호 붙은 글로 묻는다. 번호로 답한다 |
 | 조사 서브에이전트 | `vstack:explorer` | 쓰지 않고 관리자가 직접 읽는다 |
+| 원문 스킬 `how`의 서브에이전트 | 읽기 전용 종류 `Explore` | 띄우지 않고 관리자가 직접 읽고 설명한다 |
 | `claude` 계열의 명세 점검·2차 의견 | 서브에이전트 | `claude -p --permission-mode plan`(그래서 `claude` 명령이 있어야 한다) |
 | PR 서명 줄 | Claude Code | Codex, Antigravity |
 | 아티팩트 이슈 저장소 | 쓸 수 있다 | 쓸 수 없다 |
