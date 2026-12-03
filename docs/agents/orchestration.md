@@ -75,12 +75,16 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 
 | 등급 | 구현 목록(앞부터) | 검토 목록(앞부터) |
 | --- | --- | --- |
-| `light` | codex@medium → antigravity@medium → claude | 관리자 → claude → codex → antigravity |
-| `standard` | codex@medium → antigravity@medium → claude | claude → codex → antigravity |
-| `hard` | codex@high → antigravity@high → claude@high | claude → codex → antigravity |
+| `light` | codex:gpt-6.2-astra@medium → antigravity:gemini-4-neon-high → claude:opus@medium | claude:opus@medium → antigravity:gemini-4-neon-high → codex:gpt-6.2-astra@medium |
+| `standard` | codex:gpt-6.2-astra@high → antigravity:gemini-4-neon-high → claude:opus@high | claude:fable@high → antigravity:gemini-4-neon-high → codex:gpt-6.2-astra@high |
+| `hard` | codex:gpt-6.2-astra@high → antigravity:gemini-4-neon-high → claude:fable@high | claude:fable@high → antigravity:gemini-4-neon-high → codex:gpt-6.2-astra@high |
 
 - 2차 의견: 같은 계열 검토일 때만
 - 배치 방식: 여유 균형
+
+## 명세 점검 (선택)
+
+- 점검자(앞부터): claude:opus
 
 ## 추가 완료 조건
 
@@ -91,8 +95,8 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 
 ## 맡기기 배치 (선택)
 
-- 구현자: claude:opus → codex@high → antigravity@high
-- 검토자: codex → antigravity → claude
+- 구현자: antigravity:gemini-4-neon-high → claude:fable@high → codex:gpt-6.2-astra@high
+- 검토자: claude:fable@high → codex:gpt-6.2-astra@high → antigravity:gemini-4-neon-high
 - 배치 방식: 여유 균형
 
 ## 관리자 (선택)
