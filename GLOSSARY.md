@@ -27,7 +27,7 @@ _Avoid_: 오케스트레이션
 _Avoid_: 지휘자, 오케스트레이터, 메인
 
 **관리자 도구**:
-관리자 대화를 돌리는 에이전트 도구. `claude`(Claude Code), `codex`(Codex CLI), `antigravity`(Antigravity CLI) 셋이고, 프로젝트 설정 "관리자" 절이 고른다(없으면 `claude`). 값이 관리자 자신의 계열(관리자 계열)이다.
+관리자 대화를 돌리는 에이전트 도구. 프로젝트 설정이 허용하는 계열(`claude`, `codex`, `antigravity` 중 하나 이상, 기본 `claude`) 가운데 맡기기·지휘 한 건을 시작하는 도구를 기록한다. 이 값이 그 건의 관리자 계열이다.
 _Avoid_: 하네스, 관리자 런타임
 
 **작업자**:

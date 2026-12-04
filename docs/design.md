@@ -856,6 +856,10 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **돌려 보지 않았다.** 새 스킬 열 개와 줄인 조사 레시피를 세 도구 어디에서도 실행해 보지 않았다.
 
+## 35. 관리자 여유 균형(2026-12-04, ADR 0023)
+
+새 맡기기·지휘에서 계정 한도로 관리자 도구를 추천한다. 기록에 시작 도구를 고정하고 소진 시 따라잡기와 사용자 승인으로 넘겨받는다. [ADR 0023](adr/0023-manager-placement.md).
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -946,3 +950,5 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 맡기기의 Antigravity 구현자는 swarm으로(플러그인 0.34.0, 32절, ADR 0020): 맡기기에서 고른 구현자가 `antigravity`면 구현자가 조정자가 되어 Antigravity의 `/swarm`으로 구현 조각을 병렬로 나눈다(`swarm.md`). 구성원은 한 worktree에서 겹치지 않는 파일을 고치고, 커밋·수용 기준 실행·완료 보고는 조정자가 한다. `/swarm`을 시작하지 못하면 혼자 구현한다. 지휘, 관리자, 검토자, Claude·Codex 구현자는 그대로다. 계약은 그대로다(`vstack-contract@7`).
 - 주석 정리를 pstack처럼(플러그인 0.35.0, 33절, ADR 0021, 계약 `vstack-contract@8`): pstack `no-comments`를 `skills/no-comments/`로, 에이전트 `comment-sicko`를 `agents/comment-sicko.md`로 가져왔다(adapted). 구현자가 완료 보고 전에 자기 변경에 주석 정리 스킬을 늘 돌리고, 그 스킬이 Comment Sicko 서브에이전트를 띄워 주석을 지우게 한다(`before-review.md`, 맡기기와 지휘의 구현 명세). 도구가 띄우지 못하면 구현자가 직접 한다. 이미 있는 코드의 주석 정리는 맡기기의 레시피 없는 일이다. 검토에는 주석 점검(우회를 정당화하는 주석, 정확성·안전 억제, 강제되지 않는 제약 주장)이 늘 들어간다. 작업자 계약에 구현자의 Comment Sicko 예외를 더했고, 레시피 버전을 올렸다(`correct@6`은 주석 정리와의 경계도 더했다). mattpocock-skills와 겹치지 않는다. 시범으로 돌려 보지 않았다.
 - pstack과 같게 맞추기와 1.0.0(플러그인 1.0.0, 34절, ADR 0022): pstack 기준을 0.15.50으로 올렸다. 원문 스킬 열 개(`architect`, `how`, `why`, `teach`, `in-your-own-words`, `sharpen`, `reframe`, `unslop`, `technical-writing`, `typescript-best-practices`)와 원칙 색인을 원문 그대로 가져오고, 다르게 읽을 것은 `pstack-skills.md`에 모았다. 넷에는 그 파일을 읽으라는 한 줄만 제목 아래에 더했다. `benchmark-checklist`를 원문으로 되돌리고(`perf@8`), `blast-radius`와 `no-comments`의 문장을 되돌리고, 조사 레시피를 pstack 플레이북에 맞춰 줄였다(`investigation@8`). 계약은 그대로다(`vstack-contract@8`).
+
+- 관리자 여유 균형(플러그인 1.1.0, 35절, ADR 0023). 관리자 후보 목록, 계정 실측 추천, 기록별 도구 고정과 인계를 더했다.
