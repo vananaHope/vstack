@@ -1,6 +1,6 @@
 # 진행 중인 작업과 맡기기
 
-기록에 속한 요청은 상태를 바꾸기 전에 [manager-tools.md](manager-tools.md) "이어 가기와 인계"를 따른다. 다른 도구에서의 따라잡기는 읽기 전용이다.
+목록 설정에서 기록에 속한 요청은 상태를 바꾸기 전에 [manager-tools.md](manager-tools.md) "이어 가기와 인계"를 따른다. 다른 도구에서의 따라잡기는 읽기 전용이다.
 
 [SKILL.md](SKILL.md) "고르기" 0의 나머지다. 요청이 메인 저장소에서 이미 지휘 중인 작업이나 진행 중인 맡기기에 속하는지 보고, 속하면 어디로 보낼지 정한다. 기준은 메인 저장소의 `.local/vstack/*/state.md` 가운데 첫 줄이 `끝`이 아닌 것과 그 작업의 브랜치·PR·worktree다([contracts/state-and-rollback.md](contracts/state-and-rollback.md) "소유권").
 
