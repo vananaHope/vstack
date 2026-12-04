@@ -13,7 +13,7 @@ description: Codex·Claude·Antigravity 사용 한도를 실제 사용률(창별
 
 - **Codex**: `python -I <스킬 폴더>/scripts/codex_limit.py --json`
   - Codex 로그인 정보(`$CODEX_HOME/auth.json`, 없으면 `~/.codex/auth.json`)로 Codex의 `/status`가 쓰는 사용량 API를 읽는다. 사용량이 들지 않고 1초 안에 끝나므로 필요할 때마다 다시 잰다. 결과의 `source`가 `usage-api`다.
-  - API가 실패하면(로그인 만료, 응답 형식 변경 등) 짧은 `codex exec`를 한 번 돌리고, 그 실행이 남긴 세션 기록(`$CODEX_HOME/sessions/`)의 `rate_limits`를 읽는다. `source`가 `exec`이고 실패 이유가 `api_error`에 있다. 이 경로는 사용량이 조금 들고 수십 초가 걸린다. 이때는 30분 안에 잰 결과가 이번 대화에 있으면 그것을 쓰고, 측정 시각을 함께 적는다. `--exec`로 이 경로를 바로 쓸 수 있다.
+  - API가 실패하면(로그인 만료, 응답 형식 변경 등) 짧은 `codex exec`를 한 번 돌리고, 그 실행이 남긴 세션 기록(`$CODEX_HOME/sessions/`)의 `rate_limits`를 읽는다. `source`가 `exec`이고 실패 이유가 `api_error`에 있다. 이 경로는 사용량이 조금 들고 수십 초가 걸린다. 이때는 30분 안에 잰 결과가 이번 대화에 있으면 그것을 쓰고, 측정 시각을 함께 적는다. 목록 관리자 재판정·인계 승인처럼 새 계정 측정이 필요한 경우에는 새 결과를 얻는다. `--exec`로 이 경로를 바로 쓸 수 있다.
   - Python에 딸린 OpenSSL이 새 인증서 체인을 검증하지 못하면(`CERTIFICATE_VERIFY_FAILED`) `codex exec`로 넘어가기 전에 운영체제 인증서 저장소를 쓰는 `curl`로 한 번 더 읽는다. 성공하면 `source`는 그대로 `usage-api`다.
   - 창은 `primary`와 `secondary`이고 길이는 `window_minutes`로 본다(요금제에 따라 창이 하나뿐이거나 `primary`가 7일 창일 수 있다). 창마다 `elapsed_percent`(창이 지난 비율)도 낸다.
 - **Claude**: `python -I <스킬 폴더>/scripts/claude_limit.py --json`
