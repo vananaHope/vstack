@@ -15,7 +15,7 @@ SKILL.md의 동작([SKILL.md](../SKILL.md) "실행 환경")을 Orca에서 하는
 
 ## 준비
 
-Orca 에이전트 셸에서 관리자 자신의 세션 ID는 `ORCA_AGENT_SESSION_ID`다(PowerShell은 `$env:ORCA_AGENT_SESSION_ID`, POSIX 셸은 `$ORCA_AGENT_SESSION_ID`). 기록에는 UUID를 쓴다. CLI에서 세션 핸들이 필요하면 `orca_session_id:<UUID>`다. Claude·Codex에서 확인했고 Antigravity에서의 노출은 미확인이다. 식별할 수 없으면 추측해 기록하지 않는다.
+Orca 에이전트 셸에서 관리자 자신의 세션 ID는 `ORCA_AGENT_SESSION_ID`다(PowerShell은 `$env:ORCA_AGENT_SESSION_ID`, POSIX 셸은 `$ORCA_AGENT_SESSION_ID`). 기록에는 UUID를 쓴다. CLI에서 세션 핸들이 필요하면 `orca_session_id:<UUID>`다. Claude·Codex에서 확인했고 Antigravity에서의 노출은 미확인이다. 목록 설정에서 자기 세션 ID를 읽을 수 없으면 그 도구로 새 맡기기·지휘를 시작하지 않는다. 이유를 알리고 사용 가능한 다른 후보가 있으면 그 도구에서 열도록 권한다.
 
 Run 연결 전 [관리자 도구](../../v-mode/manager-tools.md) "설정을 바꾸는 경계"를 적용한다. 목록 설정이면 소유 확인이 먼저다. 세션 ID가 다른 경우 사용자 승인을 받은 같은 도구 재시작 또는 명시적 인계의 **정지 확인·대상 재대조를 마친 받을 세션만** 기존 Run 연결을 시도한다. 연결 확인과 소유 기록 갱신이 끝난 뒤 작업을 재개한다.
 
