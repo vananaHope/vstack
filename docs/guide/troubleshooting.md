@@ -16,7 +16,7 @@
 
 **"맡기기는 Orca에서 v-mode를 실행해야 한다".** 맡기기와 지휘는 Orca가 작업자를 띄운다. 관리자 도구(Claude Code, Codex CLI, Antigravity CLI)를 Orca 안에서 연다.
 
-**"이 프로젝트의 관리자 도구는 ○○이다".** 프로젝트 설정 "관리자" 절이 고른 도구와 다른 도구에서 v-mode를 실행했다. 바로 갈래만 하고 맡기기와 지휘는 하지 않는다. 그 도구에서 다시 실행하거나 설정 스킬로 관리자 도구를 바꾼다([manager-tools.md](manager-tools.md)).
+**맡기기나 지휘를 시작할 수 없다.** 현재 도구가 설정에 허용됐는지 확인한다(기본은 Claude Code). 도구가 둘 이상이면 새 건을 시작할 때 현재 계정의 소진 여부를 보고, 이어 가기는 기록의 도구에서 한다. 소진된 관리자의 인계 절차는 [관리자 도구 고르기](manager-tools.md)에 있다.
 
 **Codex나 Antigravity에서 vstack 스킬이 보이지 않는다.** 플러그인이 설치되고 켜져 있는지 본다(Codex는 플러그인 목록, Antigravity는 `agy plugin list`). 설치 뒤에는 도구를 다시 시작한다(Antigravity는 `/skills reload`도 된다). Codex는 먼저 `codex plugin marketplace add vananaHope/vstack`으로 마켓플레이스를 더하고 `codex plugin add vstack@vstack`으로 설치한다. 스킬 이름에는 `vstack:`이 붙는다(Codex `$vstack:v-mode`, Antigravity `/vstack:v-mode`).
 

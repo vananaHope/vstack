@@ -15,6 +15,10 @@ SKILL.md의 동작([SKILL.md](../SKILL.md) "실행 환경")을 Orca에서 하는
 
 ## 준비
 
+Orca 에이전트 셸에서 관리자 자신의 세션 ID는 `ORCA_AGENT_SESSION_ID`다(PowerShell은 `$env:ORCA_AGENT_SESSION_ID`, POSIX 셸은 `$ORCA_AGENT_SESSION_ID`). 기록에는 UUID를 쓴다. CLI에서 세션 핸들이 필요하면 `orca_session_id:<UUID>`다. Claude·Codex에서 확인했고 Antigravity에서의 노출은 미확인이다. 목록 설정에서 자기 세션 ID를 읽을 수 없으면 그 도구로 새 맡기기·지휘를 시작하지 않는다. 이유를 알리고 사용 가능한 다른 후보가 있으면 그 도구에서 열도록 권한다.
+
+Run 연결 전 [관리자 도구](../../v-mode/manager-tools.md) "설정을 바꾸는 경계"를 적용한다. 목록 설정이면 소유 확인이 먼저다. 세션 ID가 다른 경우 사용자 승인을 받은 같은 도구 재시작 또는 명시적 인계의 **정지 확인·대상 재대조를 마친 받을 세션만** 기존 Run 연결을 시도한다. 연결 확인과 소유 기록 갱신이 끝난 뒤 작업을 재개한다.
+
 관리자 세션 전체에 Run 하나를 쓴다. 같은 세션이 함께 진행하는 맡기기도 이 Run을 쓴다(`<vstack>/skills/v-mode/delegate.md` "지휘와 함께 진행"). `orca orchestration run-current`로 이 관리자에 묶인 Run을 본다. 없으면:
 
 - 끝나지 않은 작업의 `state.md`에 `Run:` 줄이 있으면(관리자를 다시 시작했다) `orca orchestration run-use --id <그 Run>`으로 그 Run에 묶는다. 새 Run을 만들지 않는다. 이전 관리자가 띄운 작업자의 보고와 시도 표의 dispatch가 그 Run에 있다. 결과의 `runId`가 그 값인지 본다.
@@ -22,6 +26,8 @@ SKILL.md의 동작([SKILL.md](../SKILL.md) "실행 환경")을 Orca에서 하는
 - 그 밖에는 `orca orchestration run-create --objective "<저장소> 이슈 지휘"`로 만든다. 새로 만든 Run을 `state.md`의 `Run:` 줄에 적는다.
 
 아래의 `<run>`이 그 Run이다. 다른 Run이 함께 있으면 명령마다 `--run <run>`을 붙인다.
+
+일회용 저장소에서 Codex 관리자 A가 Run과 작업자를 만들고 Claude 관리자 B가 그 Run에 `run-use`한 시험(2026-12-04)에서는 B의 `run-current`가 대상 Run이었고, 작업자의 `worker_done`은 B만 깨웠다. A가 자기 세션에서 다시 읽은 `run-current`의 `runId`는 `null`이었다. 이 한 번의 결과는 이미 진행 중인 명령의 종료를 증명하지 않으므로 정지 확인을 그대로 한다.
 
 네 번째 시범에서는 관리자가 없던 동안 도착한 보고가 `run-use` 뒤에 다시 전달되지 않았다. 그래서 그런 보고는 다시 전달되기를 기다리지 않고 아래 "기다리기"의 `inbox`로 직접 읽는다([../vstack.md](../vstack.md) "관리자 재시작"). 받은 편지함의 읽음·처리 표시(`read`, `handled`)로 관리자가 처리했는지 판단하지 않는다. 같은 시범에서 관리자가 없었는데도 그 표시가 붙어 있었다.
 
@@ -76,7 +82,7 @@ Codex는 작업 폴더의 `.codex/config.toml`을 전역 설정보다 우선해 
 
 맡길 일을 다 맡겼으면 **턴을 끝낸다**. 작업자가 보고하거나 묻거나 멈추면 Orca가 관리자를 깨운다.
 
-- 깨어나면 메시지가 대화에 통째로 들어온다. 그것을 처리한다. 깨운 메시지가 `check` 명령을 알려 주면(터미널이거나 메시지가 너무 클 때) 그 명령을 돌린다.
+- 작업자 메시지나 사용자의 후속 지시로 깨어나면, 맡기기가 한 건뿐이어도 [관리자 도구](../../v-mode/manager-tools.md) "설정을 바꾸는 경계"와 "소유 확인"을 먼저 따른다. 진행 중 승인이 있거나 목록 기록의 도구·세션이 다르면 그 Run의 메시지·지시를 처리하지 않는다. 소유가 맞으면 대화에 들어온 메시지를 처리한다. 깨운 메시지가 `check` 명령을 알려 주면(터미널이거나 메시지가 너무 클 때) 그 명령을 돌린다.
 - `question`: steps.md 3단계의 "질문"이다. 답은 아래 "답하기".
 - `worker_done`: steps.md 3단계의 "완료 보고"다. 그 Task를 끝낸다. 작업자가 보고한 실패를 완료로 바꾸지 않는다.
 - `escalation`(`stopReason` 있음): 작업자가 `worker_done` 없이 멈췄다. `worker-read`로 상황을 보고, `send`로 이어 가게 하거나, 아래 "정지" 뒤 다시 맡기거나, 사용자에게 알린다.

@@ -33,3 +33,5 @@ status: accepted
 **돌려 보지 않았다.** Codex·Antigravity 관리자로 하는 맡기기와 지휘 전부, Orca가 그 관리자를 깨우는지, `claude -p --permission-mode plan`의 읽기 전용 동작, Codex의 `agents/openai.yaml`이 암묵 실행을 막는지, Windows에서 `link-skills.mjs`의 정션, Antigravity가 링크된 스킬 폴더를 따라가는지(안 따라가면 복사 방식을 더한다). `link-skills.mjs`는 Linux의 임시 폴더로만 만들고 지워 봤다.
 
 **바뀐 사실(2026-11-30, 0.32.0)**: 위 "설치"의 링크 방식은 [ADR 0019](0019-one-plugin-three-tools.md)가 바꿨다. Codex와 Antigravity에도 같은 저장소를 플러그인으로 설치하고, `link-skills.mjs`는 지웠다. 관리자 도구를 설정으로 고르는 나머지 결정은 그대로다.
+
+**바뀜(2026-12-04)**: [ADR 0023](0023-manager-placement.md)이 단일값에 우선순위 목록과 관리자 배치를 더했다. 목록 설정의 이어 가기는 건별 기록의 도구가 맡고, 소진되면 명시적으로 인계한다.

@@ -32,7 +32,7 @@ vstack은 세 출처의 스킬을 층으로 묶는다([design.md](../design.md) 
 ## 관리자와 작업자
 
 - **관리자**는 사용자와 이야기하는 이 대화다. 일을 배정하고 결과를 판정하지만, 바로 갈래 말고는 제품 코드를 쓰지 않는다([ADR 0010](../adr/0010-manager-writes-no-product-code.md)).
-- **관리자 도구**는 관리자가 도는 도구다. Claude Code(기본), Codex CLI, Antigravity CLI 가운데 프로젝트 설정으로 고르고, 그 계열이 관리자 자신의 한도와 검토 목록의 `관리자`를 정한다([manager-tools.md](manager-tools.md), [ADR 0018](../adr/0018-manager-tool-choice.md)).
+- **관리자 도구**는 관리자 대화를 돌리는 도구다. 단일 설정은 설정 도구, 도구가 둘 이상이면 해당 건에 기록한 도구가 관리자 한도와 검토 목록의 `관리자` 계열을 정한다([관리자 도구 고르기](manager-tools.md)).
 - **작업자**는 Orca가 띄우고 감독하는 에이전트 세션이다. 맡은 역할에 따라 **구현자**나 **검토자**가 된다. 검토자는 구현자와 다른 계열 모델이다. 계열은 `codex`, `claude`, `antigravity`(Antigravity CLI로 Gemini 모델) 셋이다.
 - **서브에이전트**는 관리자나 구현자가 자기 안에서 띄우는 에이전트다. 작업자가 아니다. 읽기 전용 조사 에이전트(`vstack:explorer`)는 관리자 도구가 Claude Code일 때만 관리자가 쓴다. 구현자는 주석 정리 스킬을 따를 때 Comment Sicko(`vstack:comment-sicko`)를 띄워 주석을 지우게 한다([ADR 0021](../adr/0021-comment-sicko-subagent.md)). 이 밖에 사용자가 원문 스킬 `how`를 실행하면 Claude Code의 읽기 전용 종류 `Explore`가 탐색과 설명을 한 번에 한다([ADR 0022](../adr/0022-verbatim-pstack-user-skills.md)).
 - **swarm**은 Antigravity의 `/swarm`이다. 맡기기의 구현자가 `antigravity`면 구현자가 조정자가 되어 구현 조각을 구성원 여럿에게 병렬로 나눈다. 구성원은 작업자도 서브에이전트도 아니다([ADR 0020](../adr/0020-antigravity-implementer-swarm.md)).
@@ -54,6 +54,6 @@ vstack은 세 출처의 스킬을 층으로 묶는다([design.md](../design.md) 
 
 ## 계약과 병합 관문
 
-- **계약**은 지휘에서 관리자와 작업자가 지키는 증거와 병합 관문의 규칙이다(`vstack-contract@8`, [contracts/](../../skills/v-mode/contracts/)). 맡기기에는 적용되지 않는다.
+- **계약**은 지휘에서 관리자와 작업자가 지키는 증거와 병합 관문의 규칙이다(`vstack-contract@9`, [contracts/](../../skills/v-mode/contracts/)). 맡기기에는 적용되지 않는다.
 - **병합 관문**은 관리자가 병합하기 직전에 확인하는 다섯 조건이다: G1 수용 기준 통과, G2 버전, G3 검토 통과, G4 시도 정산, G5 역할 자격. 하나라도 어긋나면 병합하지 않는다. 관문은 관리자가 실행하는 병합에만 보장한다. 사람이 직접 병합하면 지휘는 사후에 같은 확인을 하고 어긋나면 알린다([ADR 0006](../adr/0006-merge-gate-only-for-manager-merges.md)).
 - 맡기기의 관리자 확인과 Codex 검토는 계약의 교차 검토나 병합 관문을 대신하지 않는다. 결과를 계약에 올리려면 지휘로 다시 시작한다.

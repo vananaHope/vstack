@@ -8,7 +8,7 @@
 - 새 작업을 맡기기 직전
 - 모드를 바꾸거나 되돌리기 직전
 - 메모리나 기록에 "한도 소진"이 있을 때
-- Codex와 Claude는 사용량이 들지 않으므로 깨어날 때마다 봐도 된다. Antigravity는 `agy -p /usage`가 사용량을 쓰는지 모르므로 지휘를 시작할 때와 Antigravity에게 새 작업을 맡기기 직전에만 잰다. 단, Codex 측정이 `codex exec`로 넘어간 동안(`source`가 `exec`)은 직전 측정이 30분 넘게 지났을 때만 다시 잰다.
+- Codex와 Claude는 사용량이 들지 않으므로 깨어날 때마다 봐도 된다. Antigravity는 `agy -p /usage`가 사용량을 쓰는지 모르므로 지휘를 시작할 때와 Antigravity에게 새 작업을 맡기기 직전에 잰다. 관리자 후보 비교와 소진 인계에서는 [manager-tools.md](../v-mode/manager-tools.md)의 측정 시점을 따른다. 일반 배치에서 Codex 측정이 `codex exec`로 넘어간 동안(`source`가 `exec`)은 직전 측정이 30분 넘게 지났을 때만 다시 잰다. 목록 관리자 재판정·인계 승인의 새 측정에는 이 30분 재사용 규칙을 적용하지 않는다.
 - `agy_limit.py`는 5분 안의 보고를 보관했다가 다시 쓴다(`source`가 `cache`). 같은 깨어남에서 여러 번 불러도 `agy -p /usage`는 한 번 돈다.
 - 맡기기의 Antigravity 구현자가 swarm을 쓴 완료 보고를 보내면 관리자가 `agy_limit.py --json --max-age 0`으로 한 번 다시 잰다([../v-mode/swarm.md](../v-mode/swarm.md)). swarm은 한 대화보다 사용량을 훨씬 빨리 쓰므로, 맡기기 직전의 측정이나 6시간 보관을 그대로 두면 다음 배치 판단이 실제보다 여유 있게 나온다.
 - 배치 방식이 `여유 균형`이면([tiers.md](tiers.md) "배치 방식") Antigravity가 기준 후보가 아닌 비교 대상일 때는 `agy_limit.py --json --max-age 21600`으로 6시간 안의 보고를 다시 쓴다. 주간 창의 사용률은 Antigravity에 맡기지 않는 동안 거의 움직이지 않고, `elapsed_percent`는 스크립트가 지금 시각으로 다시 계산한다. 보관한 뒤 창이 초기화됐으면 스크립트가 새로 잰다. 비교 끝에 Antigravity를 고르면 위 "맡기기 직전" 측정(기본 5분 보관)을 그대로 하고, 그 결과가 `ok`가 아니거나 짧은 창이 상한 이상이면 다시 고른다. 그래서 `여유 균형`이 늘리는 `agy -p /usage` 호출은 6시간 넘게 재지 않았을 때의 한 번과 Antigravity에게 실제로 더 맡긴 만큼이다.
@@ -50,12 +50,13 @@ Antigravity도 [check-limits](../check-limits/SKILL.md)의 `agy_limit.py`로 재
 
 ## 관리자 계열의 한도
 
-관리자 자신도 관리자 계열(관리자 도구의 값, [manager-tools.md](../v-mode/manager-tools.md) "관리자 계열")의 한도를 쓴다. 관리자 계열이 `warning`이나 `exhausted`면 그 계열의 모드(대체 모드, Claude 절약 모드, 위 "Antigravity")와 함께 다음을 따른다. 0.31.0 전에는 관리자가 늘 Claude여서 이 내용이 Claude 절약 모드 안에 있었다.
+관리자 자신도 관리자 계열(단일 설정은 설정값, 목록 설정은 그 건의 기록 도구, [manager-tools.md](../v-mode/manager-tools.md) "관리자 계열")의 한도를 쓴다. 관리자 계열이 `warning`이나 `exhausted`면 그 계열의 모드(대체 모드, Claude 절약 모드, 위 "Antigravity")와 함께 다음을 따른다. 0.31.0 전에는 관리자가 늘 Claude여서 이 내용이 Claude 절약 모드 안에 있었다.
 
 - 관리자: 직접 diff를 읽는 확인(`light` 확인, 사소 수정 확인, UI 다듬기)을 하지 않는다. 그 확인도 다른 계열 검토에 맡긴다. 깨어나면 메시지 처리·판정·병합만 한다.
 - 검토: 검토 목록에서 `관리자`를 건너뛴다.
+- 목록 설정에서는 새 건의 추천과 시작 여부를 [manager-tools.md](../v-mode/manager-tools.md) "새 맡기기·지휘"로 정한다. 진행 중인 건에서 기록의 도구가 `exhausted`면 "이어 가기와 인계"에 따라 다른 도구로 넘길 수 있다. 진행 중인 같은 지휘에 후속 이슈를 넣는 것은 이어 가기다. 이 경우에도 작업자 배정 직전의 한도 검사는 그대로 한다. 인계하지 않고 같은 도구에서 이어 가면 다음 창별 규칙을 따른다.
 - **5시간 창이 `exhausted`가 되면 관리자도 멈춘다.** 그 전에(`warning`에서) 진행 중인 작업과 다음 순서를 사용자에게 보고하고, 초기화 시각 뒤에 이어 가겠다고 알린다. 7일 창이 `exhausted`면 사용자에게 계속할지 묻는다.
-- 관리자 계열이 `antigravity`인데 한도가 `unknown`이면 사용자에게 알리고 이어 간다. 관리자 자신을 건너뛸 수는 없다.
+- 단일 설정에서는 어느 계열이든 `unknown`의 원인을 알린다. 관리자에게는 이 판정만으로 시작·재개를 막거나 도구를 다시 고르는 절차가 없다. 해당 계열의 작업자에게 새 일을 맡길지는 위 ‘판정에 따른 처리’를 따른다. 목록 설정에서 새 건은 현재 도구가 `unknown`이면 보류한다. 이미 시작한 관리자는 계열에 관계없이 `unknown`을 알리고 이어 간다.
 
 ## 둘 다 `exhausted`
 

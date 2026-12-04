@@ -53,7 +53,7 @@
 6. **명세 채우기**: [task-template.md](task-template.md) 또는 [review-template.md](review-template.md)의 "vstack 계약" 절을 채운다. 증거 폴더는 `<worktree>/.vstack/evidence/<작업 이름>/<시도 ID>/`, scratch는 `<worktree>/.vstack/scratch/<시도 ID>/`.
 7. **띄우기**: 바로 전에 archive.md "준비" 5(띄우기 직전 `HEAD`·status 기록)를 한다. 그다음 `--worktree path:<worktree 경로>`. 결과의 `dispatchId`, `terminal`(세션)을 시도 표에 적는다.
 
-`state.md`는 state-and-rollback.md "state.md 형식"으로 쓴다(셋째 줄 `workflow: vstack · contract: vstack-contract@8 · recipe: <id>@<버전> · 소유: vstack`, 수용 기준·시도·관문 절).
+`state.md`는 state-and-rollback.md "state.md 형식"으로 쓴다(셋째 줄 `workflow: vstack · contract: vstack-contract@9 · recipe: <id>@<버전> · 소유: vstack`, 수용 기준·시도·관문 절. 목록 설정에서만 넷째 줄 관리자 도구·다섯째 줄 관리자 세션과 인계 이력 절).
 
 ## 완료 보고를 받으면
 
@@ -111,7 +111,8 @@
 
 관리자 세션이 바뀌었거나 다시 시작했을 때, 이 지휘의 끝나지 않은 작업(기준 브랜치가 같은 것. base-branch.md)마다 이 순서로 이어 간다. 이전 관리자의 대화는 쓰지 않는다. 쓰는 것은 `state.md`, 작업 파일, 보관 증거, 실행 환경의 기록뿐이다.
 
-1. 실행 환경 문서의 **준비**로 이전 관리자의 Run에 묶는다(Orca: `state.md`의 `Run:` 줄로 `run-use`).
+1. [manager-tools.md](../v-mode/manager-tools.md) ‘설정을 바꾸는 경계’를 먼저 적용한다. 순수 단일 설정은 실행 환경 문서의 **준비**로 이전 관리자의 Run에 묶는다. 목록 설정에서 같은 도구의 새 세션으로 재시작하거나 소진된 도구에서 다른 도구로 인계할 때는 사용자 요청과 승인 → 이전 관리자와 명령의 정지 확인 → 대상·기준 브랜치 대조 → Run 연결 확인 → 소유 칸과 인계 이력 갱신 순으로 ‘Run 소유자를 바꾸는 순서’를 마친 뒤 아래 복구를 진행한다.
+   같은 세션의 일반 재개는 소유와 Run이 같은지 확인한다. 승인 절차를 이미 마친 건은 이력을 확인해 같은 연결을 쓰고 승인을 반복하지 않는다.
 2. 정산된 시도(`취소`·`정리됨`·`증거없음`·`손상정산`, [archive.md](../v-mode/contracts/archive.md) "시도의 상태")는 다시 보관하거나 정산하지 않는다. 그 기록은 판정 입력으로 그대로 쓴다. 단 `정리됨`인데 결과 대상이 비었으면(이전 관리자가 보관 뒤 결과 대상 확정 전에 끊겼다) 보관 확인을 한 뒤 위 "완료 보고를 받으면" 2부터 한다. 보관 확인이 실패하면 archive.md "보관 손상"으로 간다.
 3. 정산되지 않은 시도 가운데 보관이 시작된 것은 archive.md "중단 복구"로 간다. 상태가 `보관됨`·`원본정리대기`·`격리대기`이거나, `배정됨`·`보고됨`인데 `.local/vstack/<작업 이름>/evidence/` 아래에 그 시도의 staging·보관·`.void`·`.damaged` 폴더가 있는 시도다. 복구가 `정리됨`으로 끝나면 위 "완료 보고를 받으면" 2부터, `증거없음`·`손상정산`으로 끝나면 위 "복구"로 간다.
 4. 나머지 가운데 상태가 `배정됨`·`보고됨`인 시도는 실행 환경에서 그 dispatch의 작업자 상태와 받은 편지함을 본다(Orca: `worker-show --dispatch <id>`, `inbox --terminal run:<run> --full`). 받은 편지함의 읽음·처리 표시로 판단하지 않는다. 이전 관리자가 보고에 무엇을 했는지는 시도 표와 보관 폴더(`evidence/<시도 ID>/`, `evidence/.staging/<시도 ID>/`)가 정본이다.

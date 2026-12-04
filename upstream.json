@@ -1,5 +1,5 @@
 {
-  "contract": "vstack-contract@8",
+  "contract": "vstack-contract@9",
   "sources": {
     "pstack": {
       "repo": "https://github.com/cursor/plugins",

@@ -22,3 +22,5 @@ status: accepted
 **바뀜(2026-11-25)**: 셋째 문단의 로컬 병합 금지는 지휘의 병합 위치가 `원격`일 때의 규칙이 됐다. `로컬`이면 맡기기를 그 지휘의 기준 브랜치에 로컬 병합해도 되고, 다른 세션의 지휘가 병합 도중인지는 `병합 대기` 대신 관문 줄로 본다([ADR 0016](0016-local-merge-orchestration.md)).
 
 **돌려 보지 않았다.** 다른 세션의 맡기기와 지휘를 함께 진행한 시범은 아직 없다.
+
+**바뀜(2026-12-04)**: ‘Run은 관리자 세션마다 따로다’와 ‘Considered Options’에서 다룬 두 관리자 세션 사이의 Run 연결을 시험했다. Codex 관리자 A의 시험 Run을 Claude 관리자 B가 `run-use`로 이어받자 작업자의 `worker_done`은 B만 깨웠고, A의 `run-current`는 `runId: null`을 반환했다. 다른 관리자의 Run에 연결하면 소유가 옮겨지므로 승인된 재시작·인계에서만 연결한다([Orca 준비 절차](../../skills/orchestrate-issues/backends/orca.md), [ADR 0023](0023-manager-placement.md)).
