@@ -190,8 +190,8 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 
 ## 관리자 (선택)
 
-- 관리자 도구: claude, antigravity
-- 관리자 배치: 여유 균형
+- 관리자 도구: <단일 계열 또는 우선순위 목록. 생략하면 claude. 목록 예: claude, antigravity>
+- 관리자 배치: <고정(기본) / 여유 균형. 예: 여유 균형(격차 25%p, 짧은 창 60%)>
 
 ## 확인 자료 (선택)
 
@@ -216,7 +216,7 @@ Settings for the vstack plugin (delegation and the `orchestrate-issues` skill). 
 
 **지휘의 첫 실행으로 들어왔으면**([SKILL.md](SKILL.md) "가장 먼저") 아래에서 "지휘 전제"라고 적은 항목이 모두 갖춰진 뒤에 원래 요청한 지휘를 시작한다. 빠졌으면 알리고 기다린다. 나머지 항목과, `configure`로 들어왔거나 점검만 요청받은 경우는 알리기만 한다.
 
-- **관리자 도구**: 이 대화의 도구가 "관리자" 절의 목록(없으면 `claude`)에 있다. 없으면 목록의 도구에서 v-mode를 실행하라고 알린다([manager-tools.md](../v-mode/manager-tools.md) "어느 도구가 관리자인가"). Codex·Antigravity면 그 도구에 vstack 플러그인이 설치돼 있고 버전이 이 스킬과 같은지 본다(이 대화가 그 플러그인에서 스킬을 읽었으면 갖춤). 명세 점검이나 2차 의견에 `claude`가 있고 관리자 도구가 Claude Code가 아니면 `claude` 명령이 있는지 본다.
+- **관리자 도구**: 이 대화의 도구가 "관리자" 절의 목록(없으면 `claude`)에 있다. 없으면 목록의 도구에서 v-mode를 실행하라고 알린다([manager-tools.md](../v-mode/manager-tools.md) "어느 도구가 관리자인가"). Codex·Antigravity면 그 도구에 vstack 플러그인이 설치돼 있고 버전이 이 스킬과 같은지 본다(이 대화가 그 플러그인에서 스킬을 읽었으면 갖춤). 목록의 다른 후보도 CLI와 플러그인 설치 목록을 확인하고 Antigravity는 `agy models` 성공으로 로그인을 확인한다. 다른 도구의 설치를 확인할 수 없으면 그 도구에서 v-mode가 열리는지 사용자에게 확인하고, 미확인 후보는 추천에서 뺀다. 명세 점검이나 2차 의견에 `claude`가 있고 관리자 도구가 Claude Code가 아니면 `claude` 명령이 있는지 본다.
 - **Orca**: `orca orchestration run-current`가 답한다(Orca 안에서 실행 중). 맡기기와 지휘 모두 Orca가 있어야 한다(명령은 실행 환경 문서 [backends/orca.md](backends/orca.md)).
 - **GitHub**(지휘 전제): 코드 저장소가 GitHub(회사 GitHub Enterprise 포함)이면 `gh`가 그 호스트에 로그인돼 있다(`gh auth status`).
 - **작업자 도구**(지휘 전제): 실행 환경 문서([SKILL.md](SKILL.md) "실행 환경")가 요구하는 명령과 `codex` 명령이 있다. 등급별 배치, 명세 점검, 맡기기 배치 가운데 `antigravity`가 있으면 `agy models`가 종료 코드 0으로 끝난다(명령이 있고 로그인돼 있다). 없으면 그 목록에서 건너뛴다는 것과, 쓰려면 `agy`를 설치하고 한 번 대화형으로 실행해 로그인하라는 것을 알린다. 지휘 전제로 막지는 않는다.

@@ -1,6 +1,6 @@
 # 조사
 
-id: investigation · version: 8 · contract: vstack-contract@8
+id: investigation · version: 9 · contract: vstack-contract@9
 
 pstack의 `playbooks/investigation.md`를 따른다. 조사는 읽기 전용이고, 고치지 않고 근거가 붙은 설명이나 추천을 낸다. 관리자가 질문이 가리키는 코드를 직접 따라가고, 왜를 묻는 조사는 pstack `why`를 원문 그대로 따른다. `why`는 vstack에 원문 그대로 있다. `how`는 사용자가 `/vstack:how`로 실행하는 별도 명령이고 이 레시피는 부르지 않는다([pstack-skills.md](../pstack-skills.md)). 원본과 다른 것은 저장소의 `UPSTREAM.md`에 있다.
 

@@ -313,6 +313,7 @@ vstack이 더한 것: 누구에게 적용하는가(바로와 맡기기 갈래의
 
 레시피는 vstack이 쓴 것(`own`)이라 출처와 대조하지 않는다. 버전을 올린 변경만 적는다.
 
+- `bug-fix@12`, `feature@8`, `refactoring@9`, `investigation@9`, `correct@7`, `perf@9`, `ui-polish@10`(2026-12-04, 1.1.0): 관리자 소유·인계 기록을 추가한 계약 `vstack-contract@9`로 머리말을 갱신했다.
 - `bug-fix@11`, `feature@7`, `refactoring@8`, `investigation@7`, `correct@6`, `perf@7`, `ui-polish@9`(2026-12-01, 0.35.0): 머리말의 `contract`를 `vstack-contract@8`로 올렸다. 절차는 그대로다. `correct@6`은 "쓰지 않을 때"에 한 번 나온 우회 주석과의 경계를, "입력" 1에 주석 정리의 완료 보고를 더했다.
 - `bug-fix@7`, `feature@3`, `refactoring@4`, `investigation@3`, `correct@2`, `perf@3`, `ui-polish@5`(2026-11-14, #22): 머리말의 `contract`를 `vstack-contract@4`로 올렸다. `ui-polish@5`는 출처 문장에 "agent-orchestra(아카이브됨)"도 적었다. 절차는 그대로다.
 - `perf@2`(2026-11-14, #21, 처음 싣는 버전): 반영 전 초안 `perf@1`(시범에서 그 사본을 씀)에서 Codex 검토로 바꿨다. 비교 기준을 현재 확인 기준 `C`로, 판정 절차(횟수, 개선 판정식, 다시 재기)를 맡길 때 고정하게, 목표 미달과 판단 못 함은 누가 쟀든 사용자 선택으로 잇게 했다.
