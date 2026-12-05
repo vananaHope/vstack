@@ -866,13 +866,13 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **mattpocock-skills와의 겹침.** 일부 겹친다. `writing-for-agents`의 가지치기(환경을 되풀이하는 글은 캐시다, 아무것도 바꾸지 않는 문장은 문서를 돌려 보고 지운다)와 `retro`의 "지침을 검사로 옮긴다", "효과 없는 지시"가 같은 생각이다. 두 스킬에는 주장을 장치로 옮기고 실패를 보이는 절차와 가린 소거 평가가 없다. 판정과 근거는 `UPSTREAM.md` "mattpocock-skills와의 겹침"에 있다.
 
-**가져온 방식.** `skills/no-prose/SKILL.md`는 고쳐 쓴 사본(`adapted`)이다. 원문 그대로(`verbatim`)에 제목 아래 한 줄(`adapterLine`)을 더하는 길(ADR 0022)을 견줬고 쓰지 않았다. 까닭은 넷이다. (1) 2단계가 검사와 테스트를 만들고 제품 파일을 고친다. 원문 스킬은 관리자가 바로 갈래에서 원문대로 따르므로 관리자가 코드를 쓰게 된다([ADR 0010](adr/0010-manager-writes-no-product-code.md)). (2) 원문의 `../poteto-mode/playbooks/eval.md` 링크는 vstack에서 깨진다(`poteto-mode`는 가져오지 않았다). 한 줄로는 고칠 수 없다. (3) `.cursor/rules/**`, `.cursor/skills/**`, "다른 벤더의 판정 모델"을 세 도구와 Orca 작업자로 읽어야 한다. (4) `adapted`면 `check-links.mjs`가 실행 경로로 검사해 링크와 스킬 이름이 vstack 안에서 닫힌다([ADR 0002](adr/0002-import-only-closed-execution-paths.md)). pstack의 Claude Code 생성본도 이 스킬에 대응표 한 줄을 넣는다. 원문 스킬 넷과 같은 부류지만, 위 (1) 때문에 한 줄로는 모자란다. `no-comments`와 같은 처리다.
+**가져온 방식.** `skills/no-prose/SKILL.md`는 고쳐 쓴 사본(`adapted`)이다. 원문 그대로(`verbatim`)에 제목 아래 한 줄(`adapterLine`)을 더하는 길(ADR 0022)을 견줬고 쓰지 않았다. 까닭은 넷이다. (1) 2단계가 검사와 테스트를 만들고 제품 파일을 고친다. 원문 스킬은 관리자가 바로 갈래에서 원문대로 따르므로 관리자가 코드를 쓰게 된다([ADR 0010](adr/0010-manager-writes-no-product-code.md)). (2) 원문의 `../poteto-mode/playbooks/eval.md` 링크는 vstack에서 깨진다(`poteto-mode`는 가져오지 않았다). 한 줄로는 고칠 수 없다. (3) `.cursor/rules/**`, `.cursor/skills/**`, "다른 벤더의 판정 모델"을 세 도구와 vstack의 실행 수단(후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션)으로 읽어야 한다. (4) `adapted`면 `check-links.mjs`가 실행 경로로 검사해 링크와 스킬 이름이 vstack 안에서 닫힌다([ADR 0002](adr/0002-import-only-closed-execution-paths.md)). pstack의 Claude Code 생성본도 이 스킬에 대응표 한 줄을 넣는다. 원문 스킬 넷과 같은 부류지만, 위 (1) 때문에 한 줄로는 모자란다. `no-comments`와 같은 처리다.
 
 | 파일 | 방식 | 하는 일 |
 | --- | --- | --- |
 | `skills/no-prose/SKILL.md` | adapted | 원문 4단계. 머리말에 단계마다 누가 하는지를 적었다 |
 | `skills/no-prose/references/eval.md` | adapted(pstack `poteto-mode/playbooks/eval.md`) | 가리기와 판정 기준(사전 등록, 대조군, 음성 대조, 소거, 결정론적 검사 먼저, 순서를 바꾼 두 번 판정, 장황함 편향, 시범 실행, `k >= 2`, 대화 기록 감사, 배정 전체 집계, 사람이 읽는 출력의 가린 쌍). `arena`·모델 역할·Cursor 기록 경로만 바꿨다 |
-| `skills/no-prose/ablation.md` | own | 위 기준을 Orca 작업자로 돌리는 법(사전 등록 파일과 보호 주장, 부모 없는 조건 브랜치, 후보 띄우기, 스냅샷과 탈락, 가린 diff, 도구별 대화 기록 위치, 중립 폴더의 헤드리스 판정자, 보고와 처분, 정리) |
+| `skills/no-prose/ablation.md` | own | 위 기준을 후보는 Orca 작업자로, 판정자는 저장소 밖 헤드리스 세션으로 돌리는 법(사전 등록 파일과 보호 주장, 부모 없는 조건 브랜치, 후보 띄우기, 스냅샷과 탈락, 가린 diff, 도구별 대화 기록 위치, 중립 폴더의 헤드리스 판정자, 보고와 처분, 정리) |
 | `skills/no-prose/agents/openai.yaml` | vstack이 더함 | Codex에서 스스로 부르지 않게(ADR 0019). 사용자만 실행하는 스킬이 46개가 됐다 |
 
 **갈래와의 맞물림(ADR 0010).**
@@ -990,4 +990,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - pstack과 같게 맞추기와 1.0.0(플러그인 1.0.0, 34절, ADR 0022): pstack 기준을 0.15.50으로 올렸다. 원문 스킬 열 개(`architect`, `how`, `why`, `teach`, `in-your-own-words`, `sharpen`, `reframe`, `unslop`, `technical-writing`, `typescript-best-practices`)와 원칙 색인을 원문 그대로 가져오고, 다르게 읽을 것은 `pstack-skills.md`에 모았다. 넷에는 그 파일을 읽으라는 한 줄만 제목 아래에 더했다. `benchmark-checklist`를 원문으로 되돌리고(`perf@8`), `blast-radius`와 `no-comments`의 문장을 되돌리고, 조사 레시피를 pstack 플레이북에 맞춰 줄였다(`investigation@8`). 계약은 그대로다(`vstack-contract@8`).
 
 - 관리자 여유 균형(플러그인 1.1.0, 35절, ADR 0023, 계약 `vstack-contract@9`). 관리자 후보 목록, 계정 실측 추천, 기록별 현재 소유 도구와 인계를 더했다.
-- 산문 정리와 Eval 기준(플러그인 1.2.0, 36절): pstack 기준을 0.15.51(`aa9d1df`)로 올렸다. pstack `no-prose`를 `skills/no-prose/`로, Eval 플레이북을 `skills/no-prose/references/eval.md`로 고쳐 가져오고(adapted), 소거 평가를 Orca 작업자로 돌리는 `ablation.md`를 썼다. 목록과 분류는 관리자가 바로, 장치로 옮기기는 맡기기의 레시피 없는 일 "산문 정리", 남은 글의 소거 평가는 관리자가 후보를 Orca 작업자로, 후보와 다른 계열의 판정자를 저장소 밖 중립 폴더의 헤드리스 세션으로 띄워 한다. `correct@8`은 산문 정리와의 경계를 더했다. 계약은 그대로다(`vstack-contract@9`). 시범으로 돌려 보지 않았다.
+- 산문 정리와 Eval 기준(플러그인 1.2.0, 36절): pstack 기준을 0.15.51(`aa9d1df`)로 올렸다. pstack `no-prose`를 `skills/no-prose/`로, Eval 플레이북을 `skills/no-prose/references/eval.md`로 고쳐 가져오고(adapted), 소거 평가를 돌리는 `ablation.md`를 썼다. 목록과 분류는 관리자가 바로, 장치로 옮기기는 맡기기의 레시피 없는 일 "산문 정리", 남은 글의 소거 평가는 관리자가 후보를 Orca 작업자로, 후보와 다른 계열의 판정자를 저장소 밖 중립 폴더의 헤드리스 세션으로 띄워 한다. `correct@8`은 산문 정리와의 경계를 더했다. 계약은 그대로다(`vstack-contract@9`). 시범으로 돌려 보지 않았다.

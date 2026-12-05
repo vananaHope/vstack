@@ -261,7 +261,8 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 24 | 프로젝트 설정이 이름으로 읽는 절 제목은 남기고 그 안에서 줄인다를 더함 | 맡기기와 지휘가 절 이름으로 읽는다(`delegate.md` "프로젝트 설정") |
 | 26 | 맡긴 구현자는 이것을 완료 보고에 싣고 멈추고, 3단계는 관리자의 것이라는 두 문장을 더함 | 작업자는 실험을 돌리지 않는다 |
 | 30 | "Follow the `[Eval playbook](../poteto-mode/playbooks/eval.md)` of the **poteto-mode** skill" → `[Eval playbook](references/eval.md)`. vstack에서 각 단계를 돌리는 법으로 `ablation.md` 링크를 더함 | `poteto-mode`는 가져오지 않았다. 플레이북을 이 스킬 폴더로 가져왔다 |
-| 39 | "a separate judge model from another vendor" 뒤에 "(in vstack an Orca worker of another family than the candidates)" | 다른 계열은 Orca 작업자다([ADR 0009](docs/adr/0009-cross-family-review-via-orca-codex.md)) |
+| 37 뒤 | Condition 목록에 "In every condition, keep the unencoded operational, runtime, security, and policy guardrails that Step 2 kept, identical across A, B, and C, unless a verified enforcing mechanism already blocks the same violation."를 더함 | 후보는 실제 권한으로 실제 저장소에서 일한다. 가드레일을 뺀 조건은 그 규칙 없이 작업자를 띄우는 셈이다(`ablation.md` 1·2의 보호 주장) |
+| 39 | "a separate judge model from another vendor" 뒤에 "(in vstack an independent headless session of another family than the candidates, run in a neutral folder outside the repo)" | 다른 계열 검토는 [ADR 0009](docs/adr/0009-cross-family-review-via-orca-codex.md)와 같은 뜻이다. 판정자가 worktree나 관리자 세션에서 돌면 저절로 실리는 지침과 조건 파일이 가리기를 깬다(`ablation.md` 7) |
 | (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 사용자가 부를 때만 돌게([ADR 0019](docs/adr/0019-one-plugin-three-tools.md)) |
 
 ### `skills/no-prose/references/eval.md`(pstack 0.15.51 `skills/poteto-mode/playbooks/eval.md`, 9단계, vstack 1.2.0)
@@ -277,7 +278,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 ### `skills/no-prose/ablation.md`(vstack이 씀, 9단계, vstack 1.2.0)
 
-`no-prose` 3·4단계와 Eval 플레이북의 기준을 Orca 작업자로 돌리는 법이다. 분류는 `own`이다. 기준을 다시 쓰지 않고 실행 수단만 적는다: 역할(관리자가 설계·판정, 후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션, 맡기기도 지휘도 아니고 계약 밖), 비용 승인(작업자 수와 한도), 사전 등록 파일과 사용자의 승인(2단계가 남긴 가드레일은 보호 주장으로 적어 A·B·C 모든 조건에 같게 남기고 평가 결과로 지우지 않는다. 검증한 강제 장치가 있는 주장만 조건에서 뺄 수 있다. 섞인 파일은 주장마다 처분), 부모 없는 커밋으로 만든 조건 브랜치(`git log`로 다른 조건과 답을 보지 않게), 과제와 요청문(이력에 답이 없는 일, 프로브 테스트는 관리자가 쓰지 않고 맡겨 만들고 후보에게 숨긴다), `worker-start`로 후보 띄우기(후속 지시 금지, 같은 답, 동시 셋), 임시 인덱스로 작업 트리와 새 파일까지 담는 스냅샷(`GIT_INDEX_FILE`은 그 `git` 명령에만 건다)과 탈락 규칙(추적 변경도 사전 등록한 필수 산출물도 없을 때만 탈락, 탈락은 배정 전체 집계에 실패로 듦), 가린 diff, 도구별 대화 기록 위치(Claude Code는 worktree 경로, Codex는 먼저 얻은 세션 ID로 그 파일만 열고 날짜 폴더를 훑지 않음. Antigravity는 확인 전에 쓰지 않음), 판정자(OS 임시 폴더의 중립 폴더를 작업 폴더로 삼는 헤드리스 명령만, 순서를 바꾼 두 번째 판정은 새 세션, `judge.md`와 판정 결과는 모든 판정이 끝난 뒤 기록 폴더로 복사), 직접 읽기, 보고와 처분, 정리. vstack이 더한 것은 Orca 작업자 안내문을 바꿀 수 없다는 한계를 보고에 적는 것, 시작에 실패한 실행도 새 꼬리표로 남겨 배정 전체 집계에 넣는 것이다.
+`no-prose` 3·4단계와 Eval 플레이북의 기준을 vstack에서 돌리는 법이다(후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션). 분류는 `own`이다. 기준을 다시 쓰지 않고 실행 수단만 적는다: 역할(관리자가 설계·판정, 후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션, 맡기기도 지휘도 아니고 계약 밖), 비용 승인(작업자 수와 한도), 사전 등록 파일과 사용자의 승인(2단계가 남긴 가드레일은 보호 주장으로 적어 A·B·C 모든 조건에 같게 남기고 평가 결과로 지우지 않는다. 검증한 강제 장치가 있는 주장만 조건에서 뺄 수 있다. 섞인 파일은 주장마다 처분), 부모 없는 커밋으로 만든 조건 브랜치(`git log`로 다른 조건과 답을 보지 않게), 과제와 요청문(이력에 답이 없는 일, 프로브 테스트는 관리자가 쓰지 않고 맡겨 만들고 후보에게 숨긴다), `worker-start`로 후보 띄우기(후속 지시 금지, 같은 답, 동시 셋), 임시 인덱스로 작업 트리와 새 파일까지 담는 스냅샷(`GIT_INDEX_FILE`은 그 `git` 명령에만 건다)과 탈락 규칙(추적 변경도 사전 등록한 필수 산출물도 없을 때만 탈락, 탈락은 배정 전체 집계에 실패로 듦), 가린 diff, 도구별 대화 기록 위치(Claude Code는 worktree 경로, Codex는 먼저 얻은 세션 ID로 그 파일만 열고 날짜 폴더를 훑지 않음. Antigravity는 확인 전에 쓰지 않음), 판정자(OS 임시 폴더의 중립 폴더를 작업 폴더로 삼는 헤드리스 명령만, 순서를 바꾼 두 번째 판정은 새 세션, `judge.md`와 판정 결과는 모든 판정이 끝난 뒤 기록 폴더로 복사), 직접 읽기, 보고와 처분, 정리. vstack이 더한 것은 Orca 작업자 안내문을 바꿀 수 없다는 한계를 보고에 적는 것, 시작에 실패한 실행도 새 꼬리표로 남겨 배정 전체 집계에 넣는 것이다.
 
 ### agent-orchestra 옮기기(3-1단계, 0.20.0 `c62be33`)
 
@@ -553,7 +554,7 @@ vstack이 더한 것: 갈래(바로, 제품 코드를 쓰지 않음), 영어 글
 | `skills/poteto-help`(SKILL.md, `references/recipes.md`) | 가져오지 않음(그대로) | 라우터의 도움말이다. `/correct`와 `/no-prose`의 구분은 v-mode "그 밖의 요청"의 줄, `correct@8`, `no-prose` 머리말에 옮겼다. `/reframe` 예시는 vstack에서 이미 v-mode, `pstack-skills.md`, 개념 안내가 `reframe`을 안내하고 있어 더할 곳이 없었다 |
 | `README.md`, `docs/guide/09-make-it-yours.md` | 뜻만 | vstack의 README와 사용 안내(`docs/guide/delegate.md`, `concepts.md`)에 산문 정리를 적었다 |
 
-**verbatim으로 두지 않은 까닭.** ADR 0022의 길(원문 그대로에 제목 아래 한 줄)은 관리자가 바로 갈래에서 원문대로 따를 수 있는 스킬을 위한 것이다(읽기 전용이거나 글만 다루거나 스케치에서 멈춘다). `no-prose`는 셋에 걸린다. (1) 2단계가 검사·테스트를 만들고 그 실패를 증명한다. 관리자가 원문대로 따르면 제품 코드와 검증 수단을 쓰게 된다(ADR 0010). (2) 원문의 `../poteto-mode/playbooks/eval.md` 링크는 vstack에서 깨지고, 한 줄로는 고칠 수 없다. `verbatim`은 `check-links.mjs`가 보지 않으므로 깨진 링크가 실행 경로에 남는다. (3) Cursor 경로와 "다른 벤더 판정 모델"을 세 도구와 Orca 작업자로 읽어야 한다. 그래서 `no-comments`와 같이 고쳐 쓴 사본으로 두고, 단계마다 누가 하는지를 머리말에 적었다. `adapted`라서 `check-links.mjs`가 링크와 스킬 이름을 실행 경로로 검사하고, `--source pstack`을 주면 원본이 가리키는 파일이 들어왔는지(closure)도 본다. 원본의 `../poteto-mode/…` 링크는 원본 스킬 폴더 밖이라 closure 검사가 보지 않으므로, 플레이북을 별도 항목으로 가져와 이 스킬 안을 가리키게 했다.
+**verbatim으로 두지 않은 까닭.** ADR 0022의 길(원문 그대로에 제목 아래 한 줄)은 관리자가 바로 갈래에서 원문대로 따를 수 있는 스킬을 위한 것이다(읽기 전용이거나 글만 다루거나 스케치에서 멈춘다). `no-prose`는 셋에 걸린다. (1) 2단계가 검사·테스트를 만들고 그 실패를 증명한다. 관리자가 원문대로 따르면 제품 코드와 검증 수단을 쓰게 된다(ADR 0010). (2) 원문의 `../poteto-mode/playbooks/eval.md` 링크는 vstack에서 깨지고, 한 줄로는 고칠 수 없다. `verbatim`은 `check-links.mjs`가 보지 않으므로 깨진 링크가 실행 경로에 남는다. (3) Cursor 경로와 "다른 벤더 판정 모델"을 세 도구와 vstack의 실행 수단(후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션)으로 읽어야 한다. 그래서 `no-comments`와 같이 고쳐 쓴 사본으로 두고, 단계마다 누가 하는지를 머리말에 적었다. `adapted`라서 `check-links.mjs`가 링크와 스킬 이름을 실행 경로로 검사하고, `--source pstack`을 주면 원본이 가리키는 파일이 들어왔는지(closure)도 본다. 원본의 `../poteto-mode/…` 링크는 원본 스킬 폴더 밖이라 closure 검사가 보지 않으므로, 플레이북을 별도 항목으로 가져와 이 스킬 안을 가리키게 했다.
 
 **vstack 스킬과의 겹침.**
 

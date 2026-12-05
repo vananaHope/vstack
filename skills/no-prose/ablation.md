@@ -1,6 +1,6 @@
 # 남은 산문의 소거 평가
 
-산문 정리 스킬([SKILL.md](SKILL.md))의 3·4단계를 vstack에서 하는 법이다. 2단계 뒤에 남은 산문(에이전트가 읽는 문서, 규칙, 스킬)이 실제로 결과를 낫게 하는지 가린 채로 견주고, 미리 정한 기준에 못 미치는 것을 지운다. 평가 기준의 정본은 [references/eval.md](references/eval.md)(pstack Eval 플레이북의 사본)이다. 이 파일은 그 기준을 Orca 작업자로 돌리는 방법만 적는다.
+산문 정리 스킬([SKILL.md](SKILL.md))의 3·4단계를 vstack에서 하는 법이다. 2단계 뒤에 남은 산문(에이전트가 읽는 문서, 규칙, 스킬)이 실제로 결과를 낫게 하는지 가린 채로 견주고, 미리 정한 기준에 못 미치는 것을 지운다. 평가 기준의 정본은 [references/eval.md](references/eval.md)(pstack Eval 플레이북의 사본)이다. 이 파일은 그 기준을 vstack에서 돌리는 방법(후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션)만 적는다.
 
 이 파일은 `<vstack>/skills/no-prose/ablation.md`다. 아래 경로는 이 파일 기준 상대 경로다.
 
@@ -77,33 +77,44 @@ orca orchestration worker-start --spec-file <prompt-<과제>.md 절대 경로> -
 
 1. 그 worktree에서 `git rev-parse HEAD`, `git status --porcelain=v1 --untracked-files=all`을 `runs.md`에 적는다.
 2. **스냅샷**: 커밋된 변경, 작업 트리의 변경, 추적되지 않는 새 파일을 모두 담는다. worktree의 파일과 인덱스를 고치지 않도록 OS 임시 폴더의 새 인덱스 파일로 만든다. 환경 변수 `GIT_INDEX_FILE`은 스냅샷을 만드는 `git` 명령에만 걸고 셸에 남기지 않는다. 남은 채 인덱스 파일을 지우면 같은 셸의 다음 `git status`가 추적 파일을 모두 지운 것으로 보인다(2026-12-05 임시 사본에서 재현). `<WT>`는 그 후보의 worktree다.
-   - Git Bash: 명령마다 앞에 붙여 그 자식 프로세스에만 건다.
+   - Git Bash: 명령마다 앞에 붙여 그 자식 프로세스에만 건다. 실행마다 `snapshot "<WT>"`를 부른다. 성공하면 `T`에 트리가 들고 0을 돌려준다. 세 `git` 명령 가운데 하나라도 실패하면 임시 인덱스를 지우고, `T`를 비우고, 0이 아닌 값을 돌려준다. 앞 실행의 `T`는 처음에 비우므로 남지 않는다.
      ```sh
-     IDX="$(mktemp -u "${TMPDIR:-/tmp}/snap-XXXXXX.idx")"
-     GIT_INDEX_FILE="$IDX" git -C "<WT>" read-tree HEAD &&
-       GIT_INDEX_FILE="$IDX" git -C "<WT>" add -A &&
-       T=$(GIT_INDEX_FILE="$IDX" git -C "<WT>" write-tree)
-     rm -f "$IDX"
+     snapshot() {
+       T=""
+       local idx rc=0
+       idx="$(mktemp -u "${TMPDIR:-/tmp}/snap-XXXXXX.idx")"
+       GIT_INDEX_FILE="$idx" git -C "$1" read-tree HEAD &&
+         GIT_INDEX_FILE="$idx" git -C "$1" add -A &&
+         T=$(GIT_INDEX_FILE="$idx" git -C "$1" write-tree) || rc=$?
+       rm -f "$idx"
+       if [ "$rc" -ne 0 ] || [ -z "$T" ]; then T=""; return $(( rc ? rc : 1 )); fi
+     }
+     snapshot "<WT>" || echo "snapshot failed: exit $?" >&2
      ```
-   - PowerShell: 앞의 값을 받아 두고 `finally`에서 되돌린다(앞에 값이 없었으면 `$null`이 되돌려져 변수가 지워진다).
+   - PowerShell: 실행마다 `$T`를 `$null`로 비우고 시작한다. 명령마다 `$LASTEXITCODE`를 보고 실패하면 `throw`한다. `catch`가 `$T`를 비우고, `finally`가 앞의 값을 되돌리고(앞에 값이 없었으면 `$null`이 되돌려져 변수가 지워진다) 임시 인덱스를 지운다.
      ```powershell
+     $T = $null
      $idx = Join-Path ([IO.Path]::GetTempPath()) ("snap-" + [guid]::NewGuid() + ".idx")
      $prev = $env:GIT_INDEX_FILE
      try {
        $env:GIT_INDEX_FILE = $idx
-       git -C "<WT>" read-tree HEAD; if ($LASTEXITCODE) { throw "read-tree" }
-       git -C "<WT>" add -A;         if ($LASTEXITCODE) { throw "add" }
-       $T = git -C "<WT>" write-tree; if ($LASTEXITCODE) { throw "write-tree" }
+       git -C "<WT>" read-tree HEAD;    if ($LASTEXITCODE -ne 0) { throw "read-tree: $LASTEXITCODE" }
+       git -C "<WT>" add -A;            if ($LASTEXITCODE -ne 0) { throw "add: $LASTEXITCODE" }
+       $out = git -C "<WT>" write-tree; if ($LASTEXITCODE -ne 0) { throw "write-tree: $LASTEXITCODE" }
+       $T = $out
+     } catch {
+       $T = $null
+       Write-Warning "snapshot failed: $_"
      } finally {
        $env:GIT_INDEX_FILE = $prev
        Remove-Item -LiteralPath $idx -Force -ErrorAction Ignore
      }
      ```
-   나온 트리 `T`를 `runs.md`에 적는다. 그다음 같은 셸에서 `git -C <WT> status --porcelain=v1 --untracked-files=all`이 1에서 적은 것과 같은지 본다. 무시 파일(설치한 의존성, 빌드 출력)은 `T`에 담기지 않는다. 사전 등록의 필수 산출물이 무시 파일이면 그 경로만 기록 폴더의 `artifacts/<꼬리표>/`로 복사해 둔다.
+   `T`가 비었으면(실패) 그 실행은 아래 3의 "`T`를 만들 수 없다"로 탈락이다. 나온 트리 `T`를 `runs.md`에 적는다. 그다음 같은 셸에서 `git -C <WT> status --porcelain=v1 --untracked-files=all`이 1에서 적은 것과 같은지 본다. 무시 파일(설치한 의존성, 빌드 출력)은 `T`에 담기지 않는다. 사전 등록의 필수 산출물이 무시 파일이면 그 경로만 기록 폴더의 `artifacts/<꼬리표>/`로 복사해 둔다.
 3. **탈락**: 작업자가 끝나지 않았거나 실행 오류로 멈췄다, `T`를 만들 수 없다, 추적되는 변경이 없고(`T`가 조건 커밋의 트리와 같다) 사전 등록한 필수 산출물(2에서 복사한 무시 파일 포함)도 없다 가운데 하나면 탈락으로 적는다. `T`가 조건 커밋의 트리와 같아도 필수 산출물이 있으면 정상 실행이다. 추적되는 변경은 있는데 필수 산출물이 빠졌으면 탈락이 아니라 결정론적 검사의 실패로 적는다. 다시 회수하거나 같은 꼬리표로 이어 가지 않는다. 배정 전체 집계에 넣는다(아래 9).
 
 - **결정론적 검사 먼저**: OS 임시 폴더의 새 폴더에 `git archive <T>`로 풀고, 2에서 복사한 산출물과 `hidden/`의 프로브 테스트를 넣어 검사 명령을 돌린다. 종료 코드와 통과 수를 적고 폴더를 지운다. 빌드 산출물을 봐야 하면 같은 사본에서 만든다.
-- **가린 결과**: 후보가 바꾼 것만 남긴다(`git diff <조건 브랜치의 커밋> <T>`). 조건이 지운 문서는 diff에 나오지 않는다. 브랜치 이름, 커밋 SHA, 커밋 메시지, 후보의 완료 보고와 메모를 지운다. 기록 폴더 밖 OS 임시 폴더의 새 폴더에 `<꼬리표>.diff`로 둔다. 꼬리표와 조건을 잇는 표(`runs.md`)는 판정자에게 주지 않는다.
+- **가린 결과**: 후보가 바꾼 것만 남긴다(`git diff <조건 브랜치의 커밋> <T>`). 조건이 지운 문서는 diff에 나오지 않는다. 브랜치 이름, 커밋 SHA, 커밋 메시지, 후보의 완료 보고와 메모를 지운다. 기록 폴더 밖 OS 임시 폴더의 새 폴더에 `<꼬리표>.diff`로 둔다. 사전 등록의 필수 산출물이 판정 대상이면(무시 파일에서 회수한 보고서, 빌드 결과 등) `artifacts/<꼬리표>/`의 사본도 같은 꼬리표로 `<꼬리표>.artifacts/`에 둔다. 그 안의 절대 경로, 브랜치 이름, 커밋 SHA, 모델 이름, 조건 이름은 diff와 같이 지운다. 꼬리표와 조건을 잇는 표(`runs.md`)는 판정자에게 주지 않는다.
 
 ## 6. 대화 기록 감사
 
@@ -129,15 +140,15 @@ orca orchestration worker-start --spec-file <prompt-<과제>.md 절대 경로> -
 
 - 판정자는 후보와 다른 계열이다. 가능하면 관리자와도 다른 계열로 고른다. 한도가 `ok`인 계열만 쓴다.
 - **판정자는 중립 폴더를 작업 폴더로 삼는 독립 헤드리스 세션이다.** 이 저장소의 worktree에 띄우지 않는다. worktree에는 도구가 저절로 싣는 지침(`AGENTS.md`, `CLAUDE.md` 등), 조건이 지운 파일, 브랜치 이름이 있어 가리기가 깨진다. 같은 까닭으로 Orca 작업자(저장소 worktree에서 시작한다)와 관리자 세션 안의 Agent 도구(관리자의 저장소 맥락이 열린다)로도 띄우지 않는다. [../v-mode/manager-tools.md](../v-mode/manager-tools.md) "새 세션에 묻기"가 Claude Code 관리자에게 권하는 Agent 도구도 여기서는 쓰지 않는다.
-- OS 임시 폴더에 Git 저장소가 아닌 빈 폴더 `<N>`을 새로 만들고, 그 안에 가린 결과(`<꼬리표>.diff`), 주관 기준, 꼬리표마다의 결정론적 검사 결과, 명세 `judge.md`만 넣는다. 폴더 이름도 2의 낱말 규칙을 따른다. 판정자는 늘 `<N>`을 작업 폴더(`cwd`)로 삼아 아래 명령 하나로 돌린다. `<지시>`는 "judge.md를 읽고 그대로 따르라" 한 줄이다.
+- OS 임시 폴더에 Git 저장소가 아닌 빈 폴더 `<N>`을 새로 만들고, 그 안에 가린 결과(`<꼬리표>.diff`와, 판정 대상 산출물이 있으면 그 가린 사본 `<꼬리표>.artifacts/`), 주관 기준, 꼬리표마다의 결정론적 검사 결과, 명세 `judge.md`만 넣는다. 무시 파일 산출물만 내는 과제에서 판정자가 빈 diff만 보고 매기지 않게 하려는 것이다. 폴더 이름도 2의 낱말 규칙을 따른다. 판정자는 늘 `<N>`을 작업 폴더(`cwd`)로 삼아 아래 명령 하나로 돌린다. `<지시>`는 "judge.md를 읽고 그대로 따르라" 한 줄이다.
   - `codex`: `cd <N> && codex exec -s read-only --skip-git-repo-check -C <N> [-m <모델>] [-c model_reasoning_effort='"<강도>"'] -o <N>/verdict.md "<지시>" < /dev/null`
   - `claude`: `cd <N> && claude -p "<지시>" --permission-mode plan [--model <모델>] [--effort <강도>] --output-format json > <N>/verdict.json < /dev/null`. 관리자 도구가 Claude Code여도 이 명령이다.
   - `antigravity`: `cd <N> && agy -p "<지시>" --mode plan --sandbox [--model <모델>] [--effort <강도>] --output-format json > <N>/verdict.json < /dev/null`
   - 시간 제한, 답을 쓰기 전에 볼 것(종료 코드 0, 머리말의 모델과 샌드박스, 출력에 답이 있는지), 건너뛰는 조건은 [../orchestrate-issues/spec-check.md](../orchestrate-issues/spec-check.md) "누구에게" 1·3과 manager-tools.md "새 세션에 묻기"의 헤드리스 `claude -p` 줄을 따른다. `--dangerously-skip-permissions`는 쓰지 않는다. 판정자는 파일을 고치지 않는다.
   - 사용자 전역 지침(`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` 등)은 중립 폴더에서도 실린다. 조건과 상관없는 글이라 가리기를 깨지 않지만 보고에 적는다. 세 명령을 중립 폴더에서 돌려 보지 않았다(Codex의 `--skip-git-repo-check`, 계획 모드에서 폴더의 파일을 읽는지).
-- 명세(`judge.md`)에 담는 것: 그 폴더의 파일을 읽어 한 번에 모든 결과를 한 척도로 매기라는 것과 주관 기준. 모델 이름, 조건 이름, 실행 수의 뜻, 저장소 경로는 넣지 않는다.
+- 명세(`judge.md`)에 담는 것: 그 폴더의 파일(diff와 산출물 사본)을 읽어 한 번에 모든 결과를 한 척도로 매기라는 것과 주관 기준. 모델 이름, 조건 이름, 실행 수의 뜻, 저장소 경로는 넣지 않는다.
 - **`judge.md`와 판정 결과를 남기는 때**: 판정하는 동안 `judge.md`는 `<N>`에만 두고 기록 폴더에 쓰지 않는다. 모든 판정이 끝난 뒤(두 번 판정이면 두 번째까지), 중립 폴더를 지우기 전에 기록 폴더로 복사한다. 첫 번째는 `judge-1.md`와 `verdict-1.*`, 두 번째는 `judge-2.md`와 `verdict-2.*`다. `judge.md`에는 처음부터 가릴 것이 없으므로 고치지 않고 복사한다.
-- **둘씩 견줄 때**는 순서를 바꿔 두 번 매긴다. 두 번째는 첫 번째의 점수와 순서를 보지 못한 **새 세션**이다. 첫 번째 세션을 이어 쓰지 않는다(`codex exec resume`, `claude --continue`·`--resume`을 쓰지 않는다). 모델, 강도, 주관 기준은 첫 번째와 같게 두고, 두 번째 중립 폴더를 새로 만들어 순서만 바꾼 결과와 그 순서의 `judge.md`를 넣는다. 첫 번째의 점수 파일은 그 폴더에 넣지 않는다. 두 번의 결론이 순서에 따라 뒤집힌 쌍은 비김으로 센다. 이긴 쪽이 단지 긴 것인지 관리자가 diff 줄 수로 본다(장황함 편향).
+- **둘씩 견줄 때**는 순서를 바꿔 두 번 매긴다. 두 번째는 첫 번째의 점수와 순서를 보지 못한 **새 세션**이다. 첫 번째 세션을 이어 쓰지 않는다(`codex exec resume`, `claude --continue`·`--resume`을 쓰지 않는다). 모델, 강도, 주관 기준은 첫 번째와 같게 두고, 두 번째 중립 폴더를 새로 만들어 첫 번째와 같은 꼬리표의 결과(diff와 산출물 사본 모두)를 순서만 바꿔 넣고 그 순서의 `judge.md`를 넣는다. 첫 번째의 점수 파일은 그 폴더에 넣지 않는다. 두 번의 결론이 순서에 따라 뒤집힌 쌍은 비김으로 센다. 이긴 쪽이 단지 긴 것인지 관리자가 diff 줄 수로 본다(장황함 편향).
 
 ## 8. 직접 읽기
 
@@ -159,4 +170,4 @@ orca orchestration worker-start --spec-file <prompt-<과제>.md 절대 경로> -
 
 ## 돌려 보지 않았다
 
-이 절차는 한 번도 처음부터 끝까지 돌려 보지 않았다. 부모 없는 조건 브랜치에 Orca가 worktree를 만드는지, Orca 출력에서 Codex 후보의 세션 ID를 얻을 수 있는지와 그 ID가 기록 파일 이름에 드는지, 헤드리스 판정자가 중립 폴더에서 도는지, 판정자를 두 번 띄울 때 걸리는 시간과 한도를 재지 않았다. 위 5의 임시 인덱스 스냅샷만 2026-12-05에 저장소의 임시 사본에서 확인했다: PowerShell과 Git Bash 명령이 같은 `T`를 냈고, 고친 파일과 새 파일이 담기고 무시 파일은 빠졌고, 뒤의 `git status`가 앞과 같았다. `GIT_INDEX_FILE`을 셸에 남긴 채 인덱스 파일을 지우면 추적 파일이 모두 staged deletion으로 보이는 것도 그때 재현했다. 처음 쓸 때 사용자에게 그렇다고 알리고, 확인한 것을 이 파일에 적는다.
+이 절차는 한 번도 처음부터 끝까지 돌려 보지 않았다. 부모 없는 조건 브랜치에 Orca가 worktree를 만드는지, Orca 출력에서 Codex 후보의 세션 ID를 얻을 수 있는지와 그 ID가 기록 파일 이름에 드는지, 헤드리스 판정자가 중립 폴더에서 도는지, 판정자를 두 번 띄울 때 걸리는 시간과 한도를 재지 않았다. 위 5의 임시 인덱스 스냅샷만 2026-12-05에 저장소의 임시 사본에서 확인했다: PowerShell과 Git Bash 명령이 같은 `T`를 냈고, 고친 파일과 새 파일이 담기고 무시 파일은 빠졌고, 뒤의 `git status`가 앞과 같았다. `read-tree`를 일부러 실패시킨 경로에서는 두 명령 모두 앞 실행의 `T`를 비우고 실패를 돌려주고 임시 인덱스를 지웠고, `git status`가 그대로였다. `GIT_INDEX_FILE`을 셸에 남긴 채 인덱스 파일을 지우면 추적 파일이 모두 staged deletion으로 보이는 것도 그때 재현했다. 처음 쓸 때 사용자에게 그렇다고 알리고, 확인한 것을 이 파일에 적는다.

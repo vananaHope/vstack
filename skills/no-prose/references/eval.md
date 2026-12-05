@@ -1,6 +1,6 @@
 # Eval
 
-> vstack copy of pstack `poteto-mode/playbooks/eval.md` (0.15.51), carried for the no-prose skill ([../SKILL.md](../SKILL.md) Step 3). Local edits are listed in UPSTREAM.md. "You" is the experimenter: the manager (the v-mode chat). [../ablation.md](../ablation.md) says how each step runs with Orca workers. The manager writes no code here. Candidates work in their own isolated worktrees. The judge is an independent headless session whose working folder is a neutral empty folder outside the repo, never a worktree or a subagent of the manager.
+> vstack copy of pstack `poteto-mode/playbooks/eval.md` (0.15.51), carried for the no-prose skill ([../SKILL.md](../SKILL.md) Step 3). Local edits are listed in UPSTREAM.md. "You" is the experimenter: the manager (the v-mode chat). [../ablation.md](../ablation.md) says how each step runs in vstack. The manager writes no code here. Candidates work in their own isolated worktrees. The judge is an independent headless session whose working folder is a neutral empty folder outside the repo, never a worktree or a subagent of the manager.
 
 **You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
 

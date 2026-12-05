@@ -52,7 +52,7 @@ skills/no-comments/      코드 주석을 정리하는 스킬(pstack에서 고�
                          review-check.md는 검토자가 주석을 보는 법(vstack이 씀. 맡기기와 지휘의 검토 명세가 가리킴)
 skills/no-prose/         에이전트가 읽는 산문을 줄이는 스킬(pstack에서 고쳐 쓴 사본. 목록은 관리자, 장치로 옮기기는 맡기기의 "산문 정리")
                          references/eval.md는 pstack Eval 플레이북의 사본(가리기·판정 기준),
-                         ablation.md는 남은 산문의 소거 평가를 Orca 작업자로 돌리는 법(vstack이 씀)
+                         ablation.md는 남은 산문의 소거 평가를 돌리는 법(후보는 Orca 작업자, 판정자는 저장소 밖 헤드리스 세션. vstack이 씀)
 skills/orchestrate-issues/, skills/check-limits/, skills/configure/
                          지휘, 한도 확인, 프로젝트 설정 스킬(agent-orchestra에서 옮겨 와 vstack이 소유. v-mode가 경로로 읽음.
                          프로젝트 설정은 맡기기와 지휘가 함께 읽는다)
