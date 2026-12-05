@@ -136,6 +136,7 @@ disable-model-invocation: true
 | 어떤 변경이 다른 곳에서 무엇을 깨뜨릴 수 있는지(영향 범위) | 고르기 0에 들지 않는 변경(이미 병합된 커밋, 지휘와 맡기기 밖의 브랜치)이면 [../blast-radius/SKILL.md](../blast-radius/SKILL.md)를 읽고 이 대화에서 따른다. 제품 파일은 고치지 않고, 증명용 스크립트는 OS 임시 폴더에 둔다. 진행 중인 지휘 작업이나 맡기기의 변경이면 여기서 하지 않고 위 "0"으로 간다. 지휘 작업은 관리자가 그 작업의 다음 검토 명세에 이 점검을 넣는다([../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md) "교차 검토 배정"). 맡기기는 그 맡기기의 다음 Codex 검토(첫 검토나 재검토 요청)에 넣는다([delegate-review-spec.md](delegate-review-spec.md) "요청받은 영향 범위 점검"). 모든 검토에 자동으로 넣지는 않는다 |
 | 프로젝트의 검증 스킬과 기능 지도가 앱과 맞는지 점검 | 맡기기 갈래다(검증이 읽는 파일을 고친다). [delegate.md](delegate.md) "검증 스킬 점검"을 따른다 |
 | 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate.md](delegate.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
+| 에이전트가 읽는 문서 줄이기("지침이 너무 길어", `/vstack:no-prose`) | [../no-prose/SKILL.md](../no-prose/SKILL.md) 머리말대로 나눈다. 되풀이되는 실수에서 시작하면 `correct` 레시피다 |
 | 마지막 메시지 뒤로 무엇이 바뀌었고 무엇을 정해야 하는지("따라잡기", "남은 게 뭐야", `/vstack:ketchup`) | 바로 갈래다(읽기 전용). 위 "고르기" 0의 첫 문단(따라잡기만 요청했을 때)을 따른다 |
 | 직전 답을 다시 설명해 달라는 요청 | 위 "답 쓰기"의 다시 설명 요청 |
 | 원문 스킬(설계 스케치 `architect`, 가르치기 `teach`, 목표 되짚기 `in-your-own-words`, 요청문 다듬기 `sharpen`, 전문 용어 `reframe`, 글 고치기 `unslop`·`technical-writing`, `typescript-best-practices`, 사용자가 실행한 `/vstack:how`·`/vstack:why`) | 바로 갈래다. [pstack-skills.md](pstack-skills.md)를 읽고 그 스킬을 따른다. 제품 코드는 쓰지 않는다 |

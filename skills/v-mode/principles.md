@@ -1,6 +1,6 @@
 # 원칙 색인
 
-pstack 0.15.50 `skills/poteto-mode/SKILL.md`의 "Principles" 절을 원문 그대로 떼어 온 것이다(`extracted`). 원칙마다 언제 쓰는지를 한 줄로 적는다. 관리자가 레시피 없는 일의 후보 원칙을 고를 때 본다([SKILL.md](SKILL.md) "후보 원칙"). 원칙을 쓰려면 `<vstack>/skills/principle-<이름>/SKILL.md`를 끝까지 읽는다. 작업자는 명세와 레시피가 후보로 준 원칙만 쓴다([contracts/priority.md](contracts/priority.md) "출처 참조").
+pstack 0.15.51 `skills/poteto-mode/SKILL.md`의 "Principles" 절을 원문 그대로 떼어 온 것이다(`extracted`). 원칙마다 언제 쓰는지를 한 줄로 적는다. 관리자가 레시피 없는 일의 후보 원칙을 고를 때 본다([SKILL.md](SKILL.md) "후보 원칙"). 원칙을 쓰려면 `<vstack>/skills/principle-<이름>/SKILL.md`를 끝까지 읽는다. 작업자는 명세와 레시피가 후보로 준 원칙만 쓴다([contracts/priority.md](contracts/priority.md) "출처 참조").
 
 아래부터 원문이다. 고치지 않는다.
 

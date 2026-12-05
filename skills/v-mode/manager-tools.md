@@ -115,7 +115,7 @@
 ## 도구에 묶인 기능
 
 - **아티팩트 이슈 저장소**([../orchestrate-issues/trackers.md](../orchestrate-issues/trackers.md) "아티팩트"): `Artifact`·`ArtifactData` 도구가 있는 Claude Code 관리자만 쓴다. 다른 관리자 도구에서 이 종류를 고른 설정을 만나면 지휘를 시작하지 않고 알린다.
-- **사용자만 실행하는 스킬**: Claude Code와 Antigravity는 SKILL.md의 `disable-model-invocation: true`로 모델이 스스로 부르지 못하게 한다. Codex는 같은 뜻을 스킬 폴더 안 `agents` 폴더의 `openai.yaml`(`policy.allow_implicit_invocation: false`, 예: [agents/openai.yaml](agents/openai.yaml))로 받으므로, `disable-model-invocation: true`인 스킬 45개(`check-limits` 말고 모두)에 그 파일을 둔다. `check-manifests.mjs`가 둘이 맞는지 본다.
+- **사용자만 실행하는 스킬**: Claude Code와 Antigravity는 SKILL.md의 `disable-model-invocation: true`로 모델이 스스로 부르지 못하게 한다. Codex는 같은 뜻을 스킬 폴더 안 `agents` 폴더의 `openai.yaml`(`policy.allow_implicit_invocation: false`, 예: [agents/openai.yaml](agents/openai.yaml))로 받으므로, `disable-model-invocation: true`인 스킬 46개(`check-limits` 말고 모두)에 그 파일을 둔다. `check-manifests.mjs`가 둘이 맞는지 본다.
 
 ## Orca 안에서 열기
 
