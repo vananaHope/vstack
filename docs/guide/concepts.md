@@ -51,7 +51,7 @@ vstack은 세 출처의 스킬을 층으로 묶는다([design.md](../design.md) 
 - **레시피**는 한 작업 유형을 하는 방법이다. 일곱 개가 있다: `bug-fix`, `feature`, `refactoring`, `ui-polish`, `investigation`, `correct`, `perf`. 지휘는 `bug-fix`, `feature`, `refactoring`만 받는다. 형식은 [FORMAT.md](../../skills/v-mode/recipes/FORMAT.md)에 있다.
 - **원칙**은 pstack에서 원문 그대로 가져온 24개다(`skills/principle-*`). v-mode가 요청마다 후보 원칙을 고른다.
 - **원문 스킬**은 pstack에서 원문 그대로 가져온 사용자 명령 열 개다. 코드 설명(`/vstack:how`, `/vstack:why`, `/vstack:teach`), 설계 스케치(`/vstack:architect`), 요청 다듬기(`/vstack:in-your-own-words`, `/vstack:sharpen`, `/vstack:reframe`), 글 고치기(`/vstack:unslop`, `/vstack:technical-writing`), `/vstack:typescript-best-practices`다. 바로 갈래에서 관리자가 따르고 제품 코드는 쓰지 않는다. 원문을 vstack에서 읽는 법은 [pstack-skills.md](../../skills/v-mode/pstack-skills.md)에 있다([ADR 0022](../adr/0022-verbatim-pstack-user-skills.md)). "X는 어떻게 동작해" 같은 질문은 조사 레시피로 가고 관리자가 코드를 직접 따라간다. 서브에이전트가 한 번에 쓴 설명을 원하면 `/vstack:how`를 실행한다. pstack 플러그인을 함께 설치했으면 이름이 같은 명령이 둘씩 뜬다. vstack을 쓰는 프로젝트에서는 `/vstack:` 쪽을 쓴다. `/mattpocock-skills:teach`는 다른 일이다(주제를 여러 세션에 걸쳐 배운다).
-- **산문 정리**(`/vstack:no-prose`)는 pstack에서 고쳐 가져온 스킬이다. 원문 스킬과 달리 제품 파일과 검사를 고치는 단계가 있어서, 주장의 목록과 분류는 관리자가 바로 하고, 장치로 옮기는 일은 맡기고, 남은 글의 소거 평가는 관리자가 Orca 작업자로 돌린다([no-prose](../../skills/no-prose/SKILL.md), [맡기기 안내](delegate.md) "산문 정리"). 반복 실수에서 시작하는 `correct` 레시피와 달리 문서에서 시작한다.
+- **산문 정리**(`/vstack:no-prose`)는 pstack에서 고쳐 가져온 스킬이다. 원문 스킬과 달리 제품 파일과 검사를 고치는 단계가 있어서, 주장의 목록과 분류는 관리자가 바로 하고, 장치로 옮기는 일은 맡기고, 남은 글의 소거 평가는 관리자가 후보를 Orca 작업자로, 판정자를 저장소 밖 헤드리스 세션으로 돌린다([no-prose](../../skills/no-prose/SKILL.md), [맡기기 안내](delegate.md) "산문 정리"). 반복 실수에서 시작하는 `correct` 레시피와 달리 문서에서 시작한다.
 
 ## 계약과 병합 관문
 
