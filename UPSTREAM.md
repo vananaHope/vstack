@@ -247,7 +247,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | --- | --- |
 | 대화가 1~4단계를 모두 한다 | 1단계는 관리자(바로). 2단계는 문서에서 지우기만 하면 관리자(바로), 장치를 만들거나 제품·검증이 읽는 파일을 고치거나 판단이 서지 않으면 맡기기의 "산문 정리"(구현자, 다른 계열 검토자). 3단계는 관리자가 설계·판정하고 후보와 판정자는 Orca 작업자(`ablation.md`). 4단계의 지우기는 2단계와 같은 나눔, 되풀이된 실패는 `correct` 레시피 맡기기([ADR 0010](docs/adr/0010-manager-writes-no-product-code.md)) |
 | 후보 실행("fresh isolated replicates") | 조건 브랜치에서 새 worktree로 띄운 새 Orca 작업자 |
-| 다른 벤더의 판정 모델 | 후보와 다른 계열의 Orca 작업자(읽기 전용) |
+| 다른 벤더의 판정 모델 | 후보와 다른 계열의 Orca 작업자(읽기 전용, 저장소 밖 중립 폴더. 띄우지 못하면 헤드리스 새 세션) |
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
@@ -272,12 +272,12 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | --- | --- | --- |
 | 1 | `### Eval` → `# Eval`. 아래에 "vstack copy of pstack …" 머리말(실험자는 관리자, 실행은 `ablation.md`, 관리자는 코드를 쓰지 않는다) | 플레이북 절에서 독립 파일이 됐다. "You"가 누구인지 |
 | 20 | "**Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir with the same prompt per `(task, model)` cell." → "**Start N candidates** as fresh Orca workers, each in its own new worktree, on the models each `(task, model)` cell names (`ablation.md` 4). Same prompt per `(task, model)` cell." "Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`."를 지움 | `arena`와 모델 역할(Subagents 절)은 가져오지 않았다. vstack에서 코드를 쓰는 실행과 다른 계열은 Orca 작업자다(ADR 0009). 띄우고 모으는 것은 관리자가 한다 |
-| 21 | "spawn one blinded judge from a vendor other than yours, per the **arena** skill's Phase C" → "start one blinded judge from a vendor other than the candidates', as a read-only Orca worker (`ablation.md` 7)" | `arena`. vstack의 실험자(관리자)는 후보와 같은 계열일 수 있다. 판정 편향은 후보와 같은 계열일 때 생기므로 후보 기준으로 적고, `ablation.md`가 가능하면 관리자와도 다른 계열을 고르게 한다 |
-| 22 | "Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`." → "Read each candidate's own session transcript, found by that candidate's worktree path (`ablation.md` 6). Do not glob across every project's transcripts." | Cursor의 기록 경로. 세 도구의 위치는 `ablation.md`에 있다. 다른 프로젝트의 대화를 읽지 않는다는 작업 공간 경계는 그대로다 |
+| 21 | "spawn one blinded judge from a vendor other than yours, per the **arena** skill's Phase C" → "start one blinded judge from a vendor other than the candidates', in a neutral empty folder outside the repo, with a fresh session for the swapped second pass (`ablation.md` 7)" | `arena`. worktree에서는 저절로 실리는 지침과 조건 파일이 판정자에게 조건을 알려 주고, 같은 세션에 이어 보낸 두 번째 판정은 첫 점수를 본다. vstack의 실험자(관리자)는 후보와 같은 계열일 수 있다. 판정 편향은 후보와 같은 계열일 때 생기므로 후보 기준으로 적고, `ablation.md`가 가능하면 관리자와도 다른 계열을 고르게 한다 |
+| 22 | "Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`." → "Read each candidate's own session transcript, found by that run's worktree path or session ID (`ablation.md` 6). If neither leads to exactly one file, report the audit as not done. Do not glob across every project's transcripts." | Cursor의 기록 경로. 세 도구의 위치는 `ablation.md`에 있다. Codex의 기록은 날짜 폴더에 섞여 있어 세션 ID 없이 찾으려면 다른 세션을 열게 된다. 다른 프로젝트의 대화를 읽지 않는다는 작업 공간 경계는 그대로다 |
 
 ### `skills/no-prose/ablation.md`(vstack이 씀, 9단계, vstack 1.2.0)
 
-`no-prose` 3·4단계와 Eval 플레이북의 기준을 Orca 작업자로 돌리는 법이다. 분류는 `own`이다. 기준을 다시 쓰지 않고 실행 수단만 적는다: 역할(관리자가 설계·판정, 후보와 판정자는 Orca 작업자, 맡기기도 지휘도 아니고 계약 밖), 비용 승인(작업자 수와 한도), 사전 등록 파일과 사용자의 승인, 부모 없는 커밋으로 만든 조건 브랜치(`git log`로 다른 조건과 답을 보지 않게), 과제와 요청문(이력에 답이 없는 일, 프로브 테스트는 관리자가 쓰지 않고 맡겨 만들고 후보에게 숨긴다), `worker-start`로 후보 띄우기(후속 지시 금지, 같은 답, 동시 셋), 가린 diff, 도구별 대화 기록 위치(Claude Code, Codex. Antigravity는 확인 전에 쓰지 않음), 판정자, 직접 읽기, 보고와 처분, 정리. vstack이 더한 것은 Orca 작업자 안내문을 바꿀 수 없다는 한계를 보고에 적는 것, 시작에 실패한 실행도 새 꼬리표로 남겨 배정 전체 집계에 넣는 것이다.
+`no-prose` 3·4단계와 Eval 플레이북의 기준을 Orca 작업자로 돌리는 법이다. 분류는 `own`이다. 기준을 다시 쓰지 않고 실행 수단만 적는다: 역할(관리자가 설계·판정, 후보와 판정자는 Orca 작업자, 맡기기도 지휘도 아니고 계약 밖), 비용 승인(작업자 수와 한도), 사전 등록 파일과 사용자의 승인(2단계가 남긴 가드레일은 보호 주장으로 적어 평가 결과로 지우지 않고, 섞인 파일은 주장마다 처분), 부모 없는 커밋으로 만든 조건 브랜치(`git log`로 다른 조건과 답을 보지 않게), 과제와 요청문(이력에 답이 없는 일, 프로브 테스트는 관리자가 쓰지 않고 맡겨 만들고 후보에게 숨긴다), `worker-start`로 후보 띄우기(후속 지시 금지, 같은 답, 동시 셋), 임시 인덱스로 작업 트리와 새 파일까지 담는 스냅샷과 탈락 규칙(탈락은 배정 전체 집계에 실패로 듦), 가린 diff, 도구별 대화 기록 위치(Claude Code는 worktree 경로, Codex는 먼저 얻은 세션 ID로 그 파일만 열고 날짜 폴더를 훑지 않음. Antigravity는 확인 전에 쓰지 않음), 판정자(OS 임시 폴더의 중립 폴더, 순서를 바꾼 두 번째 판정은 새 세션), 직접 읽기, 보고와 처분, 정리. vstack이 더한 것은 Orca 작업자 안내문을 바꿀 수 없다는 한계를 보고에 적는 것, 시작에 실패한 실행도 새 꼬리표로 남겨 배정 전체 집계에 넣는 것이다.
 
 ### agent-orchestra 옮기기(3-1단계, 0.20.0 `c62be33`)
 

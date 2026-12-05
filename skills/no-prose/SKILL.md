@@ -8,7 +8,7 @@ disable-model-invocation: true
 >
 > - Step 1 is read-only. The manager runs it on the 바로 path and shows the inventory to the user.
 > - Step 2 edits files. When it only deletes or shortens prose in documents that the product does not run or show and no verification reads (vstack's own skills and docs, a project's `AGENTS.md` or `CLAUDE.md`), the manager may run it on the 바로 path: a work branch, push only on request. Any new type, lint, test, or check, any file the product or verification reads (a `verify-*` skill, a script inside a skill folder), or any doubt: the manager delegates Step 2 as 산문 정리 (`<vstack>/skills/v-mode/delegate.md` "산문 정리"), and "you" below is the implementer, a worker that writes the code.
-> - Step 3 is an experiment the manager designs and runs as [ablation.md](ablation.md) says. The candidates and the judge are Orca workers. Their code is never merged.
+> - Step 3 is an experiment the manager designs and runs as [ablation.md](ablation.md) says. The candidates are Orca workers; their code is never merged. The judge works in a neutral folder outside the repo.
 > - Step 4 prunes with the same split as Step 2. Encoding a recurring failure is delegated with the `correct` recipe (`<vstack>/skills/v-mode/recipes/correct.md`).
 >
 > This skill starts from the docs, top-down. Work that starts from a mistake agents keep repeating is the `correct` recipe. Code comments are the no-comments skill ([../no-comments/SKILL.md](../no-comments/SKILL.md)).
