@@ -4,7 +4,7 @@ description: "Spawn Comment Sicko, fix accepted findings, and offer encodings fo
 disable-model-invocation: true
 ---
 
-> vstack copy of pstack `no-comments` (0.15.50). Local edits are listed in UPSTREAM.md. This skill edits product files, so the manager (the v-mode chat) does not run the steps. "You" below is the implementer, a worker that writes the code. You run it in two places. Before every review, on your own change: [before-review.md](before-review.md) says when and on what scope. On request, as a delegated cleanup: the manager routes it through v-mode (`<vstack>/skills/v-mode/SKILL.md` "그 밖의 요청") and delegates it (`<vstack>/skills/v-mode/delegate.md` "주석 정리"). A reviewer of another family audits the result ([review-check.md](review-check.md)).
+> vstack copy of pstack `no-comments` (0.15.51). Local edits are listed in UPSTREAM.md. This skill edits product files, so the manager (the v-mode chat) does not run the steps. "You" below is the implementer, a worker that writes the code. You run it in two places. Before every review, on your own change: [before-review.md](before-review.md) says when and on what scope. On request, as a delegated cleanup: the manager routes it through v-mode (`<vstack>/skills/v-mode/SKILL.md` "그 밖의 요청") and delegates it (`<vstack>/skills/v-mode/delegate.md` "주석 정리"). A reviewer of another family audits the result ([review-check.md](review-check.md)).
 
 # No comments
 

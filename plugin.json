@@ -1,6 +1,6 @@
 {
   "name": "vstack",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "v-mode 라우터가 레시피·원칙·검증 계약을 골라 쓰게 하는 스킬 묶음. mattpocock 정렬 스킬, pstack 원칙·검증, 이슈 지휘를 하나로 묶는다",
   "homepage": "https://github.com/vananaHope/vstack",
   "repository": "https://github.com/vananaHope/vstack",
