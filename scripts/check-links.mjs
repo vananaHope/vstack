@@ -25,13 +25,15 @@
 // 7. DRIFT: tables that mirror other files stay in step (v-mode work types and recipes/,
 //    v-mode verbatim skill row and upstream.json stage 8 verbatim skills, project-settings
 //    section names in delegate.md against the setup.md template). docs/agents/orchestration.md
-//    uses template headings once each and keeps every heading not marked "(선택)".
+//    uses template headings once each and keeps every heading not marked "(선택)" (headings
+//    inside code fences do not count).
 // 8. IMPORT: scripts/ and skills/**/scripts/ use only Node built-ins (`node:*`, ESM .mjs) or
 //    relative modules (static, re-export and dynamic imports, across lines), and Python standard
 //    modules or sibling modules (read with the ast module).
 // 9. UPSTREAM: every adapted import has a "### `<file>`" (or "### `<folder>/SKILL.md`") section
 //    under UPSTREAM.md "고친 내용".
-// 10. VERSION: docs/design.md "변경 이력" names the exact version in .claude-plugin/plugin.json.
+// 10. VERSION: an entry of the docs/design.md "변경 이력" section names the exact version in
+//    .claude-plugin/plugin.json.
 //
 // Skipped: URLs, #anchors, paths that still hold a <placeholder>.
 // Usage: node scripts/check-links.mjs [--root <dir>] [--stage <n>] [--source <name>=<dir> ...]
@@ -47,19 +49,19 @@ import {
 const args = process.argv.slice(2);
 let root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let stage = Infinity;
-const sources = {};
+const sources = new Map();
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--root') root = resolve(args[++i]);
   else if (args[i] === '--stage') stage = Number(args[++i]);
   else if (args[i] === '--source') {
     const [name, dir] = (args[++i] ?? '').split(/=(.*)/s);
-    sources[name] = dir;
+    sources.set(name, dir);
   } else throw new Error(`unknown argument: ${args[i]}`);
 }
 
 const upstream = loadUpstream(root);
-const badSources = Object.entries(sources).flatMap(([name, dir]) => [
-  ...(upstream.sources[name] ? [] : [`--source ${name}: not a source in upstream.json (known: ${Object.keys(upstream.sources).join(', ')})`]),
+const badSources = [...sources].flatMap(([name, dir]) => [
+  ...(Object.hasOwn(upstream.sources, name) ? [] : [`--source ${name}: not a source in upstream.json (known: ${Object.keys(upstream.sources).join(', ')})`]),
   ...(dir?.trim() ? [] : [`--source ${name}: empty path. Write --source ${name}=<dir>`]),
 ]);
 if (badSources.length) {
@@ -194,7 +196,7 @@ for (const file of [...docFiles, ...walkMarkdown(join(root, 'docs'))]) {
 // 4. Closure: compare adapted/extracted imports against their sources.
 for (const entry of upstream.imports) {
   if (entry.stage > stage || !['adapted', 'extracted'].includes(entry.mode)) continue;
-  const srcRoot = sources[entry.source];
+  const srcRoot = sources.get(entry.source);
   if (!srcRoot) {
     skipped.push({ at: entry.to, source: entry.source });
     continue;
@@ -346,12 +348,12 @@ else {
   if (existsSync(orch)) {
     const orchRel = rel(root, orch);
     const seen = new Map();
-    lines(orch).forEach((line, idx) => {
-      const h = line.match(/^##\s+(.+?)\s*$/);
+    scan(orch, (line, n, inFence) => {
+      const h = !inFence && line.match(/^##\s+(.+?)\s*$/);
       if (!h) return;
-      if (!known.has(h[1])) fail('DRIFT', `${orchRel}:${idx + 1}`, `section "${h[1]}" is not a "## " heading in the ${setupRel} template. vstack reads settings by section name: rename it back`);
-      if (seen.has(h[1])) fail('DRIFT', `${orchRel}:${idx + 1}`, `section "${h[1]}" appears again (first at line ${seen.get(h[1])}). Merge the two sections`);
-      else seen.set(h[1], idx + 1);
+      if (!known.has(h[1])) fail('DRIFT', `${orchRel}:${n}`, `section "${h[1]}" is not a "## " heading in the ${setupRel} template. vstack reads settings by section name: rename it back`);
+      if (seen.has(h[1])) fail('DRIFT', `${orchRel}:${n}`, `section "${h[1]}" appears again (first at line ${seen.get(h[1])}). Merge the two sections`);
+      else seen.set(h[1], n);
     });
     for (const h of known) {
       if (!/\(선택\)$/.test(h) && !seen.has(h)) fail('DRIFT', orchRel, `required section "## ${h}" (${setupRel} template) is missing. Add it back; only "(선택)" sections may be left out`);
@@ -363,12 +365,16 @@ else {
 
 // JavaScript with comments, string, template and regex literals blanked to spaces (same length),
 // so module specifiers can be found across line breaks without reading code inside literals.
-// Returns the blanked text and the quoted string literals by start offset.
+// Quote and backtick characters stay. Returns the blanked text and, by start offset, the quoted
+// strings and the templates without ${}.
+// A "/" starts a regex after an operator, a keyword, or the ")" that closes an if/while/for/with
+// condition; elsewhere it divides.
 function blankJs(src) {
   const out = src.split('');
   const strings = new Map();
   const blank = (a, b) => { for (let k = a; k < b && k < src.length; k++) if (src[k] !== '\n') out[k] = ' '; };
   const stack = [{ template: false, depth: 0 }];
+  const parens = [];
   let prev = '';
   let i = 0;
   while (i < src.length) {
@@ -377,7 +383,19 @@ function blankJs(src) {
     if (top.template) {
       const start = i;
       while (i < src.length && src[i] !== '`' && !(src[i] === '$' && src[i + 1] === '{')) i += src[i] === '\\' ? 2 : 1;
-      if (src[i] === '`') { blank(start, i + 1); i++; stack.pop(); prev = 'x'; } else { blank(start, i + 2); i += 2; stack.push({ template: false, depth: 0, inTemplate: true }); prev = '('; }
+      if (src[i] === '`') {
+        if (top.plain) strings.set(top.start, src.slice(top.start + 1, i));
+        blank(start, i);
+        i++;
+        stack.pop();
+        prev = 'x';
+      } else {
+        top.plain = false;
+        blank(start, i + 2);
+        i += 2;
+        stack.push({ template: false, depth: 0, inTemplate: true });
+        prev = '(';
+      }
       continue;
     }
     if (c === '/' && src[i + 1] === '/') { const e = src.indexOf('\n', i); blank(i, e < 0 ? src.length : e); i = e < 0 ? src.length : e; continue; }
@@ -392,7 +410,7 @@ function blankJs(src) {
       prev = 'x';
       continue;
     }
-    if (c === '`') { out[i] = ' '; i++; stack.push({ template: true }); continue; }
+    if (c === '`') { stack.push({ template: true, start: i, plain: true }); i++; continue; }
     if (c === '/' && (/^[(,=:[!&|?{};+\-*%<>~^]?$/.test(prev) || /\b(?:return|typeof|case|do|else|in|of|new|delete|void|throw|yield|await)$/.test(src.slice(Math.max(0, i - 12), i).trimEnd()))) {
       let j = i + 1;
       let cls = false;
@@ -409,6 +427,8 @@ function blankJs(src) {
       if (top.depth === 0 && top.inTemplate) { out[i] = ' '; i++; stack.pop(); continue; }
       top.depth--;
     }
+    if (c === '(') parens.push(/(?<![\w$.])(?:if|while|for(?:\s+await)?|with)\s*$/.test(src.slice(Math.max(0, i - 16), i)));
+    if (c === ')' && parens.pop()) { prev = '('; i++; continue; }
     if (!/\s/.test(c)) prev = /[\w$]/.test(c) ? 'x' : c;
     i++;
   }
@@ -419,7 +439,7 @@ const lineAt = (text, offset) => text.slice(0, offset).split('\n').length;
 const ESM_SPECIFIERS = [
   /(?<![\w$.])import\s*(?:[\w$*{}\s,]*?\bfrom\s*)?(?=['"])/g,
   /(?<![\w$.])export\s*[\w$*{}\s,]*?\bfrom\s*(?=['"])/g,
-  /(?<![\w$.])import\s*\(\s*(?=['"])/g,
+  /(?<![\w$.])import\s*\(\s*(?=['"`])/g,
 ];
 
 const scriptFiles = [
@@ -451,12 +471,13 @@ for (const file of scriptFiles) {
 }
 
 // Python imports read with the ast module. Standard modules come from sys.stdlib_module_names
-// (3.10+); older Pythons fall back to built-in modules and find_spec origins under the stdlib path.
+// (3.10+); older Pythons fall back to built-in modules and find_spec origins under the stdlib
+// paths or <base_prefix>/DLLs (Windows extension modules such as select), not site-packages.
 const PY_IMPORTS = String.raw`
 import ast, importlib.util, json, os, sys, sysconfig
 names = getattr(sys, 'stdlib_module_names', None)
 paths = sysconfig.get_paths()
-roots = [os.path.normcase(os.path.realpath(p)) for p in (paths.get('stdlib'), paths.get('platstdlib')) if p]
+roots = [os.path.normcase(os.path.realpath(p)) for p in (paths.get('stdlib'), paths.get('platstdlib'), os.path.join(sys.base_prefix, 'DLLs')) if p]
 def is_std(top):
     if names is not None:
         return top in names
@@ -527,14 +548,22 @@ for (const entry of upstream.imports) {
 // 10. The current version has a change-history entry.
 const version = JSON.parse(read(join(root, '.claude-plugin/plugin.json'))).version;
 const design = join(root, 'docs/design.md');
-const designLines = existsSync(design) ? lines(design) : [];
-const historyAt = designLines.findLastIndex((l) => /^##\s+변경 이력\s*$/.test(l));
+// Only list items (and their indented continuation lines) inside the last "## 변경 이력", up to
+// the next # or ## heading, count.
+const designText = [];
+if (existsSync(design)) scan(design, (line, n, inFence) => { if (!inFence) designText.push({ line, n }); });
+const historyAt = designText.findLastIndex(({ line }) => /^##\s+변경 이력\s*$/.test(line));
 if (historyAt < 0) fail('VERSION', 'docs/design.md', 'has no "## 변경 이력" section. Restore it');
 else {
-  const history = designLines.slice(historyAt + 1).join('\n');
-  const tokens = history.match(/(?<![\w.+-])\d+\.\d+\.\d+(?:[-+][\w.-]*\w)?(?![\w+-]|\.\w)/g) ?? [];
+  const tokens = [];
+  let inItem = false;
+  for (const { line } of designText.slice(historyAt + 1)) {
+    if (/^#{1,2}\s/.test(line)) break;
+    inItem = /^\s{0,3}[-*+]\s/.test(line) || (inItem && /^\s+\S/.test(line));
+    if (inItem) tokens.push(...(line.match(/(?<![\w.+-])\d+\.\d+\.\d+(?:[-+][\w.-]*\w)?(?![\w+-]|\.\w)/g) ?? []));
+  }
   if (!tokens.includes(version)) {
-    fail('VERSION', `docs/design.md:${historyAt + 1}`, `"변경 이력" does not mention ${version} (.claude-plugin/plugin.json). Add an entry for this version`);
+    fail('VERSION', `docs/design.md:${designText[historyAt].n}`, `the "변경 이력" entries do not mention ${version} (.claude-plugin/plugin.json). Add an entry for this version`);
   }
 }
 
