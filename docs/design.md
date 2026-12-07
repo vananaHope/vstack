@@ -19,10 +19,10 @@ pstack의 구조(라우터 → 레시피 → 원칙)를 가져와 **v-mode**를 
 | 출처 | 버전 | 커밋 | 라이선스 |
 | --- | --- | --- | --- |
 | pstack (https://github.com/cursor/plugins/tree/main/pstack) | 0.15.46(처음 0.15.36) | `UPSTREAM.md`에 기록 | MIT (Lauren Tan) |
-| mattpocock-skills (claude-plugins-official) | 1.3.1 | `49dd158d1076134a641b33efb035946536778336` | MIT (Matt Pocock) |
+| mattpocock-skills (claude-plugins-official) | 1.3.2(처음 1.3.1) | `UPSTREAM.md`에 기록 | MIT (Matt Pocock) |
 | agent-orchestra (https://github.com/vananaHope/agent-orchestra, 2026-11-14 아카이브된 원본) | 0.20.0 | `c62be33381a546fb7127088795a83378cfe35371` | MIT (vananaHope) |
 
-커밋은 `installed_plugins.json`의 `gitCommitSha`에서 읽었다. 캐시 내용이 그 커밋과 같은지는 해시로 검증하지 않았다.
+agent-orchestra 커밋은 `installed_plugins.json`의 `gitCommitSha`에서 읽었다. 캐시 내용이 그 커밋과 같은지는 해시로 검증하지 않았다.
 
 ## 1. 결정 상태
 

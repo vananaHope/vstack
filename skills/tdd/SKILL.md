@@ -4,7 +4,7 @@ description: Test-driven development reference for the red → green loop. vstac
 disable-model-invocation: true
 ---
 
-> vstack copy of mattpocock-skills `tdd` (1.3.1). Local edits are listed in UPSTREAM.md.
+> vstack copy of mattpocock-skills `tdd` (1.3.2). Local edits are listed in UPSTREAM.md.
 
 # Test-Driven Development
 
