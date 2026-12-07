@@ -70,13 +70,15 @@ licenses/                출처별 라이선스 원문
 scripts/
   import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번, --skip-missing-sources로 준 출처만)
   collect-references.mjs 출처 참조 목록(reference-policy.md) 생성
-  check-links.mjs        실행 경로의 링크 검사
+  check-links.mjs        링크, 절 이름, 스킬 이름, upstream.json 덮임, 표 정합, import, UPSTREAM.md 절, 변경 이력 버전 검사
+  check-all.mjs          위 두 검사와 Python 단위 테스트를 차례로 돌리는 묶음 검사(--source는 check-links에 넘김)
   check-manifests.mjs    세 도구의 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기(20,000바이트 이하. Antigravity는 24,000바이트까지만 읽는다), 에이전트 tools 목록 형식 검사(--write로 뿌리 plugin.json을 다시 씀)
 ```
 
 ## 검사
 
 ```
+node scripts/check-all.mjs [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]   # 아래 검사를 모두 돌림
 node scripts/check-links.mjs --stage <현재 단계> [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]
 node scripts/collect-references.mjs --source pstack=<cursor/plugins> --check
 python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"   # 이미지 비교 스크립트의 테스트
@@ -84,4 +86,4 @@ python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"    
 node scripts/check-manifests.mjs                                                 # 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기
 ```
 
-`check-links`가 잡는 것: 깨진 경로(`BROKEN`), vstack 파일을 표준이 아닌 인라인 경로로 가리킴(`NONSTANDARD`), vstack에 없는 스킬 이름(`SKILL`. 사용자가 직접 실행하는 다른 플러그인 명령은 `upstream.json`의 `user_commands`에 적은 것만 허용), 특정 런타임의 스킬 도구 문장(`TOOL`), `--source`를 주면 원본이 가리키던 파일의 누락(`NOT CARRIED`). 자세한 규칙은 [UPSTREAM.md](UPSTREAM.md)와 [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기". `check-links`는 `skills/` 아래만 본다. README, CONTRIBUTING, `docs/`의 링크는 고칠 때 직접 확인한다.
+`check-links`가 잡는 것: 깨진 경로(`BROKEN`. `skills/`와 README, CONTRIBUTING, `AGENTS.md`, `docs/`), vstack 파일을 표준이 아닌 인라인 경로로 가리킴(`NONSTANDARD`), vstack에 없는 스킬 이름(`SKILL`. 사용자가 직접 실행하는 다른 플러그인 명령은 `upstream.json`의 `user_commands`에 적은 것만 허용), 특정 런타임의 스킬 도구 문장(`TOOL`), `upstream.json`에 없는 파일(`UNCOVERED`), 링크 뒤 따옴표로 쓴 절 이름이 그 파일에 없음(`SECTION`), 서로 맞아야 하는 표의 어긋남(`DRIFT`), 외부 의존성 import(`IMPORT`), `UPSTREAM.md`에 절이 없는 고쳐 쓴 사본(`UPSTREAM`), 변경 이력에 없는 지금 버전(`VERSION`), `--source`를 주면 원본이 가리키던 파일의 누락(`NOT CARRIED`). `--source`를 주지 않은 출처의 폐쇄성 검사는 건너뛰고 그 수를 알린다. 항목별 규칙은 스크립트의 머리 주석, 표기 규칙은 [UPSTREAM.md](UPSTREAM.md)와 [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기"에 있다.

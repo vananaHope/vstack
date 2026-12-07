@@ -60,18 +60,20 @@ const EXT = '(?:md|sh|mjs|cjs|js|ts|py|json|ya?ml|tsv|txt)';
 
 // Path references written in a markdown line, split into the standard forms
 // (checked as execution references) and inline code paths (non-standard).
+// Each standard reference carries `end`, the index in `line` just past it.
 // Placeholders such as <name> are left in; callers decide what to skip.
 export function pathRefs(line, { inFence }) {
   const standard = [];
   const inline = [];
   if (!inFence) {
     const prose = line.replace(/(`+)(?:(?!\1).)*?\1/g, (s) => ' '.repeat(s.length));
-    for (const m of prose.matchAll(/\]\(\s*<([^>]+)>(?:\s+"[^"]*")?\s*\)/g)) standard.push({ form: 'link', raw: m[1] });
-    for (const m of prose.matchAll(/\]\(\s*([^)\s<][^)\s]*)(?:\s+"[^"]*")?\s*\)/g)) standard.push({ form: 'link', raw: m[1] });
-    const def = prose.match(/^\s{0,3}\[[^\]]+\]:\s*<?([^>\s]+)>?/);
-    if (def) standard.push({ form: 'refdef', raw: def[1] });
+    const end = (m) => m.index + m[0].length;
+    for (const m of prose.matchAll(/\]\(\s*<([^>]+)>(?:\s+"[^"]*")?\s*\)/g)) standard.push({ form: 'link', raw: m[1], end: end(m) });
+    for (const m of prose.matchAll(/\]\(\s*([^)\s<][^)\s]*)(?:\s+"[^"]*")?\s*\)/g)) standard.push({ form: 'link', raw: m[1], end: end(m) });
+    const def = prose.match(/^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|([^\s<]\S*))/);
+    if (def) standard.push({ form: 'refdef', raw: def[1] ?? def[2], end: def[0].length });
   }
-  for (const m of line.matchAll(/`<vstack>\/([^`\s]+)`/g)) standard.push({ form: 'vstack', raw: m[1] });
+  for (const m of line.matchAll(/`<vstack>\/([^`\s]+)`/g)) standard.push({ form: 'vstack', raw: m[1], end: m.index + m[0].length });
   const inlineRe = new RegExp('`((?!<vstack>)[^`\\s]+\\.' + EXT + ')`', 'g');
   for (const m of line.matchAll(inlineRe)) inline.push({ form: 'inline', raw: m[1] });
   return { standard, inline };

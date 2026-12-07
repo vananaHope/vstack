@@ -464,6 +464,30 @@
     },
     {
       "stage": 7,
+      "to": "skills/v-mode/main-repo.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/v-mode/manager-tools.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/v-mode/in-progress.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/v-mode/vstack-section.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/v-mode/swarm.md"
+    },
+    {
+      "stage": 7,
+      "to": "skills/v-mode/agents/openai.yaml"
+    },
+    {
+      "stage": 7,
       "to": "agents/explorer.md"
     },
     {
