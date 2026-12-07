@@ -61,6 +61,10 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 - 전체 검사(위 검사 모두. `--source`는 `check-links.mjs`에 넘긴다):
   `node scripts/check-all.mjs`
 
+## UI 작업
+
+- 없음(화면이 없는 플러그인·문서 저장소다). UI도 등급 목록으로 맡긴다.
+
 ## 간단한 구현에서 뺄 영역
 
 - `skills/v-mode/contracts/`(계약 규칙·증거·병합 관문)

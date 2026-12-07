@@ -906,21 +906,21 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 | 종류 | 보는 것 | 지운 글 |
 | --- | --- | --- |
-| `UNCOVERED` | `skills/`·`agents/` 아래 모든 파일이 `upstream.json`의 `imports`나 `own`에 든다 | 없음(빠졌던 `own` 6개를 채웠다) |
+| `UNCOVERED` | `skills/`·`agents/` 아래 모든 파일이 `upstream.json`의 `imports`나 `own`에 든다. 가져오기의 `exclude` 경로에 있는 파일과 `UPSTREAM.md`가 "vstack이 씀"으로 적은 파일은 `own`이어야 한다(`agents/openai.yaml`은 ADR 0019의 예외) | 없음(빠졌던 `own` 6개를 채웠다) |
 | `SECTION` | 링크나 `<vstack>/` 경로 바로 뒤에 따옴표로 쓴 절 이름이 그 파일의 제목이나 굵은 항목이다 | 없음(문서마다 손으로 맞추던 것) |
-| `DRIFT` | v-mode 작업 유형 표와 `recipes/`, v-mode 원문 스킬 행과 `upstream.json`의 8단계 원문 스킬, `delegate.md`와 프로젝트 설정의 절 이름과 `setup.md` 양식 | 없음 |
+| `DRIFT` | v-mode 작업 유형 표와 `recipes/`, v-mode 원문 스킬 행과 `upstream.json`의 8단계 원문 스킬, `delegate.md`와 프로젝트 설정의 절 이름과 `setup.md` 양식. 프로젝트 설정은 양식의 절을 한 번씩만 쓰고 `(선택)`이 아닌 절을 모두 둔다 | 없음 |
 | `IMPORT` | `scripts/`와 `skills/**/scripts/`가 Node 내장 모듈(ESM `.mjs`)과 Python 표준 라이브러리만 쓴다 | 프로젝트 설정 "구현 제약"의 Node·Python 줄 |
 | `UPSTREAM` | `adapted` 항목마다 `UPSTREAM.md`에 그 경로의 절이 있다 | "구현 제약"의 `UPSTREAM.md` 기록 문장 |
 | `VERSION` | `docs/design.md` "변경 이력"에 지금 플러그인 버전이 있다 | "구현 제약"의 `design.md` 문장 |
 | `BROKEN`(넓힘) | 위 루트 문서와 `docs/`의 상대 링크 | "테스트"와 "추가 완료 조건"의 "링크는 직접 확인한다" |
 
-- `--source` 없이 돌리면 출처와 견주는 폐쇄성 검사를 실패로 세지 않고 건너뛴 수를 알린다. 지금까지는 실패 12건으로 나와 "추가 완료 조건"이 그것을 빼라고 적어야 했다.
+- `--source` 없이 돌리면 출처와 견주는 폐쇄성 검사를 실패로 세지 않고 건너뛴 수를 알린다. `--source`의 이름이 `upstream.json`의 출처가 아니거나 경로가 비면 바로 실패한다. 지금까지는 실패 12건으로 나와 "추가 완료 조건"이 그것을 빼라고 적어야 했다.
 - `scripts/check-all.mjs`가 `check-manifests.mjs`, `check-links.mjs`(`--source`를 넘긴다), Python 단위 테스트 두 묶음을 차례로 돌리고 하나라도 실패하면 실패로 끝난다. 프로젝트 설정 "테스트"와 "추가 완료 조건"이 이 명령을 쓴다.
 - `check-manifests.mjs`가 이미 막던 것(두 `plugin.json`의 버전, `SKILL.md` 크기, 에이전트 `tools` 형식, `--write`)을 다시 말하던 문장도 지웠다.
 
 **지우고 옮긴 글.** `AGENTS.md`와 `docs/agents/`의 되풀이와 낡은 파일 트리, v-mode의 하위 문서 재진술, `delegate.md`의 시범 이력("검증 범위")과 같은 규칙의 반복, `orchestrate-issues/SKILL.md`의 맡기기 겹침 세부를 지웠다. v-mode의 vstack 절 입력 목록은 `vstack-section.md`로, 영향 범위 요청의 갈래별 세부는 `delegate-review-spec.md` 머리말의 "영향 범위 점검을 넣는 때"로 옮겼다. `v-mode/SKILL.md`는 16,662바이트가 됐다.
 
-**바꾸지 않은 것.** 계약(`vstack-contract@9`)과 작업자 계약, 병합 관문, 프로젝트 설정의 절 제목과 설정값, 병합·승인·안전 규칙, 원문 그대로인 파일. 남은 글의 소거 평가(3단계)는 하지 않았다.
+**바꾸지 않은 것.** 계약(`vstack-contract@9`)과 작업자 계약, 병합 관문, 프로젝트 설정의 절 제목과 설정값(빠져 있던 필수 절 "UI 작업"만 양식의 기본값인 "없음"으로 더했다), 병합·승인·안전 규칙, 원문 그대로인 파일. 남은 글의 소거 평가(3단계)는 하지 않았다.
 
 **버전.** 1.2.1. 검사 스크립트가 늘고 관리자가 읽는 문서의 자리가 바뀌었다. 작업자가 따르는 계약은 그대로라 계약 번호는 올리지 않았다.
 

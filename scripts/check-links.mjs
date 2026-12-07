@@ -16,17 +16,22 @@
 // 4. CLOSURE / NOT CARRIED (with --source): every file an adapted or extracted source file points
 //    to must have been carried into vstack, or be listed in the entry's "dropped". Entries whose
 //    source is not given are listed as skipped. Moved entries are not compared.
-// 5. UNCOVERED: every file under skills/ and agents/ is an upstream.json "imports" or "own" target.
+//    ARGS: a --source name must be a source in upstream.json and its path must not be empty.
+// 5. UNCOVERED: every file under skills/ and agents/ is an upstream.json "imports" or "own" target;
+//    files an import excludes, and files UPSTREAM.md records as written by vstack, need "own".
 // 6. SECTION: a section named in quotes right after a link or `<vstack>/` path
 //    ([x.md](x.md) "Name", `<vstack>/x.md` ‘Name’) must be a heading or a bold item in that file.
 //    On the execution path, README.md, CONTRIBUTING.md, AGENTS.md, docs/agents/ and docs/guide/.
 // 7. DRIFT: tables that mirror other files stay in step (v-mode work types and recipes/,
 //    v-mode verbatim skill row and upstream.json stage 8 verbatim skills, project-settings
-//    section names in delegate.md and docs/agents/orchestration.md against the setup.md template).
+//    section names in delegate.md against the setup.md template). docs/agents/orchestration.md
+//    uses template headings once each and keeps every heading not marked "(선택)".
 // 8. IMPORT: scripts/ and skills/**/scripts/ use only Node built-ins (`node:*`, ESM .mjs) or
-//    relative modules, and Python standard modules or sibling modules.
-// 9. UPSTREAM: every adapted import has a "### `<path>`" section in UPSTREAM.md.
-// 10. VERSION: docs/design.md "변경 이력" mentions the version in .claude-plugin/plugin.json.
+//    relative modules (static, re-export and dynamic imports, across lines), and Python standard
+//    modules or sibling modules (read with the ast module).
+// 9. UPSTREAM: every adapted import has a "### `<file>`" (or "### `<folder>/SKILL.md`") section
+//    under UPSTREAM.md "고친 내용".
+// 10. VERSION: docs/design.md "변경 이력" names the exact version in .claude-plugin/plugin.json.
 //
 // Skipped: URLs, #anchors, paths that still hold a <placeholder>.
 // Usage: node scripts/check-links.mjs [--root <dir>] [--stage <n>] [--source <name>=<dir> ...]
@@ -47,12 +52,20 @@ for (let i = 0; i < args.length; i++) {
   if (args[i] === '--root') root = resolve(args[++i]);
   else if (args[i] === '--stage') stage = Number(args[++i]);
   else if (args[i] === '--source') {
-    const [name, dir] = args[++i].split(/=(.*)/s);
+    const [name, dir] = (args[++i] ?? '').split(/=(.*)/s);
     sources[name] = dir;
   } else throw new Error(`unknown argument: ${args[i]}`);
 }
 
 const upstream = loadUpstream(root);
+const badSources = Object.entries(sources).flatMap(([name, dir]) => [
+  ...(upstream.sources[name] ? [] : [`--source ${name}: not a source in upstream.json (known: ${Object.keys(upstream.sources).join(', ')})`]),
+  ...(dir?.trim() ? [] : [`--source ${name}: empty path. Write --source ${name}=<dir>`]),
+]);
+if (badSources.length) {
+  for (const b of badSources) console.error(`ARGS         ${b}`);
+  process.exit(1);
+}
 const planned = plannedTargets(upstream);
 const shipped = plannedSkillNames(upstream);
 const runtimeCommands = new Set(upstream.runtime_commands?.names ?? []);
@@ -93,15 +106,6 @@ function scan(file, visit) {
   });
 }
 
-function checkStandardLinks(file, line, at, inFence) {
-  for (const { form, raw } of pathRefs(line, { inFence }).standard) {
-    if (isUrlOrAnchor(raw)) continue;
-    const path = decodeURI(raw.split('#')[0]);
-    if (!path || /[<>]/.test(path)) continue;
-    judgeTarget(at, resolve(form === 'vstack' ? root : dirname(file), path), form);
-  }
-}
-
 // Headings and bold items a quoted section name may point at.
 const anchorCache = new Map();
 function anchorsOf(file) {
@@ -121,14 +125,20 @@ function namesSection(file, name) {
   return anchorsOf(file).some((a) => a === name || (a.startsWith(name) && /^[\s.:(]/.test(a.slice(name.length))));
 }
 
-const SECTION_REF = /(?:\]\(([^)\s]+\.md)\)|`<vstack>\/([^`\s]+\.md)`)((?:\s*(?:"[^"\n]+"|‘[^’\n]+’)·?)+)/g;
-function checkSectionRefs(file, line, at) {
-  for (const m of line.matchAll(SECTION_REF)) {
-    const raw = m[1] ?? m[2];
-    if (isUrlOrAnchor(raw) || /[<>]/.test(raw)) continue;
-    const abs = m[1] ? resolve(dirname(file), decodeURI(raw.split('#')[0])) : resolve(root, raw);
+// Standard references must resolve (1); with `sections`, a quoted name right after a
+// link or `<vstack>/` path must be a section of that file (6). Both use lib.mjs pathRefs.
+function checkRefs(file, line, at, inFence, sections) {
+  for (const { form, raw, end } of pathRefs(line, { inFence }).standard) {
+    if (isUrlOrAnchor(raw)) continue;
+    const path = decodeURI(raw.split('#')[0]);
+    if (!path || /[<>]/.test(path)) continue;
+    const abs = resolve(form === 'vstack' ? root : dirname(file), path);
+    judgeTarget(at, abs, form);
+    if (!sections || inFence || form === 'refdef' || !path.endsWith('.md')) continue;
     if (!existsSync(abs) || !statSync(abs).isFile()) continue;
-    for (const q of m[3].matchAll(/"([^"\n]+)"|‘([^’\n]+)’/g)) {
+    const quoted = line.slice(end).match(/^(?:\s*(?:"[^"]+"|‘[^’]+’)·?)+/);
+    if (!quoted) continue;
+    for (const q of quoted[0].matchAll(/"([^"]+)"|‘([^’]+)’/g)) {
       const name = (q[1] ?? q[2]).replace(/`/g, '').trim();
       if (!namesSection(abs, name)) {
         fail('SECTION', at, `"${name}" is not a heading or bold item in ${rel(root, abs)}. Use the current section name or link another file`);
@@ -146,8 +156,7 @@ for (const file of walkMarkdown(join(root, 'skills'))) {
 
   scan(file, (line, n, inFence) => {
     const at = `${repoPath}:${n}`;
-    checkStandardLinks(file, line, at, inFence);
-    if (!inFence) checkSectionRefs(file, line, at);
+    checkRefs(file, line, at, inFence, true);
 
     for (const { raw } of pathRefs(line, { inFence }).inline) {
       if (/[<>]/.test(raw)) continue;
@@ -178,8 +187,7 @@ for (const file of [...docFiles, ...walkMarkdown(join(root, 'docs'))]) {
   const repoPath = rel(root, file);
   scan(file, (line, n, inFence) => {
     const at = `${repoPath}:${n}`;
-    checkStandardLinks(file, line, at, inFence);
-    if (!inFence && sectionDocs.has(file)) checkSectionRefs(file, line, at);
+    checkRefs(file, line, at, inFence, sectionDocs.has(file));
   });
 }
 
@@ -220,14 +228,44 @@ for (const entry of upstream.imports) {
   }
 }
 
-// 5. Every shipped file is accounted for in upstream.json.
-const targets = [...upstream.imports, ...upstream.own].map((e) => e.to);
+// 5. Every shipped file is accounted for in upstream.json. A file inside an import folder is
+// covered by the import unless the import excludes that path, in which case vstack wrote it and
+// it needs an "own" entry. The one standing exception is agents/openai.yaml, which vstack adds
+// to every user-only skill (ADR 0019, paired by check-manifests.mjs). Files UPSTREAM.md records
+// as written by vstack ("vstack이 씀") need an "own" entry too.
+const covers = (to, p) => p === to || p.startsWith(to + '/');
+const ownCovers = (p) => upstream.own.some((e) => covers(e.to, p));
+const VSTACK_ADDED = 'agents/openai.yaml';
 for (const dir of ['skills', 'agents']) {
   for (const file of walkFiles(join(root, dir), (p) => !/[\\/]__pycache__[\\/]/.test(p))) {
     const repoPath = rel(root, file);
-    if (!targets.some((t) => repoPath === t || repoPath.startsWith(t + '/'))) {
+    if (ownCovers(repoPath)) continue;
+    const imp = upstream.imports.find((e) => covers(e.to, repoPath));
+    if (!imp) {
       fail('UNCOVERED', repoPath, 'is not in upstream.json "imports" or "own". Add an entry (own for files vstack writes)');
+      continue;
     }
+    const inImport = repoPath.slice(imp.to.length + 1);
+    if ((imp.exclude ?? []).includes(inImport) && inImport !== VSTACK_ADDED) {
+      fail('UNCOVERED', repoPath, `is excluded from the ${imp.to} import ("exclude"), so vstack wrote it. Add an "own" entry`);
+    }
+  }
+}
+
+// Section path -> heading line, for the "### `<path>`" sections under UPSTREAM.md "## 고친 내용".
+const upstreamMd = join(root, 'UPSTREAM.md');
+const editRecords = new Map();
+if (existsSync(upstreamMd)) {
+  let inEdits = false;
+  lines(upstreamMd).forEach((l, idx) => {
+    if (/^##\s/.test(l)) inEdits = /^##\s+고친 내용\s*$/.test(l);
+    const h = inEdits && l.match(/^###\s+`([^`]+)`(.*)$/);
+    if (h) editRecords.set(h[1], { n: idx + 1, rest: h[2] });
+  });
+}
+for (const [path, { n, rest }] of editRecords) {
+  if (/vstack이 (?:새로 )?씀/.test(rest) && !ownCovers(path)) {
+    fail('UNCOVERED', `UPSTREAM.md:${n}`, `${path} is recorded as written by vstack but has no "own" entry in upstream.json. Add one`);
   }
 }
 
@@ -302,79 +340,187 @@ else {
     }
   }
 
+  // This project's settings: every heading is a template heading, at most once, and every
+  // template heading without "(선택)" is present.
   const orch = join(root, 'docs/agents/orchestration.md');
   if (existsSync(orch)) {
+    const orchRel = rel(root, orch);
+    const seen = new Map();
     lines(orch).forEach((line, idx) => {
       const h = line.match(/^##\s+(.+?)\s*$/);
-      if (h && !known.has(h[1])) fail('DRIFT', `${rel(root, orch)}:${idx + 1}`, `section "${h[1]}" is not a "## " heading in the ${setupRel} template. vstack reads settings by section name: rename it back`);
+      if (!h) return;
+      if (!known.has(h[1])) fail('DRIFT', `${orchRel}:${idx + 1}`, `section "${h[1]}" is not a "## " heading in the ${setupRel} template. vstack reads settings by section name: rename it back`);
+      if (seen.has(h[1])) fail('DRIFT', `${orchRel}:${idx + 1}`, `section "${h[1]}" appears again (first at line ${seen.get(h[1])}). Merge the two sections`);
+      else seen.set(h[1], idx + 1);
     });
+    for (const h of known) {
+      if (!/\(선택\)$/.test(h) && !seen.has(h)) fail('DRIFT', orchRel, `required section "## ${h}" (${setupRel} template) is missing. Add it back; only "(선택)" sections may be left out`);
+    }
   }
 }
 
 // 8. Scripts use only built-in and local modules.
-let pythonStdlib = null;
-function stdlib() {
-  if (pythonStdlib) return pythonStdlib;
-  const py = process.env.PYTHON || 'python';
-  try {
-    const out = execFileSync(py, ['-I', '-c', 'import sys; print("\\n".join(sys.stdlib_module_names))'], { encoding: 'utf8' });
-    pythonStdlib = new Set(out.split(/\r?\n/).filter(Boolean));
-  } catch {
-    pythonStdlib = new Set();
-    fail('IMPORT', py, 'cannot list Python standard modules. Put Python 3.10+ on PATH or set PYTHON=<path>');
+
+// JavaScript with comments, string, template and regex literals blanked to spaces (same length),
+// so module specifiers can be found across line breaks without reading code inside literals.
+// Returns the blanked text and the quoted string literals by start offset.
+function blankJs(src) {
+  const out = src.split('');
+  const strings = new Map();
+  const blank = (a, b) => { for (let k = a; k < b && k < src.length; k++) if (src[k] !== '\n') out[k] = ' '; };
+  const stack = [{ template: false, depth: 0 }];
+  let prev = '';
+  let i = 0;
+  while (i < src.length) {
+    const top = stack[stack.length - 1];
+    const c = src[i];
+    if (top.template) {
+      const start = i;
+      while (i < src.length && src[i] !== '`' && !(src[i] === '$' && src[i + 1] === '{')) i += src[i] === '\\' ? 2 : 1;
+      if (src[i] === '`') { blank(start, i + 1); i++; stack.pop(); prev = 'x'; } else { blank(start, i + 2); i += 2; stack.push({ template: false, depth: 0, inTemplate: true }); prev = '('; }
+      continue;
+    }
+    if (c === '/' && src[i + 1] === '/') { const e = src.indexOf('\n', i); blank(i, e < 0 ? src.length : e); i = e < 0 ? src.length : e; continue; }
+    if (c === '/' && src[i + 1] === '*') { const e = src.indexOf('*/', i + 2); const end = e < 0 ? src.length : e + 2; blank(i, end); i = end; continue; }
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      let value = '';
+      while (j < src.length && src[j] !== c && src[j] !== '\n') { if (src[j] === '\\') { value += src[j + 1]; j += 2; } else value += src[j++]; }
+      strings.set(i, value);
+      blank(i + 1, j);
+      i = j + 1;
+      prev = 'x';
+      continue;
+    }
+    if (c === '`') { out[i] = ' '; i++; stack.push({ template: true }); continue; }
+    if (c === '/' && (/^[(,=:[!&|?{};+\-*%<>~^]?$/.test(prev) || /\b(?:return|typeof|case|do|else|in|of|new|delete|void|throw|yield|await)$/.test(src.slice(Math.max(0, i - 12), i).trimEnd()))) {
+      let j = i + 1;
+      let cls = false;
+      while (j < src.length && src[j] !== '\n' && (cls || src[j] !== '/')) { if (src[j] === '\\') j++; else if (src[j] === '[') cls = true; else if (src[j] === ']') cls = false; j++; }
+      j++;
+      while (/[a-z]/i.test(src[j] ?? '')) j++;
+      blank(i, j);
+      i = j;
+      prev = 'x';
+      continue;
+    }
+    if (c === '{') top.depth++;
+    if (c === '}') {
+      if (top.depth === 0 && top.inTemplate) { out[i] = ' '; i++; stack.pop(); continue; }
+      top.depth--;
+    }
+    if (!/\s/.test(c)) prev = /[\w$]/.test(c) ? 'x' : c;
+    i++;
   }
-  return pythonStdlib;
+  return { code: out.join(''), strings };
 }
+
+const lineAt = (text, offset) => text.slice(0, offset).split('\n').length;
+const ESM_SPECIFIERS = [
+  /(?<![\w$.])import\s*(?:[\w$*{}\s,]*?\bfrom\s*)?(?=['"])/g,
+  /(?<![\w$.])export\s*[\w$*{}\s,]*?\bfrom\s*(?=['"])/g,
+  /(?<![\w$.])import\s*\(\s*(?=['"])/g,
+];
 
 const scriptFiles = [
   ...walkFiles(join(root, 'scripts')),
   ...walkFiles(join(root, 'skills'), (p) => /[\\/]scripts[\\/]/.test(p) && !/[\\/]__pycache__[\\/]/.test(p)),
 ];
+const pythonFiles = [];
 for (const file of scriptFiles) {
   const repoPath = rel(root, file);
   if (/\.(?:js|cjs|ts)$/.test(file)) {
     fail('IMPORT', repoPath, 'Node scripts are ESM .mjs files. Rename it to .mjs and use import');
-    continue;
-  }
-  if (file.endsWith('.mjs')) {
-    lines(file).forEach((line, idx) => {
-      if (/^\s*(?:\/\/|\*)/.test(line)) return;
-      const specs = [
-        ...line.matchAll(/^\s*(?:import|export)\b[^'"]*?\bfrom\s*['"]([^'"]+)['"]/g),
-        ...line.matchAll(/^\s*import\s*['"]([^'"]+)['"]/g),
-        ...line.matchAll(/\bimport\(\s*['"]([^'"]+)['"]\s*\)/g),
-      ].map((m) => m[1]);
-      if (/\brequire\(\s*['"]/.test(line)) fail('IMPORT', `${repoPath}:${idx + 1}`, 'require() is CommonJS. Use import from node:* or a relative path');
-      for (const spec of specs) {
-        if (!spec.startsWith('node:') && !spec.startsWith('.')) {
-          fail('IMPORT', `${repoPath}:${idx + 1}`, `"${spec}" is not a Node built-in. Use node:${spec.replace(/^node:/, '')} if it is one, else drop the npm dependency`);
-        }
+  } else if (file.endsWith('.mjs')) {
+    const src = read(file);
+    const { code, strings } = blankJs(src);
+    for (const re of ESM_SPECIFIERS) {
+      for (const m of code.matchAll(re)) {
+        const at = m.index + m[0].length;
+        const spec = strings.get(at);
+        if (spec === undefined || spec.startsWith('node:') || spec.startsWith('.')) continue;
+        fail('IMPORT', `${repoPath}:${lineAt(src, at)}`, `"${spec}" is not a Node built-in. Use node:${spec} if it is one, else drop the npm dependency`);
       }
-    });
+    }
+    for (const m of code.matchAll(/(?<![\w$.])require\s*\(/g)) {
+      fail('IMPORT', `${repoPath}:${lineAt(src, m.index)}`, 'require() is CommonJS. Use import from node:* or a relative path');
+    }
   } else if (file.endsWith('.py')) {
-    const siblings = new Set(readdirSync(dirname(file)).filter((n) => n.endsWith('.py')).map((n) => n.slice(0, -3)));
-    lines(file).forEach((line, idx) => {
-      const imp = line.match(/^\s*import\s+([\w.]+(?:\s+as\s+\w+)?(?:\s*,\s*[\w.]+(?:\s+as\s+\w+)?)*)\s*(?:#.*)?$/);
-      const from = line.match(/^\s*from\s+([\w.]+)\s+import\b/);
-      const mods = imp ? imp[1].split(',').map((s) => s.trim().split(/\s+/)[0]) : from ? [from[1]] : [];
-      for (const mod of mods) {
-        const top = mod.split('.')[0];
-        if (!top || siblings.has(top) || stdlib().has(top)) continue;
-        fail('IMPORT', `${repoPath}:${idx + 1}`, `"${mod}" is not in the Python standard library. Use the standard library (scripts run with python -I)`);
-      }
-    });
+    pythonFiles.push(file);
   }
 }
 
-// 9. Adapted copies keep a record in UPSTREAM.md.
-const upstreamMd = join(root, 'UPSTREAM.md');
-const recorded = existsSync(upstreamMd)
-  ? lines(upstreamMd).map((l) => l.match(/^###\s+`([^`]+)`/)?.[1]).filter(Boolean)
-  : [];
+// Python imports read with the ast module. Standard modules come from sys.stdlib_module_names
+// (3.10+); older Pythons fall back to built-in modules and find_spec origins under the stdlib path.
+const PY_IMPORTS = String.raw`
+import ast, importlib.util, json, os, sys, sysconfig
+names = getattr(sys, 'stdlib_module_names', None)
+paths = sysconfig.get_paths()
+roots = [os.path.normcase(os.path.realpath(p)) for p in (paths.get('stdlib'), paths.get('platstdlib')) if p]
+def is_std(top):
+    if names is not None:
+        return top in names
+    if top in sys.builtin_module_names:
+        return True
+    try:
+        spec = importlib.util.find_spec(top)
+    except (ImportError, ValueError):
+        return False
+    if spec is None:
+        return False
+    if spec.origin in ('built-in', 'frozen'):
+        return True
+    where = os.path.normcase(os.path.realpath(spec.origin or (list(spec.submodule_search_locations or []) or [''])[0]))
+    if 'site-packages' in where or 'dist-packages' in where:
+        return False
+    return any(where.startswith(r + os.sep) for r in roots)
+found = []
+for path in sys.argv[1:]:
+    here = os.path.dirname(path)
+    try:
+        with open(path, encoding='utf-8') as f:
+            tree = ast.parse(f.read(), filename=path)
+    except SyntaxError as e:
+        found.append({'file': path, 'line': e.lineno or 0, 'error': e.msg})
+        continue
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            mods = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and not node.level:
+            mods = [node.module or '']
+        else:
+            continue
+        for mod in mods:
+            top = mod.split('.')[0]
+            if not top or os.path.exists(os.path.join(here, top + '.py')) or os.path.isdir(os.path.join(here, top)) or is_std(top):
+                continue
+            found.append({'file': path, 'line': node.lineno, 'module': mod})
+print(json.dumps({'fallback': names is None, 'found': found}))
+`;
+let pythonFallback = false;
+if (pythonFiles.length) {
+  const py = process.env.PYTHON || 'python';
+  let report = null;
+  try {
+    report = JSON.parse(execFileSync(py, ['-I', '-c', PY_IMPORTS, ...pythonFiles], { encoding: 'utf8' }));
+  } catch (e) {
+    fail('IMPORT', py, `cannot read Python imports (${e.message.split('\n')[0]}). Put Python 3 on PATH or set PYTHON=<path>`);
+  }
+  pythonFallback = !!report?.fallback;
+  for (const f of report?.found ?? []) {
+    const at = `${rel(root, f.file)}:${f.line}`;
+    if (f.error) fail('IMPORT', at, `cannot parse (${f.error}). Fix the syntax so imports can be checked`);
+    else fail('IMPORT', at, `"${f.module}" is not in the Python standard library. Use the standard library (scripts run with python -I)`);
+  }
+}
+
+// 9. Adapted copies keep a record in UPSTREAM.md "고친 내용": a section for the file itself, or
+// for the folder's SKILL.md when the import is a skill folder.
 for (const entry of upstream.imports) {
   if (entry.mode !== 'adapted') continue;
-  if (!recorded.some((p) => p === entry.to || p.startsWith(entry.to + '/'))) {
-    fail('UPSTREAM', entry.to, `has no "### \`${entry.to}...\`" section in UPSTREAM.md "고친 내용". Add one that records the local edits`);
+  const want = entry.to.endsWith('.md') ? [entry.to] : [entry.to, `${entry.to}/SKILL.md`];
+  if (!want.some((p) => editRecords.has(p))) {
+    fail('UPSTREAM', entry.to, `has no "### \`${want[want.length - 1]}\`" section in UPSTREAM.md "고친 내용". Add one that records the local edits`);
   }
 }
 
@@ -386,13 +532,14 @@ const historyAt = designLines.findLastIndex((l) => /^##\s+변경 이력\s*$/.tes
 if (historyAt < 0) fail('VERSION', 'docs/design.md', 'has no "## 변경 이력" section. Restore it');
 else {
   const history = designLines.slice(historyAt + 1).join('\n');
-  const escaped = version.replace(/\./g, '\\.');
-  if (!new RegExp(`(?<![\\d.])${escaped}(?![\\d])`).test(history)) {
+  const tokens = history.match(/(?<![\w.+-])\d+\.\d+\.\d+(?:[-+][\w.-]*\w)?(?![\w+-]|\.\w)/g) ?? [];
+  if (!tokens.includes(version)) {
     fail('VERSION', `docs/design.md:${historyAt + 1}`, `"변경 이력" does not mention ${version} (.claude-plugin/plugin.json). Add an entry for this version`);
   }
 }
 
 for (const p of later) console.log(`planned      ${p.at} -> ${p.target} (stage ${p.stage})`);
+if (pythonFallback) console.log('python       no sys.stdlib_module_names (Python < 3.10): standard modules judged by their install path');
 const skippedSources = [...new Set(skipped.map((s) => s.source))];
 if (skipped.length) {
   console.log(`closure      skipped ${skipped.length} adapted/extracted entries: pass ${skippedSources.map((s) => `--source ${s}=<dir>`).join(' ')} to check them`);
