@@ -12,17 +12,7 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 
 ## File structure
 
-This repo is single-context:
-
-```
-/
-├── GLOSSARY.md
-├── docs/adr/
-│   ├── 0001-move-agent-orchestra-into-vstack.md
-│   ├── ...
-│   └── 0017-antigravity-family.md
-└── skills/
-```
+This repo is single-context.
 
 ## Use the glossary's vocabulary
 

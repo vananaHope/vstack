@@ -898,6 +898,32 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **돌려 보지 않았다.** 산문 정리 맡기기, 소거 평가, 부모 없는 조건 브랜치에 Orca가 worktree를 만드는지, Orca 출력에서 Codex 세션 ID를 얻는 것, 저장소 밖 중립 폴더의 헤드리스 판정자, 판정자의 두 번 판정을 시범으로 돌려 보지 않았다. 임시 인덱스 스냅샷만 저장소의 임시 사본에서 PowerShell과 Git Bash로 확인했다.
 
+## 37. 산문 정리 2단계: vstack 자신의 문서를 검사로 옮긴다(2026-12-07)
+
+**까닭.** 산문 정리 1단계(목록과 분류, 2026-12-05 기준 `8ecf1f6`)에서 vstack의 핵심 실행 문서에 검사가 이미 말하는 주장, 파일 사이의 되풀이, 검사로 바꿀 수 있는 주장이 나왔다. `skills/v-mode/SKILL.md`는 19,732바이트로 한도(20,000바이트)까지 268바이트만 남아 있었다. 2단계는 검사로 옮길 수 있는 것을 먼저 옮기고, 옮긴 글과 되풀이를 지운다(산문 정리 스킬 2단계, 후보 원칙 `encode-lessons-in-structure`, `subtract-before-you-add`).
+
+**검사로 옮긴 것.** `scripts/check-links.mjs`가 넓어졌다. 깨진 링크는 `skills/`에 더해 `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/`에서도 본다. 새로 보는 것은 일곱 가지다.
+
+| 종류 | 보는 것 | 지운 글 |
+| --- | --- | --- |
+| `UNCOVERED` | `skills/`·`agents/` 아래 모든 파일이 `upstream.json`의 `imports`나 `own`에 든다 | 없음(빠졌던 `own` 6개를 채웠다) |
+| `SECTION` | 링크나 `<vstack>/` 경로 바로 뒤에 따옴표로 쓴 절 이름이 그 파일의 제목이나 굵은 항목이다 | 없음(문서마다 손으로 맞추던 것) |
+| `DRIFT` | v-mode 작업 유형 표와 `recipes/`, v-mode 원문 스킬 행과 `upstream.json`의 8단계 원문 스킬, `delegate.md`와 프로젝트 설정의 절 이름과 `setup.md` 양식 | 없음 |
+| `IMPORT` | `scripts/`와 `skills/**/scripts/`가 Node 내장 모듈(ESM `.mjs`)과 Python 표준 라이브러리만 쓴다 | 프로젝트 설정 "구현 제약"의 Node·Python 줄 |
+| `UPSTREAM` | `adapted` 항목마다 `UPSTREAM.md`에 그 경로의 절이 있다 | "구현 제약"의 `UPSTREAM.md` 기록 문장 |
+| `VERSION` | `docs/design.md` "변경 이력"에 지금 플러그인 버전이 있다 | "구현 제약"의 `design.md` 문장 |
+| `BROKEN`(넓힘) | 위 루트 문서와 `docs/`의 상대 링크 | "테스트"와 "추가 완료 조건"의 "링크는 직접 확인한다" |
+
+- `--source` 없이 돌리면 출처와 견주는 폐쇄성 검사를 실패로 세지 않고 건너뛴 수를 알린다. 지금까지는 실패 12건으로 나와 "추가 완료 조건"이 그것을 빼라고 적어야 했다.
+- `scripts/check-all.mjs`가 `check-manifests.mjs`, `check-links.mjs`(`--source`를 넘긴다), Python 단위 테스트 두 묶음을 차례로 돌리고 하나라도 실패하면 실패로 끝난다. 프로젝트 설정 "테스트"와 "추가 완료 조건"이 이 명령을 쓴다.
+- `check-manifests.mjs`가 이미 막던 것(두 `plugin.json`의 버전, `SKILL.md` 크기, 에이전트 `tools` 형식, `--write`)을 다시 말하던 문장도 지웠다.
+
+**지우고 옮긴 글.** `AGENTS.md`와 `docs/agents/`의 되풀이와 낡은 파일 트리, v-mode의 하위 문서 재진술, `delegate.md`의 시범 이력("검증 범위")과 같은 규칙의 반복, `orchestrate-issues/SKILL.md`의 맡기기 겹침 세부를 지웠다. v-mode의 vstack 절 입력 목록은 `vstack-section.md`로, 영향 범위 요청의 갈래별 세부는 `delegate-review-spec.md` 머리말의 "영향 범위 점검을 넣는 때"로 옮겼다. `v-mode/SKILL.md`는 16,662바이트가 됐다.
+
+**바꾸지 않은 것.** 계약(`vstack-contract@9`)과 작업자 계약, 병합 관문, 프로젝트 설정의 절 제목과 설정값, 병합·승인·안전 규칙, 원문 그대로인 파일. 남은 글의 소거 평가(3단계)는 하지 않았다.
+
+**버전.** 1.2.1. 검사 스크립트가 늘고 관리자가 읽는 문서의 자리가 바뀌었다. 작업자가 따르는 계약은 그대로라 계약 번호는 올리지 않았다.
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -991,3 +1017,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 - 관리자 여유 균형(플러그인 1.1.0, 35절, ADR 0023, 계약 `vstack-contract@9`). 관리자 후보 목록, 계정 실측 추천, 기록별 현재 소유 도구와 인계를 더했다.
 - 산문 정리와 Eval 기준(플러그인 1.2.0, 36절): pstack 기준을 0.15.51(`aa9d1df`)로 올렸다. pstack `no-prose`를 `skills/no-prose/`로, Eval 플레이북을 `skills/no-prose/references/eval.md`로 고쳐 가져오고(adapted), 소거 평가를 돌리는 `ablation.md`를 썼다. 목록과 분류는 관리자가 바로, 장치로 옮기기는 맡기기의 레시피 없는 일 "산문 정리", 남은 글의 소거 평가는 관리자가 후보를 Orca 작업자로, 후보와 다른 계열의 판정자를 저장소 밖 중립 폴더의 헤드리스 세션으로 띄워 한다. `correct@8`은 산문 정리와의 경계를 더했다. 계약은 그대로다(`vstack-contract@9`). 시범으로 돌려 보지 않았다.
+- 산문 정리 2단계(플러그인 1.2.1, 37절): `check-links.mjs`가 루트 문서와 `docs/`의 링크, `upstream.json` 덮임, 따옴표로 쓴 절 이름, 표 정합, import, `UPSTREAM.md` 절, 변경 이력의 버전을 본다. `--source` 없이는 폐쇄성 검사를 건너뛴다고 알린다. 묶음 검사 `scripts/check-all.mjs`를 더했다. 검사로 옮긴 글과 되풀이를 지우고, v-mode의 두 곳을 `vstack-section.md`와 `delegate-review-spec.md`로 옮겼다. 계약은 그대로다(`vstack-contract@9`).

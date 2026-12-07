@@ -18,7 +18,7 @@ disable-model-invocation: true
 4. 사람만 정할 수 있는 것(제품 방향, 취향)은 묻는다. 돌려 보면 아는 것은 돌려 본다. 실험 비용이 크거나 읽기 전용 조사면 기존 자료로 답한다.
 5. 되돌릴 수 있는 일은 묻지 않고 진행한다. force-push(자기 PR 브랜치도 포함), 배포, 데이터 삭제는 멈추고 확인한다. 확인받은 force-push도 `--force-with-lease=<브랜치>:<기대하는 원격 SHA>`로만 한다. 외부로 나가는 동작(push, PR, 이슈·댓글)은 사용자 지시나 프로젝트 설정이 허락한 범위에서만 한다. 승인을 구할 때 병합처럼 되돌리기 어려운 동작은 질문에 이름으로 적는다. 그렇게 적지 않은 짧은 승인("추천대로")으로는 그 동작을 하지 않는다. 병합 승인은 승인 메시지(또는 그 승인이 답한 질문)가 가리키는 PR 번호와 저장소를 진행 중인 작업의 것과 대조한다. 저장소·링크가 다르면 조회 결과로 추정하지 않고, 저장소를 적어 다시 묻는다.
 6. 동의는 기본값이 아니다. 필요하면 반대하고 "할 가치가 없다"고 말한다.
-7. 사소하지 않은 작업인데 요구 동작을 검증할 수단이 없으면(테스트·스크립트로도 안 되면) 검증 수단부터 만든다([create-verification-skill](../create-verification-skill/SKILL.md)). 프로젝트에 verify 스킬이 이미 있으면 새로 만들지 않고 그 스킬과 스크립트에 시나리오를 더한다(create-verification-skill은 새로 만드는 일만 다룬다). 만드는 일도 작업자에게 맡긴다([delegate.md](delegate.md) "검증 수단이 없을 때"). 문서·스킬만 바꾸는 작업에는 만들지 않는다.
+7. 사소하지 않은 작업인데 요구 동작을 검증할 수단이 없으면(테스트·스크립트로도 안 되면) 검증 수단부터 만든다([create-verification-skill](../create-verification-skill/SKILL.md)). 만드는 일도 작업자에게 맡긴다([delegate.md](delegate.md) "검증 수단이 없을 때"). 문서·스킬만 바꾸는 작업에는 만들지 않는다.
 
 계약([contracts/priority.md](contracts/priority.md))과 이 규칙이 다르면 계약이 이긴다.
 
@@ -30,7 +30,6 @@ disable-model-invocation: true
 - 한 문장에 한 생각, 짧게 쓴다.
 - 커밋 해시, 시도 ID, 내부 약어는 처음 나올 때 무엇인지 풀어 쓴다.
 - 저장소에 용어집(`GLOSSARY.md`, 여럿이면 `GLOSSARY-MAP.md`가 가리키는 것)이 있으면 그 용어를 쓴다.
-- 주장마다 고정 규칙 2의 괄호 표시를 붙인다.
 
 **다시 설명 요청**: 사용자가 `/mattpocock-skills:wait-what`을 실행하거나 "무슨 말이야", "다시 설명해"라고 하면, 직전 답을 위 방식으로 다시 쓴다.
 
@@ -48,7 +47,7 @@ disable-model-invocation: true
 
 **따라잡기만 요청했으면**("남은 게 뭐야", "자는 동안 뭐가 바뀌었어", `/vstack:ketchup`) 아래를 거치지 않는다. 진행 중인 지휘 작업과 맡기기의 기록과 받은 편지함을 읽기만 하고 [../ketchup/SKILL.md](../ketchup/SKILL.md)로 답한다. 갈래, 작업 상태, 작업자, 기록의 관리자 칸을 바꾸지 않는다(관리자가 다른 세션이면 그 사실을 답에 적는다). 중단, 수정, 이어 가기, 반영 같은 지시가 함께 있으면 그 지시만 아래대로 처리하고 따라잡기도 답한다. 따라잡기 요청은 어떤 동작의 승인도 아니다.
 
-크기를 보기 전에, 요청이 메인 저장소에서 이미 지휘 중인 작업에 속하는지 본다. 메인 저장소의 `.local/vstack/*/state.md` 가운데 첫 줄이 `끝`이 아닌 것, 그 작업의 브랜치·PR·worktree가 기준이다([contracts/state-and-rollback.md](contracts/state-and-rollback.md) "소유권").
+크기를 보기 전에, 요청이 메인 저장소에서 이미 지휘 중인 작업에 속하는지 본다([contracts/state-and-rollback.md](contracts/state-and-rollback.md) "소유권").
 
 - 속하면 크기와 관계없이 지휘 절차로 보낸다. 진행 중인 맡기기에 속하면 [delegate.md](delegate.md)로 보낸다. 어느 쪽이든 그 작업의 코드를 이 대화가 직접 고치지 않는다.
 - 속하는지 가리는 법, 사용자가 그 작업의 코드를 고쳐 달라고 할 때, 속하지 않는 새 일을 함께 진행하는 조건, 관리자 재시작, 진행 중인 맡기기는 [in-progress.md](in-progress.md)를 따른다. 진행 중인 작업이나 맡기기가 하나라도 있으면 그 파일을 끝까지 읽는다.
@@ -74,10 +73,10 @@ disable-model-invocation: true
 | 버그 수정(보고된 결함을 재현해 원인을 고침) | [recipes/bug-fix.md](recipes/bug-fix.md) |
 | 기능(새 동작을 더하거나 기존 동작을 바꿈) | [recipes/feature.md](recipes/feature.md) |
 | 리팩토링(동작은 그대로, 구조만 바꿈) | [recipes/refactoring.md](recipes/refactoring.md) |
-| UI 다듬기(이미 동작하는 화면의 겉모습을 다듬음. 동작과 데이터는 그대로) | [recipes/ui-polish.md](recipes/ui-polish.md). **맡기기 갈래에서만 쓴다**(지휘에는 연결하지 않았다) |
-| 반복 실수 막기(에이전트가 되풀이하는 실수를 구조·타입·검사·테스트로 못 하게 함) | [recipes/correct.md](recipes/correct.md). **맡기기 갈래에서만 쓴다**(지휘에는 연결하지 않았다). 실수 유형은 관리자가 맡기기 전에 읽기 전용으로 모은다 |
+| UI 다듬기(이미 동작하는 화면의 겉모습을 다듬음. 동작과 데이터는 그대로) | [recipes/ui-polish.md](recipes/ui-polish.md) |
+| 반복 실수 막기(에이전트가 되풀이하는 실수를 구조·타입·검사·테스트로 못 하게 함) | [recipes/correct.md](recipes/correct.md). 실수 유형은 관리자가 맡기기 전에 읽기 전용으로 모은다 |
 | 조사(코드가 어떻게 도는지, 왜 이렇게 됐는지, 어디에 둘지를 묻는 읽기 전용 질문) | [recipes/investigation.md](recipes/investigation.md). **바로 갈래에서 관리자가 따른다** |
-| 성능 개선(측정된 느림을 측정과 함께 줄임. 동작은 그대로) | [recipes/perf.md](recipes/perf.md). **맡기기 갈래에서만 쓴다**(지휘에는 연결하지 않았다) |
+| 성능 개선(측정된 느림을 측정과 함께 줄임. 동작은 그대로) | [recipes/perf.md](recipes/perf.md) |
 | 프로토타입 | 없음 |
 
 작업 유형이 둘 이상에 걸치면(예: 리팩토링하다 버그를 고침) 하나만 고르고, 나머지는 따로 나눈다(별도 티켓, 또는 이 일이 끝난 뒤 다음 요청).
@@ -102,13 +101,12 @@ disable-model-invocation: true
 - 시작 전에 `git status`로 남은 변경을 본다. 이 일과 상관없는 변경이 있으면 건드리지 않고 사용자에게 알린다.
 - 파일을 고치면 기본 브랜치가 아닌 작업 브랜치에서 한다. 기본 브랜치에 있으면 먼저 브랜치를 만든다. push와 PR은 사용자가 지시할 때만 한다.
 - 하다가 "바로의 경계"를 넘게 되면(동작, 화면, 검증에 닿는다) 그 수정을 하지 않고 맡기기로 간다.
-- 서브에이전트는 [subagents.md](subagents.md)를 따른다(읽기 전용 조사에만 쓴다). Claude Code가 아닌 관리자 도구는 서브에이전트를 쓰지 않는다([manager-tools.md](manager-tools.md) "조사 서브에이전트").
+- 서브에이전트는 [subagents.md](subagents.md)를 따른다(읽기 전용 조사에만 쓴다).
 
 ## 맡기기
 
-맡기기 갈래의 일은 레시피가 있든 없든 모두 작업자에게 맡긴다. [delegate.md](delegate.md)를 읽고 따른다. 구현자(기본 Claude)가 새 worktree에서 구현하고, 다른 계열의 검토자(기본 Codex)가 같은 worktree에서 검토하고, 이 대화(관리자)는 맡기고, 답하고, 수용 기준을 다시 돌려 확인하고, 사용자가 정한 방법으로 반영한다. 이 대화는 제품 코드를 쓰지 않는다. 검증 수단을 만드는 일과 충돌을 푸는 일도 맡긴다.
+맡기기 갈래의 일은 레시피가 있든 없든 모두 작업자에게 맡긴다. [delegate.md](delegate.md)를 읽고 따른다. 이 대화는 제품 코드를 쓰지 않는다.
 
-- delegate.md "맡기기 전에"의 판정을 따른다. "맡겨도 되는 일인가"가 아니면(위험, 여러 단위, 수용 기준 없음) 멈추고 지휘를 권하거나 입력부터 정한다.
 - "지금 맡길 수 있는가"가 아니면(Orca가 아님, 진행 중인 작업, 기준이나 준비가 안 됨) 이 대화가 대신 하지 않는다. 까닭과 선택지를 알리고 멈춘다(delegate.md "맡길 수 없을 때").
 - 갈래 줄에 "맡기기, 계약 밖"과 근거를 함께 적는다.
 - 사용자가 "여기서 해"라고 명시하면 "검토가 붙지 않는다"를 알리고 따른다. 그때는 위 "바로"의 규칙(작업 브랜치, push는 지시로만)과 고른 레시피의 첫 구현 절차를 따른다. 이 길을 이 대화가 먼저 권하지 않는다.
@@ -117,14 +115,13 @@ disable-model-invocation: true
 
 정렬 → 명세 → 티켓 → vstack 절 → 지휘 순서다. 이미 있는 단계는 건너뛴다(예: 티켓이 이미 있으면 "vstack 절"부터).
 
-1. **정렬·명세·티켓**: mattpocock 스킬로 사용자가 직접 한다. 이 스킬들은 사용자가 실행하는 명령이다(모델이 부르지 않는다).
+1. **정렬·명세·티켓**: mattpocock 스킬로 사용자가 직접 한다.
    - 생각을 맞추기: `/mattpocock-skills:grill-with-docs`
    - 명세 쓰기: `/mattpocock-skills:to-spec`
    - 티켓 나누기: `/mattpocock-skills:to-tickets`
 
    어느 단계가 남았는지 알려 주고, 사용자가 그 명령을 실행하게 한다. 설치돼 있지 않으면 그렇게 알리고, 사용자가 쓰는 다른 방법(직접 쓴 이슈 등)을 받는다.
-2. **vstack 절 채우기**: 맡길 티켓마다 "vstack" 절이 있어야 한다. 티켓에는 바뀌지 않는 입력만 적는다: 레시피 ID와 버전, 수용 기준(`AC-<n>@<버전>`, 필수 여부, 관찰 가능한 결과, 검증 명령), seam, 실행 조건, 준비·정리(verify 스킬 경로), 건드리지 말 영역, 그리고 레시피별 입력(`bug-fix`: 재현 경로·간헐 반복, `feature`: 데이터 모양(정했으면)·범위 밖, `refactoring`: 고정 명령·목표 구조·전환 방식과 단계·영향 범위). 리팩토링의 원래 동작 기준 SHA는 배정할 때 명세에 넣는다.
-   - 티켓에 적지 않는 항목, 절이 없을 때 초안 쓰기, 검증 명령이 없을 때, 이슈 저장소가 요구하는 표시는 [vstack-section.md](vstack-section.md)를 따른다.
+2. **vstack 절 채우기**: 맡길 티켓마다 "vstack" 절이 있어야 한다. 적을 입력과 적지 않는 항목, 절이 없을 때 초안 쓰기, 검증 명령이 없을 때, 이슈 저장소가 요구하는 표시는 [vstack-section.md](vstack-section.md)를 따른다.
 3. **지휘**: [../orchestrate-issues/SKILL.md](../orchestrate-issues/SKILL.md)를 읽고 따른다. vstack 계약 연결은 그 스킬이 가리키는 [../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md)에 있다.
 
 ## 그 밖의 요청
@@ -133,12 +130,10 @@ disable-model-invocation: true
 | --- | --- |
 | 한도·사용량 | [../check-limits/SKILL.md](../check-limits/SKILL.md)를 읽고 따른다 |
 | 프로젝트 설정(관리자 도구, 맡기기와 지휘가 함께 읽는 명령·규칙, 지휘의 등급 배치·병합 방식 등)과 처음 쓰기 전 점검 | [../configure/SKILL.md](../configure/SKILL.md)를 읽고 따른다 |
-| 어떤 변경이 다른 곳에서 무엇을 깨뜨릴 수 있는지(영향 범위) | 고르기 0에 들지 않는 변경(이미 병합된 커밋, 지휘와 맡기기 밖의 브랜치)이면 [../blast-radius/SKILL.md](../blast-radius/SKILL.md)를 읽고 이 대화에서 따른다. 제품 파일은 고치지 않고, 증명용 스크립트는 OS 임시 폴더에 둔다. 진행 중인 지휘 작업이나 맡기기의 변경이면 여기서 하지 않고 위 "0"으로 간다. 지휘 작업은 관리자가 그 작업의 다음 검토 명세에 이 점검을 넣는다([../orchestrate-issues/vstack.md](../orchestrate-issues/vstack.md) "교차 검토 배정"). 맡기기는 그 맡기기의 다음 Codex 검토(첫 검토나 재검토 요청)에 넣는다([delegate-review-spec.md](delegate-review-spec.md) "요청받은 영향 범위 점검"). 모든 검토에 자동으로 넣지는 않는다 |
+| 어떤 변경이 다른 곳에서 무엇을 깨뜨릴 수 있는지(영향 범위) | [delegate-review-spec.md](delegate-review-spec.md) "영향 범위 점검을 넣는 때"를 따른다. 진행 중인 지휘 작업이나 맡기기의 변경이면 이 대화가 점검하지 않는다 |
 | 프로젝트의 검증 스킬과 기능 지도가 앱과 맞는지 점검 | 맡기기 갈래다(검증이 읽는 파일을 고친다). [delegate.md](delegate.md) "검증 스킬 점검"을 따른다 |
 | 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate.md](delegate.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
 | 에이전트가 읽는 문서 줄이기("지침이 너무 길어", `/vstack:no-prose`) | [../no-prose/SKILL.md](../no-prose/SKILL.md) 머리말대로 나눈다. 되풀이되는 실수에서 시작하면 `correct` 레시피다 |
-| 마지막 메시지 뒤로 무엇이 바뀌었고 무엇을 정해야 하는지("따라잡기", "남은 게 뭐야", `/vstack:ketchup`) | 바로 갈래다(읽기 전용). 위 "고르기" 0의 첫 문단(따라잡기만 요청했을 때)을 따른다 |
-| 직전 답을 다시 설명해 달라는 요청 | 위 "답 쓰기"의 다시 설명 요청 |
 | 원문 스킬(설계 스케치 `architect`, 가르치기 `teach`, 목표 되짚기 `in-your-own-words`, 요청문 다듬기 `sharpen`, 전문 용어 `reframe`, 글 고치기 `unslop`·`technical-writing`, `typescript-best-practices`, 사용자가 실행한 `/vstack:how`·`/vstack:why`) | 바로 갈래다. [pstack-skills.md](pstack-skills.md)를 읽고 그 스킬을 따른다. 제품 코드는 쓰지 않는다 |
 | 자율 실행 | 첫 버전에 없다. 그렇게 알린다. 진행 중인 지휘 작업과 맡기기의 이어 가기와 중단은 위 "0"이다 |
 
@@ -150,5 +145,3 @@ disable-model-invocation: true
 | --- | --- |
 | 지휘·이어받기 | `guard-the-context-window`, `make-operations-idempotent`, `separate-before-serializing-shared-state` |
 | 정렬 | `foundational-thinking`(데이터 구조·기반 결정을 할 때), `experience-first`, `model-the-domain` |
-
-원칙 원문 안의 다른 스킬 언급과 링크는 출처 참조다. 따라가지 않는다([contracts/reference-policy.md](contracts/reference-policy.md)).
