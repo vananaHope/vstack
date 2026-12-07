@@ -1,6 +1,6 @@
 # Codebase vocabulary
 
-> Extracted from mattpocock-skills `codebase-design` (1.3.1): the Glossary, Principles, Relationships and Rejected framings sections, unchanged. The rest of that skill (deep vs shallow diagrams, designing for testability, and the DEEPENING.md / DESIGN-IT-TWICE.md procedures) is not part of vstack. See UPSTREAM.md.
+> Extracted from mattpocock-skills `codebase-design` (1.3.2): the Glossary, Principles, Relationships and Rejected framings sections, unchanged. The rest of that skill (deep vs shallow diagrams, designing for testability, and the DEEPENING.md / DESIGN-IT-TWICE.md procedures) is not part of vstack. See UPSTREAM.md.
 
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. The aim is leverage for callers, locality for maintainers, and testability for everyone.
 

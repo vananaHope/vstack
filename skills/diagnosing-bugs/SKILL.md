@@ -4,7 +4,7 @@ description: Diagnosis loop for hard bugs and performance regressions. vstack re
 disable-model-invocation: true
 ---
 
-> vstack copy of mattpocock-skills `diagnosing-bugs` (1.3.1). Local edits are listed in UPSTREAM.md. In a vstack task, "the manager" is whoever assigned the task; you never ask the user directly.
+> vstack copy of mattpocock-skills `diagnosing-bugs` (1.3.2). Local edits are listed in UPSTREAM.md. In a vstack task, "the manager" is whoever assigned the task; you never ask the user directly.
 
 # Diagnosing Bugs
 

@@ -7,11 +7,12 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 출처 | 버전 | 커밋 | 라이선스 |
 | --- | --- | --- | --- |
 | [pstack](https://github.com/cursor/plugins/tree/main/pstack) | 0.15.51 | `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` | MIT, Copyright (c) 2026 Lauren Tan. [`licenses/pstack-LICENSE`](licenses/pstack-LICENSE) |
-| mattpocock-skills(claude-plugins-official) | 1.3.1 | `49dd158d1076134a641b33efb035946536778336` | MIT, Copyright (c) 2026 Matt Pocock. [`licenses/mattpocock-skills-LICENSE`](licenses/mattpocock-skills-LICENSE) |
+| [mattpocock-skills](https://github.com/mattpocock/skills)(claude-plugins-official) | 1.3.2 | `b2fb44151ea2afdfc7a15b5928eff495285e2dc4` | MIT, Copyright (c) 2026 Matt Pocock. [`licenses/mattpocock-skills-LICENSE`](licenses/mattpocock-skills-LICENSE) |
 | [agent-orchestra](https://github.com/vananaHope/agent-orchestra)(아카이브된 원본, 2026-11-14) | 0.20.0 | `c62be33381a546fb7127088795a83378cfe35371` | MIT, Copyright (c) 2026 vananaHope. [`licenses/agent-orchestra-LICENSE`](licenses/agent-orchestra-LICENSE) |
 
 - pstack 커밋은 가져올 때 받은 `cursor/plugins` 저장소의 HEAD다. 처음 가져온 것은 0.15.36(`6b03002`)이고, 2026-11-22에 0.15.46으로(아래 "pstack 0.15.46 대조"), 2026-12-01에 0.15.50으로(아래 "pstack 0.15.50 대조"), 2026-12-05에 0.15.51로 올렸다(아래 "pstack 0.15.51 대조").
-- mattpocock-skills와 agent-orchestra 커밋은 설치 기록(`installed_plugins.json`의 `gitCommitSha`)에서 읽었다. 설치 캐시 내용이 그 커밋과 같은지는 해시로 검증하지 않았다.
+- mattpocock-skills 커밋은 2026-12-07에 받은 `mattpocock/skills` 저장소의 HEAD다(아래 "mattpocock-skills 1.3.2 대조"). 처음 가져온 것은 설치 기록(`installed_plugins.json`의 `gitCommitSha`)에서 읽은 `49dd158`이고, 그때 `plugin.json`의 버전이 1.3.1이었다.
+- agent-orchestra 커밋은 설치 기록(`installed_plugins.json`의 `gitCommitSha`)에서 읽었다. 설치 캐시 내용이 그 커밋과 같은지는 해시로 검증하지 않았다.
 - agent-orchestra는 아카이브된 원본이다(2026-11-14, vstack 0.20.0). 옮겨 온 파일은 vstack이 소유하고, 원본과 다시 대조하지 않는다. 그래서 `check-links`의 closure 검사는 `moved` 항목을 보지 않고, `--source agent-orchestra`가 필요 없다.
 
 ## 가져오는 방식
@@ -67,7 +68,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 - frontmatter에 `disable-model-invocation: true`(create-verification-skill은 원래 있음). 기존 mattpocock-skills 플러그인이 설치된 동안 같은 이름의 스킬이 두 벌 생겨 모델이 어느 쪽을 부를지 알 수 없기 때문이다. vstack에서는 레시피가 경로로 읽는다.
 - 본문 첫머리에 "vstack 사본이며 고친 내용은 UPSTREAM.md에 있다"는 한 줄과, "관리자"가 누구인지 적은 한 줄.
 
-### `skills/diagnosing-bugs/SKILL.md`(mattpocock-skills 1.3.1 `engineering/diagnosing-bugs`)
+### `skills/diagnosing-bugs/SKILL.md`(mattpocock-skills 1.3.2 `engineering/diagnosing-bugs`)
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
@@ -81,7 +82,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 `scripts/hitl-loop.template.sh`는 원문 그대로. `agents/openai.yaml`은 제외.
 
-### `skills/tdd/SKILL.md`(mattpocock-skills 1.3.1 `engineering/tdd`)
+### `skills/tdd/SKILL.md`(mattpocock-skills 1.3.2 `engineering/tdd`)
 
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
@@ -93,7 +94,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 
 `tests.md`, `mocking.md`는 원문 그대로. `agents/openai.yaml`은 제외.
 
-### `skills/tdd/references/codebase-vocabulary.md`(mattpocock-skills 1.3.1 `engineering/codebase-design/SKILL.md`에서 추출)
+### `skills/tdd/references/codebase-vocabulary.md`(mattpocock-skills 1.3.2 `engineering/codebase-design/SKILL.md`에서 추출)
 
 - 가져온 절: Glossary, Principles, Relationships, Rejected framings(원문 그대로)와 첫 문단의 목표 문장.
 - 뺀 절: Deep vs shallow 그림, Designing for testability(`mocking.md`와 겹침), Going deeper.
@@ -569,9 +570,21 @@ vstack이 더한 것: 갈래(바로, 제품 코드를 쓰지 않음), 영어 글
 
 **돌려 보지 않았다.** 산문 정리 맡기기와 소거 평가를 시범으로 돌려 보지 않았다.
 
+### mattpocock-skills 1.3.2 대조(2026-12-07, vstack 1.2.1)
+
+기준을 `49dd158`(2026-10-09)에서 `b2fb44151ea2afdfc7a15b5928eff495285e2dc4`(2026-12-07, `mattpocock/skills`의 HEAD)로 올렸다. 그 사이에 커밋 52개가 들어왔다. `49dd158`은 태그 `v1.3.1`과 `v1.3.2` 사이의 커밋이고, 그때 `plugin.json`의 버전이 1.3.1이어서 1.3.1로 적어 두었다. 새 기준은 태그 `v1.3.2`(`d1478fc`, 2026-10-29)보다 커밋 47개 뒤이고, `plugin.json`의 버전은 1.3.2다. 그 47개는 아직 버전이 붙지 않은 변경이다.
+
+**이미 가져온 것.** 사본의 원본 세 경로(`skills/engineering/diagnosing-bugs`, `skills/engineering/tdd`, `skills/engineering/codebase-design/SKILL.md`)는 `49dd158` 뒤로 바뀌지 않았다(`git diff --stat 49dd158 b2fb441 -- <경로>`). `codebase-design`에서 바뀐 것은 가져오지 않는 `DESIGN-IT-TWICE.md` 한 줄이다. 원문 그대로인 `tests.md`, `mocking.md`, `scripts/hitl-loop.template.sh`는 새 기준과 같다(`diff --strip-trailing-cr`). 1.3.2의 `tdd` 변경(seam마다 잡는 것과 놓치는 것을 한 줄로)과 `diagnosing-bugs` 변경(억지로 만든 실패를 깨끗한 사본과 `diff`로 확인)은 `49dd158`보다 먼저 들어와서 사본에 이미 있다. 사본의 본문은 그대로 두고 첫머리 버전 표시와 위 "고친 내용"의 제목만 1.3.2로 고쳤다.
+
+**`docs/agents/issue-tracker.md`.** 이 파일은 `setup-matt-pocock-skills`의 `issue-tracker-github.md` 틀에서 만든 것이고, 틀이 `49dd158` 뒤로 바뀌어 새 틀로 다시 썼다. 바뀐 것: Blocking을 Conventions로 옮기고 `gh`의 `--blocked-by`를 앞에 둠, 열린 blocker를 세는 명령, 닫을 때 댓글을 먼저 달고 닫기, 사용자 자신의 저장소에만 이슈를 올린다는 문단, PR을 읽을 때 본문도 읽기, 지도의 sub-issue를 읽는 frontier query. `git remote`에서 저장소를 알아낸다는 한 줄은 1.2.1에서 지운 대로 넣지 않았다. `triage-labels.md`와 `domain.md`의 틀은 바뀌지 않았다.
+
+**겹침 표.** 아래 "mattpocock-skills와의 겹침" 표의 판정은 다시 하지 않았다. 표가 비교한 스킬 가운데 `49dd158` 뒤로 바뀐 것은 `code-review`, `prototype`, `research`, `wayfinder`, `retro`, `handoff`, `chief-of-staff`, `improve-codebase-architecture`, `domain-modeling`, `grilling`, `ask-matt`, `implement-spec`, `setup-ts-deep-modules`, `codebase-design`의 `DESIGN-IT-TWICE.md`다. 그 diff를 읽었고, 판정의 근거로 적은 역할을 바꾸는 것은 없었다(서브에이전트를 새 맥락으로 시작한다는 문장, `code-review`가 커밋하지 않은 변경도 봄, `implement-spec`이 디버깅까지 서브에이전트에 넘기고 검토 보고를 PR에 댓글로 남김, `handoff`가 쓴 날짜를 적음, `domain-modeling`이 결정이 바뀐 ADR을 다루는 법, `chief-of-staff`가 위임과 기억 중심으로 다시 쓰임). 새로 생긴 `software-factory`(`in-progress`)는 어느 가져온 것과도 견주지 않았다.
+
+**돌려 보지 않았다.** 새 틀의 `gh` 명령(`--blocked-by`, sub-issue frontier query)을 이 저장소에서 돌려 보지 않았다.
+
 ## mattpocock-skills와의 겹침
 
-pstack에서 가져온 것마다 "가져오는 방식"의 확인 결과를 적는다. 비교한 mattpocock-skills는 1.3.1(`49dd158`)이다.
+pstack에서 가져온 것마다 "가져오는 방식"의 확인 결과를 적는다. 비교한 mattpocock-skills는 1.3.1(`49dd158`)이고, 행에 따로 적은 것은 그 행의 버전이다. 기준을 1.3.2(`b2fb441`)로 올릴 때는 판정을 다시 하지 않았다(위 "mattpocock-skills 1.3.2 대조").
 
 | 가져온 것 | 비교한 mattpocock 스킬 | 판정 | 근거 |
 | --- | --- | --- | --- |

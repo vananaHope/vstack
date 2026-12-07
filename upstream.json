@@ -13,8 +13,8 @@
     "mattpocock-skills": {
       "repo": "claude-plugins-official/mattpocock-skills",
       "path": "",
-      "version": "1.3.1",
-      "commit": "49dd158d1076134a641b33efb035946536778336",
+      "version": "1.3.2",
+      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Matt Pocock",
       "license_file": "licenses/mattpocock-skills-LICENSE"
