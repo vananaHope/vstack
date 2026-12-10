@@ -687,7 +687,7 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 프로젝트 설정에 "관리자 (선택)" 절(`관리자 도구`, 기본 `claude`)을 더했다. `setup.md` 2단계에 "관리자" 창(10)을, `configure`의 고칠 창 고르기에 "관리자·맡기기" 질문(관리자, 맡기기 배치)을 더했다. 전제 확인에 관리자 도구 항목(설정과 같은 도구인지, 스킬 링크, `claude` 명령)을 더했다.
 - v-mode 고르기 0과 지휘 "시작하기 전에": 설정의 관리자 도구와 다른 도구에서 실행되면 바로 갈래·따라잡기·`configure`만 하고 맡기기와 지휘는 시작하지도 이어 가지도 않는다.
 - `scripts/link-skills.mjs`: 사용자가 이름으로 실행하는 스킬 여덟 개만 Codex(`~/.agents/skills/`)나 Antigravity(`~/.gemini/config/skills/`)의 스킬 폴더에 링크(Windows는 정션)로 둔다. 나머지 스킬은 실제 경로로 읽는다. 처음에는 35개를 모두 링크했는데, 독립 리뷰가 두 도구가 원칙 등을 스스로 부를 수 있고(암묵 실행을 끄는 설정이 없거나 입구 스킬에만 있음), Codex 스킬 목록 예산을 넘기고, mattpocock-skills와 이름(`tdd`, `diagnosing-bugs`)이 겹친다고 지적해 줄였다(PR 60 리뷰). 이미 있는 다른 항목은 덮어쓰지 않고 알린다. `--dry-run`, `--remove`, `--dest`가 있다.
-- 링크하는 스킬 가운데 사용자만 실행하는 일곱(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`, `blast-radius`, `create-verification-skill`, `maintain-verification-skill`)에 Codex용 `agents/openai.yaml`을 두었다. 고쳐 쓴 사본 넷은 `UPSTREAM.md`에 적었다.
+- 링크하는 스킬 가운데 명시적 호출이 필요한 일곱(`v-mode`, `configure`, `orchestrate-issues`, `ketchup`, `blast-radius`, `create-verification-skill`, `maintain-verification-skill`)에 Codex용 `agents/openai.yaml`을 두었다. 고쳐 쓴 사본 넷은 `UPSTREAM.md`에 적었다.
 - `limits.md`: Claude 절약 모드 안의 관리자 쪽 동작(직접 diff 확인 중단, 검토 목록의 `관리자` 건너뜀, 5시간 창 소진 시 관리자 멈춤)을 "관리자 계열의 한도"로 떼었다. "둘 다 `exhausted`"는 관리자 계열 기준으로 고쳤다.
 - `tiers.md`: 검토 목록의 `관리자`는 관리자 계열, 2차 의견의 Claude는 manager-tools.md의 방법. `spec-check.md` "누구에게" 2도 같다. `pr-template.md`의 서명 줄, `trackers.md`의 아티팩트, `task-template.md`·`delegate.md`·`delegate-spec.md`의 "관리자(Claude)" 표기를 고쳤다.
 - 용어집에 "관리자 도구"를 더했다. ADR 0008·0017에 바뀐 사실을 적었다.
@@ -873,7 +873,7 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 | `skills/no-prose/SKILL.md` | adapted | 원문 4단계. 머리말에 단계마다 누가 하는지를 적었다 |
 | `skills/no-prose/references/eval.md` | adapted(pstack `poteto-mode/playbooks/eval.md`) | 가리기와 판정 기준(사전 등록, 대조군, 음성 대조, 소거, 결정론적 검사 먼저, 순서를 바꾼 두 번 판정, 장황함 편향, 시범 실행, `k >= 2`, 대화 기록 감사, 배정 전체 집계, 사람이 읽는 출력의 가린 쌍). `arena`·모델 역할·Cursor 기록 경로만 바꿨다 |
 | `skills/no-prose/ablation.md` | own | 위 기준을 후보는 Orca 작업자로, 판정자는 저장소 밖 헤드리스 세션으로 돌리는 법(사전 등록 파일과 보호 주장, 부모 없는 조건 브랜치, 후보 띄우기, 스냅샷과 탈락, 가린 diff, 도구별 대화 기록 위치, 중립 폴더의 헤드리스 판정자, 보고와 처분, 정리) |
-| `skills/no-prose/agents/openai.yaml` | vstack이 더함 | Codex에서 스스로 부르지 않게(ADR 0019). 사용자만 실행하는 스킬이 46개가 됐다 |
+| `skills/no-prose/agents/openai.yaml` | vstack이 더함 | Codex에서 스스로 부르지 않게(ADR 0019). 명시적 호출이 필요한 스킬이 46개가 됐다 |
 
 **갈래와의 맞물림(ADR 0010).**
 

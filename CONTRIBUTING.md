@@ -31,7 +31,7 @@ skills/v-mode/
   principles.md          pstack의 원칙 색인(원문 그대로 떼어 옴). 레시피 없는 일의 후보 원칙을 고를 때 봄
   swarm.md               맡기기의 Antigravity 구현자가 /swarm으로 구현을 나누는 규칙
   manager-tools.md       관리자 도구(Claude Code, Codex CLI, Antigravity CLI)마다 다른 것. 다른 실행 문서는 도구 이름 대신 이 파일을 가리킨다
-  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(사용자만 실행하는 스킬 46개에 같은 파일)
+  agents/openai.yaml     Codex가 이 스킬을 스스로 부르지 않게 하는 설정(명시적 호출이 필요한 스킬 46개에 같은 파일)
 agents/explorer.md       읽기 전용 조사 에이전트 vstack:explorer(Sonnet, 읽기·검색 도구만)
 agents/comment-sicko.md  주석을 찾아 지우는 에이전트 vstack:comment-sicko(pstack에서 고쳐 쓴 사본. 주석 정리 스킬이 띄움)
 skills/principle-*/      pstack 원칙 24개(원문 그대로)

@@ -1,6 +1,6 @@
 ---
 name: orchestrate-issues
-description: (사용자가 /vstack:orchestrate-issues로 실행) 이슈(GitHub·로컬 md·아티팩트)를 Orca 위에서 "등급별 작업자(Codex·Claude·Antigravity) 구현 → 다른 계열 교차 검토 → PR·병합" 흐름으로 지휘한다. 이슈 구현·다음 이슈 진행·다음 묶음(wave) 진행, 지시 대기 작업의 PR 올리기·병합·리뷰 반영을 요청받았을 때 사용.
+description: (사용자 또는 상위 오케스트레이터 봇이 /vstack:orchestrate-issues로 명시적으로 호출) 이슈(GitHub·로컬 md·아티팩트)를 Orca 위에서 "등급별 작업자(Codex·Claude·Antigravity) 구현 → 다른 계열 교차 검토 → PR·병합" 흐름으로 지휘한다. 이슈 구현·다음 이슈 진행·다음 묶음(wave) 진행, 지시 대기 작업의 PR 올리기·병합·리뷰 반영을 요청받았을 때 사용.
 disable-model-invocation: true
 ---
 

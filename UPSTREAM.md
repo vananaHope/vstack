@@ -105,7 +105,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | `/create-verification-skill` → `/vstack:create-verification-skill` | Claude Code의 플러그인 명령 접두사 |
-| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 암시적 호출을 막게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 9, 25, 36 | `.cursor/skills/` → `.claude/skills/` | Claude Code 경로(pstack `docs/harness/claude-code.md` "Paths") |
 | 13 | "ask the user" → "ask the manager" | 작업자 계약 |
 | 30 | Evidence 끝에 "산출물 폴더를 호출하는 쪽이 정할 수 있게(인자나 환경 변수), 기본값을 명시. vstack 작업자는 명세의 증거 폴더를 넘긴다" | 생성되는 verify 스킬이 vstack 증거 폴더(evidence.md)에 쓸 수 있어야 한다 |
@@ -120,7 +120,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | "at most one PR" → "at most one branch", `/vstack:maintain-verification-skill` 추가 | 작업자는 PR을 만들지 않는다. Claude Code의 플러그인 명령 접두사 |
-| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 암시적 호출을 막게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 6 뒤 | "vstack copy of pstack …"과 "the manager"가 누구인지 한 줄 | 다른 adapted 사본과 같다 |
 | 9, 25 | `/create-verification-skill` → vstack 사본 링크 | vstack 안의 실행 경로로 |
 | 15~16 | clean의 "No branch, no PR" → "No commits", changed의 "one PR ships" → 작업 브랜치의 커밋, 반영은 관리자가 정하고 push·PR을 하지 않는다 | 맡기기의 권한(작업 브랜치에서 커밋까지) |
@@ -141,7 +141,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 11 | "Use `/bro`'s voice, not its task" → "Use a plain voice"(뒤의 말투 설명은 그대로), 그리고 v-mode "답 쓰기"(맥락 먼저, 용어집, 고정 규칙 2의 표시)를 따른다는 문장 | `bro`는 vstack에 없다. v-mode의 답 규칙과 어긋나지 않게 |
 | 15 | 모으는 곳에 vstack의 맡기기 기록, 지휘 작업 상태, Orca 받은 편지함을 더함. 기록은 메인 저장소([main-repo.md](skills/v-mode/main-repo.md))에서 읽음 | 관리자가 작업자의 결과와 기록이 기다리는 것을 따라잡게. `/vstack:ketchup`을 홈 레포에서 바로 불러도 제품 저장소의 기록을 읽게 |
 | 37, 43 | `/visualize` 언급 → "a chart" | `visualize`는 vstack에 없다 |
-| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 암시적 호출을 막게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
 ### `skills/no-comments/SKILL.md`(pstack 0.15.51, 7단계, vstack 0.35.0, 1.0.0에서 두 문장을 되돌림)
 
@@ -165,7 +165,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 22 | 지목마다 커밋 하나, 열어 둔 지목의 억제는 그대로 둔다는 문장을 더함. 원칙 둘의 이름을 링크로 | 실행 경로 표기(`FORMAT.md`). 검사 명령이 마지막 커밋에서 통과해야 한다 |
 | 23 | "Wait for interactive approval. Unattended and eval require caller pre-approval." → 작업자는 사람 없이 돌므로 승인은 명세가 싣는다. 사전 승인이면 장치로 옮기고 지움, 묻는다면 제안을 `ask` 하나에 모아 관리자에게 보내고 턴을 끝냄, 값이 없거나 하지 않는다면 지우고 열어 둠 | 원본의 사람 없는 실행 규칙을 vstack의 명세로 옮겼다. 작업자는 사용자와 직접 말하지 않는다 |
 | 24 | 남긴 주석과 그 예외, `MUST KILL` 지목마다 심볼과 고침·열어 둠을 더함. 보고는 명세의 완료 보고에 싣는다 | 검토자가 남긴 주석의 근거를 따질 수 있게 |
-| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 사용자가 부를 때만 돌게([manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 암시적 호출을 막게([manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 
 ### `agents/comment-sicko.md`(pstack 0.15.51 `agents/comment-sicko.md`, 7단계, vstack 0.35.0)
 
@@ -229,7 +229,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 원본 줄 | 바꾼 것 | 이유 |
 | --- | --- | --- |
 | 3 | description에 `/vstack:blast-radius` 추가 | Claude Code의 플러그인 명령 접두사 |
-| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 사용자가 부를 때만 돌게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함. SKILL.md는 그대로 | Codex 관리자에서도 암시적 호출을 막게(0.31.0, [manager-tools.md](skills/v-mode/manager-tools.md) "도구에 묶인 기능") |
 | 6 뒤 | "vstack copy of pstack …" 한 줄 | 다른 adapted 사본과 같다 |
 | 11 | (1.0.0에서 원문으로 되돌림. 0.35.0까지는 두 스킬의 이름 없이 "코드가 무엇을 하는지, 왜 그런 모양인지와는 다른 질문이다") | `how`·`why`를 원문 그대로 가져왔다 |
 | 33 | "Pull the PR and its commits."(0.15.36은 "Use `why` step 2 to pull the PR and commits.") → 그 명령(`git log`, `gh pr view`)을 직접 적고, vstack 작업이면 대상이 `git diff <B>...<H>`라고 적음 | 원본은 명령을 적지 않는다. 0.15.36이 가리키던 `why`는 vstack에 없다. 0.15.36의 36줄 "Same rules as `why`."는 vstack이 지웠던 것을 0.15.46 원본도 지웠다 |
@@ -264,7 +264,7 @@ vstack은 세 곳에서 파일을 가져온다. 무엇을 어떻게 가져오는
 | 30 | "Follow the `[Eval playbook](../poteto-mode/playbooks/eval.md)` of the **poteto-mode** skill" → `[Eval playbook](references/eval.md)`. vstack에서 각 단계를 돌리는 법으로 `ablation.md` 링크를 더함 | `poteto-mode`는 가져오지 않았다. 플레이북을 이 스킬 폴더로 가져왔다 |
 | 37 뒤 | Condition 목록에 "In every condition, keep the unencoded operational, runtime, security, and policy guardrails that Step 2 kept, identical across A, B, and C, unless a verified enforcing mechanism already blocks the same violation."를 더함 | 후보는 실제 권한으로 실제 저장소에서 일한다. 가드레일을 뺀 조건은 그 규칙 없이 작업자를 띄우는 셈이다(`ablation.md` 1·2의 보호 주장) |
 | 39 | "a separate judge model from another vendor" 뒤에 "(in vstack an independent headless session of another family than the candidates, run in a neutral folder outside the repo)" | 다른 계열 검토는 [ADR 0009](docs/adr/0009-cross-family-review-via-orca-codex.md)와 같은 뜻이다. 판정자가 worktree나 관리자 세션에서 돌면 저절로 실리는 지침과 조건 파일이 가리기를 깬다(`ablation.md` 7) |
-| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 사용자가 부를 때만 돌게([ADR 0019](docs/adr/0019-one-plugin-three-tools.md)) |
+| (새 파일) | `agents/openai.yaml`(`policy.allow_implicit_invocation: false`)을 더함 | Codex에서도 암시적 호출을 막게([ADR 0019](docs/adr/0019-one-plugin-three-tools.md)) |
 
 ### `skills/no-prose/references/eval.md`(pstack 0.15.51 `skills/poteto-mode/playbooks/eval.md`, 9단계, vstack 1.2.0)
 
