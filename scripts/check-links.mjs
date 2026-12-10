@@ -233,7 +233,7 @@ for (const entry of upstream.imports) {
 // 5. Every shipped file is accounted for in upstream.json. A file inside an import folder is
 // covered by the import unless the import excludes that path, in which case vstack wrote it and
 // it needs an "own" entry. The one standing exception is agents/openai.yaml, which vstack adds
-// to every user-only skill (ADR 0019, paired by check-manifests.mjs). Files UPSTREAM.md records
+// to every skill that disables implicit invocation (ADR 0019, paired by check-manifests.mjs). Files UPSTREAM.md records
 // as written by vstack ("vstack이 씀") need an "own" entry too.
 const covers = (to, p) => p === to || p.startsWith(to + '/');
 const ownCovers = (p) => upstream.own.some((e) => covers(e.to, p));

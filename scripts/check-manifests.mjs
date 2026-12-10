@@ -51,7 +51,7 @@ if (!existsSync(portablePath)) {
 }
 
 const skillsDir = join(root, 'skills');
-let userOnly = 0;
+let explicitOnly = 0;
 for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
   const skill = join(skillsDir, entry.name);
   if (!entry.isDirectory() || !existsSync(join(skill, 'SKILL.md'))) continue;
@@ -62,7 +62,7 @@ for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
   const blocks = yaml !== null && /^\s*allow_implicit_invocation:\s*false\s*$/m.test(yaml);
   const size = readFileSync(join(skill, 'SKILL.md')).length;
   if (size > SKILL_MAX_BYTES) failures.push(`skills/${entry.name}/SKILL.md is ${size} bytes, over ${SKILL_MAX_BYTES} (Antigravity cuts at 24000). Move sections into linked files`);
-  if (hidden) userOnly++;
+  if (hidden) explicitOnly++;
   if (hidden && !blocks) failures.push(`skills/${entry.name}: disable-model-invocation is true but agents/openai.yaml does not set allow_implicit_invocation: false`);
   if (!hidden && yaml !== null) failures.push(`skills/${entry.name}: agents/openai.yaml exists but SKILL.md allows model invocation`);
 }
@@ -77,5 +77,5 @@ if (existsSync(agentsDir)) {
 }
 
 for (const f of failures) console.log(`FAIL ${f}`);
-console.log(`version ${source.version}, ${userOnly} user-only skills, ${failures.length} failures`);
+console.log(`version ${source.version}, ${explicitOnly} explicit-invocation-only skills, ${failures.length} failures`);
 process.exit(failures.length ? 1 : 0);

@@ -1,6 +1,6 @@
 ---
 name: v-mode
-description: vstack 라우터. 요청을 크기와 작업 유형으로 나눠, 바로 처리하거나, 한 단위의 일을 작업자에게 맡기거나, 정렬→티켓→지휘로 보낸다. 이 대화(관리자)는 제품 코드를 쓰지 않는다. 사용자가 직접 실행한다(Claude Code, Codex, Antigravity CLI).
+description: vstack 라우터. 요청을 크기와 작업 유형으로 나눠, 바로 처리하거나, 한 단위의 일을 작업자에게 맡기거나, 정렬→티켓→지휘로 보낸다. 이 대화(관리자)는 제품 코드를 쓰지 않는다. 사용자 또는 상위 오케스트레이터 봇이 명시적으로 호출한다(Claude Code, Codex, Antigravity CLI).
 disable-model-invocation: true
 ---
 
