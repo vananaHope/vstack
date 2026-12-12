@@ -525,6 +525,10 @@
     {
       "stage": 9,
       "to": "skills/no-prose/ablation.md"
+    },
+    {
+      "stage": 10,
+      "to": "skills/correct"
     }
   ],
   "runtime_commands": {
