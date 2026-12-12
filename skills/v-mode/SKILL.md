@@ -74,7 +74,7 @@ disable-model-invocation: true
 | 기능(새 동작을 더하거나 기존 동작을 바꿈) | [recipes/feature.md](recipes/feature.md) |
 | 리팩토링(동작은 그대로, 구조만 바꿈) | [recipes/refactoring.md](recipes/refactoring.md) |
 | UI 다듬기(이미 동작하는 화면의 겉모습을 다듬음. 동작과 데이터는 그대로) | [recipes/ui-polish.md](recipes/ui-polish.md) |
-| 반복 실수 막기(에이전트가 되풀이하는 실수를 구조·타입·검사·테스트로 못 하게 함) | [recipes/correct.md](recipes/correct.md). 실수 유형은 관리자가 맡기기 전에 읽기 전용으로 모은다 |
+| 반복 실수 막기(에이전트가 되풀이하는 실수를 구조·타입·검사·테스트로 못 하게 함) | [recipes/correct.md](recipes/correct.md). 직접 호출은 [`/vstack:correct`](../correct/SKILL.md) |
 | 조사(코드가 어떻게 도는지, 왜 이렇게 됐는지, 어디에 둘지를 묻는 읽기 전용 질문) | [recipes/investigation.md](recipes/investigation.md). **바로 갈래에서 관리자가 따른다** |
 | 성능 개선(측정된 느림을 측정과 함께 줄임. 동작은 그대로) | [recipes/perf.md](recipes/perf.md) |
 | 프로토타입 | 없음 |
@@ -133,7 +133,7 @@ disable-model-invocation: true
 | 어떤 변경이 다른 곳에서 무엇을 깨뜨릴 수 있는지(영향 범위) | [delegate-review-spec.md](delegate-review-spec.md) "영향 범위 점검을 넣는 때"를 따른다. 진행 중인 지휘 작업이나 맡기기의 변경이면 이 대화가 점검하지 않는다 |
 | 프로젝트의 검증 스킬과 기능 지도가 앱과 맞는지 점검 | 맡기기 갈래다(검증이 읽는 파일을 고친다). [delegate.md](delegate.md) "검증 스킬 점검"을 따른다 |
 | 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate.md](delegate.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
-| 에이전트가 읽는 문서 줄이기("지침이 너무 길어", `/vstack:no-prose`) | [../no-prose/SKILL.md](../no-prose/SKILL.md) 머리말대로 나눈다. 되풀이되는 실수에서 시작하면 `correct` 레시피다 |
+| 에이전트가 읽는 문서 줄이기("지침이 너무 길어", `/vstack:no-prose`) | [../no-prose/SKILL.md](../no-prose/SKILL.md) 머리말대로 나눈다. 되풀이되는 실수에서 시작하면 [`/vstack:correct`](../correct/SKILL.md)로 맡긴다 |
 | 원문 스킬(설계 스케치 `architect`, 가르치기 `teach`, 목표 되짚기 `in-your-own-words`, 요청문 다듬기 `sharpen`, 전문 용어 `reframe`, 글 고치기 `unslop`·`technical-writing`, `typescript-best-practices`, 사용자가 실행한 `/vstack:how`·`/vstack:why`) | 바로 갈래다. [pstack-skills.md](pstack-skills.md)를 읽고 그 스킬을 따른다. 제품 코드는 쓰지 않는다 |
 | 자율 실행 | 첫 버전에 없다. 그렇게 알린다. 진행 중인 지휘 작업과 맡기기의 이어 가기와 중단은 위 "0"이다 |
 
