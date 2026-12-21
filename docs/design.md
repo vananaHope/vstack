@@ -928,6 +928,10 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 [/vstack:correct](../skills/correct/SKILL.md)는 기존 반복 실수 막기 레시피를 명령 목록에서 고를 수 있게 한다. 관리자는 근거를 모아 맡기고 다른 계열이 검토한다([ADR 0010](adr/0010-manager-writes-no-product-code.md)). 입력과 구현 절차는 [레시피](../skills/v-mode/recipes/correct.md)에 둔다.
 
+## 39. Claude 한도 창 초기화와 캐시(2026-12-21)
+
+[Claude 한도 측정기](../skills/check-limits/scripts/claude_limit.py)는 평소와 조회 실패 때 같은 함수로 보관 결과를 검사한다. 조회를 기다리는 동안에도 창이 초기화되거나 보관 기한이 지날 수 있어 실패 응답을 받은 시각에 다시 검사한다.
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -1023,3 +1027,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 산문 정리와 Eval 기준(플러그인 1.2.0, 36절): pstack 기준을 0.15.51(`aa9d1df`)로 올렸다. pstack `no-prose`를 `skills/no-prose/`로, Eval 플레이북을 `skills/no-prose/references/eval.md`로 고쳐 가져오고(adapted), 소거 평가를 돌리는 `ablation.md`를 썼다. 목록과 분류는 관리자가 바로, 장치로 옮기기는 맡기기의 레시피 없는 일 "산문 정리", 남은 글의 소거 평가는 관리자가 후보를 Orca 작업자로, 후보와 다른 계열의 판정자를 저장소 밖 중립 폴더의 헤드리스 세션으로 띄워 한다. `correct@8`은 산문 정리와의 경계를 더했다. 계약은 그대로다(`vstack-contract@9`). 시범으로 돌려 보지 않았다.
 - 산문 정리 2단계(플러그인 1.2.1, 37절): `check-links.mjs`가 루트 문서와 `docs/`의 링크, `upstream.json` 덮임, 따옴표로 쓴 절 이름, 표 정합, import, `UPSTREAM.md` 절, 변경 이력의 버전을 본다. `--source` 없이는 폐쇄성 검사를 건너뛴다고 알린다. 묶음 검사 `scripts/check-all.mjs`를 더했다. 검사로 옮긴 글과 되풀이를 지우고, v-mode의 두 곳을 `vstack-section.md`와 `delegate-review-spec.md`로 옮겼다. 계약은 그대로다(`vstack-contract@9`).
 - 반복 실수 막기 명령(플러그인 1.3.0, 38절). `/vstack:correct`를 명시적으로 호출해 `correct@9`를 맡길 수 있다. 작업자 계약은 `vstack-contract@9`다.
+- Claude 한도 캐시(플러그인 1.3.1, 39절). 한도 창이 초기화되면 그 전에 잰 결과를 다시 쓰지 않는다.

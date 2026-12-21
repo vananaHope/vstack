@@ -19,7 +19,7 @@ description: Codex·Claude·Antigravity 사용 한도를 실제 사용률(창별
 - **Claude**: `python -I <스킬 폴더>/scripts/claude_limit.py --json`
   - Claude Code 로그인 정보(`$CLAUDE_CONFIG_DIR/.credentials.json`, 없으면 `~/.claude/.credentials.json`)로 Claude Code의 `/usage`가 쓰는 사용량 API를 읽는다. 상태 표시줄이나 다른 플러그인에 기대지 않는다. macOS는 로그인 정보가 키체인에 있어 지원하지 않는다.
   - 창은 `five_hour`와 `seven_day`이고, 창마다 `elapsed_percent`(창이 지난 비율)도 낸다. 아직 열리지 않은 창(쓴 적이 없는 5시간 창 등)은 결과에 없다.
-  - 사용량이 들지 않는다. 자주 부르면 API가 막으므로(HTTP 429) 결과를 1분 동안 보관했다가 다시 쓴다(`source`가 `cache`). 조회가 실패하면 10분 안의 보관 결과를 쓰고 실패 이유를 `api_error`에 적는다. 그 밖에는 `source`가 `usage-api`다.
+  - 사용량이 들지 않는다. 잦은 조회로 인한 HTTP 429를 줄이려고 1분 안에 잰 결과를 다시 쓴다(`source`가 `cache`). 조회가 실패하면 10분 안의 결과까지 쓰고 실패 이유를 `api_error`에 적는다. 두 경우 모두 측정 뒤 어느 한 창이라도 초기화됐으면 보관 결과를 쓰지 않는다. 새로 쟀으면 `source`가 `usage-api`다.
 
 - **Antigravity**: `python -I <스킬 폴더>/scripts/agy_limit.py --json`
   - `agy -p /usage`의 글 보고(Quota 표)를 읽는다. 보고는 모델 그룹마다 `Weekly`·`Five Hour` 창의 남은 비율과 초기화 시각을 준다. 판정은 `Gemini Models` 그룹만 본다(Antigravity 작업자가 쓰는 모델). 다른 그룹은 `--group "<그룹 이름>"`으로 본다.
@@ -40,7 +40,7 @@ description: Codex·Claude·Antigravity 사용 한도를 실제 사용률(창별
 | `unknown` | 확인 실패 | 2 |
 
 `unknown`이면 추측하지 않는다. 원인을 함께 알린다.
-- Claude: 사용량 API가 실패했고 10분 안의 보관 결과도 없다. 스크립트가 낸 `error`를 보여 준다. 로그인 토큰이 없거나 만료됐으면(HTTP 401 포함) Claude Code를 한 번 실행해 로그인을 갱신하라고 안내한다. 스크립트는 토큰을 직접 갱신하지 않는다.
+- Claude: 사용량 API가 실패했고 다시 쓸 수 있는 보관 결과도 없다. 스크립트가 낸 `error`를 보여 준다. 로그인 토큰이 없거나 만료됐으면(HTTP 401 포함) Claude Code를 한 번 실행해 로그인을 갱신하라고 안내한다. 스크립트는 토큰을 직접 갱신하지 않는다.
 - Antigravity: `agy -p /usage`가 실패했거나 보고에서 그룹 줄을 찾지 못했다. 스크립트가 낸 `error`를 보여 준다. 로그인 오류면 `agy`를 한 번 대화형으로 실행해 로그인하라고 안내한다.
 - Codex: 사용량 API와 `codex exec`가 둘 다 실패했다(로그인 만료, 세션 기록에 `rate_limits` 없음 등). 스크립트가 낸 `api_error`와 `error` 끝부분을 보여 준다.
 

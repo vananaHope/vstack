@@ -32,10 +32,26 @@ WINDOWS = {'five_hour': 5 * 60, 'seven_day': 7 * 24 * 60}
 RELOGIN = 'Claude Code를 한 번 실행해 로그인을 갱신하세요'
 
 
-def read_cache():
+def reset_timestamp(value):
+    text = value.get('resets_at') if isinstance(value, dict) else None
+    if text:
+        return datetime.datetime.fromisoformat(text.replace('Z', '+00:00')).timestamp()
+    return None
+
+
+def read_cache(max_age):
     try:
         cached = json.loads(CACHE.read_text(encoding='utf-8'))
-        return cached['body'], time.time() - float(cached['fetched_at'])
+        body, fetched_at = cached['body'], float(cached['fetched_at'])
+        now = time.time()
+        age = now - fetched_at
+        if not isinstance(body, dict) or age > max_age:
+            return None, None
+        for name in WINDOWS:
+            reset = reset_timestamp(body.get(name))
+            if reset is not None and fetched_at < reset <= now:
+                return None, None
+        return body, age
     except (OSError, ValueError, KeyError, TypeError):
         return None, None
 
@@ -79,10 +95,9 @@ def window(name, value):
     if not isinstance(value, dict) or value.get('utilization') is None:
         return None
     minutes = WINDOWS[name]
-    resets_text = value.get('resets_at')
-    resets, elapsed = None, None
-    if resets_text:
-        resets = datetime.datetime.fromisoformat(resets_text.replace('Z', '+00:00')).timestamp()
+    resets = reset_timestamp(value)
+    elapsed = None
+    if resets is not None:
         # 창이 지난 비율. 사용률이 이보다 높으면 이 속도로는 초기화 전에 소진된다.
         elapsed = round(min(max(100 * (1 - (resets - time.time()) / (minutes * 60)), 0.0), 100.0), 1)
     return {
@@ -101,16 +116,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
-    body, age = read_cache()
+    body, age = read_cache(CACHE_SECONDS)
     source, api_error = 'cache', None
-    if body is None or age > CACHE_SECONDS:
+    if body is None:
         fresh, api_error = fetch_usage()
         if fresh is not None:
             body, age, source = fresh, 0.0, 'usage-api'
-        elif body is None or age > FALLBACK_SECONDS:
-            print(json.dumps({'status': 'unknown', 'error': api_error}, ensure_ascii=False) if args.json
-                  else f'확인 실패: {api_error}')
-            return 2
+        else:
+            body, age = read_cache(FALLBACK_SECONDS)
+    if body is None:
+        print(json.dumps({'status': 'unknown', 'error': api_error}, ensure_ascii=False) if args.json
+              else f'확인 실패: {api_error}')
+        return 2
     windows = [item for item in (window(name, body.get(name)) for name in WINDOWS) if item]
     highest = max((item['used_percent'] for item in windows), default=0.0)
     locked = any(item['locked'] for item in windows)
