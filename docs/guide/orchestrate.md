@@ -39,6 +39,6 @@
 - 구현자는 승인 증거를 만들기 전에 자기 변경이 더한 줄에 주석 정리 스킬을 늘 돌린다. Comment Sicko 서브에이전트가 주석을 지우고, 구현자가 지목된 코드를 고친다([before-review.md](../../skills/no-comments/before-review.md)). 지휘의 작업자가 띄울 수 있는 서브에이전트는 이것 하나다(계약 `@8`).
 - 교차 검토는 변경이 더한 주석과 검사 억제도 본다. 우회를 정당화하는 주석과 정확성·안전을 지키는 규칙을 끄는 억제는 그 주석이 변명하는 코드가 지적이 된다([review-check.md](../../skills/no-comments/review-check.md)). 주석을 전부 정리하는 일은 맡기기의 "주석 정리"다.
 - 앞부분 선행 병합과 지휘 안의 UI 다듬기는 하지 않는다([vstack.md](../../skills/orchestrate-issues/vstack.md) "첫 버전에서 하지 않는 것").
-- 한도는 지휘가 [check-limits](../../skills/check-limits/SKILL.md)로 재고, 한도가 넉넉하지 않은 에이전트는 건너뛴다. Antigravity는 `agy -p /usage`의 보고로 잰다.
+- 한도는 지휘가 [check-limits](../../skills/check-limits/SKILL.md)로 재고, 한도가 넉넉하지 않은 에이전트는 건너뛴다. Claude의 5시간 창이나 7일 창이 초기화된 뒤 다시 재지 못하면 한도는 `unknown`이다. Antigravity는 `agy -p /usage`의 보고로 잰다.
 - 배치 방식을 `여유 균형`으로 두면 주간 여유가 크게 남은 계열로 구현을 옮긴다([settings.md](settings.md) "배치 방식"). 기본은 `고정`이다.
 - 작업자 계열은 `codex`, `claude`, `antigravity`(Antigravity CLI로 Gemini 모델) 셋이다. 기본 배치에서 Antigravity는 구현 목록의 Claude 앞, 검토 목록의 Codex 뒤에 있고, `agy`가 없는 컴퓨터에서는 건너뛴다([tiers.md](../../skills/orchestrate-issues/tiers.md)).
