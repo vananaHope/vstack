@@ -57,7 +57,7 @@ disable-model-invocation: true
 | --- | --- | --- |
 | 코어 | 등급 구현 목록([tiers.md](tiers.md)) | 등급 검토 목록 |
 | UI(프로젝트 설정의 "UI 작업") | Claude | `UI` 검토 목록(기본 Codex) |
-| UI 다듬기([ui-polish.md](ui-polish.md)) | 관리자(vstack 첫 버전에서는 하지 않음) | `UI` 검토 목록(기본 Codex) |
+| UI 다듬기([ui-polish.md](ui-polish.md)) | 관리자(vstack 지휘에서는 하지 않음) | `UI` 검토 목록(기본 Codex) |
 
 - 구현한 쪽과 다른 계열이 검토하는 것이 교차 검토다. 검토 목록에서 구현자와 같은 계열은 건너뛴다. 다른 계열이 한도 때문에 하나도 없을 때만, 구현 맥락이 없는 새 작업자·2차 의견·PR 기록을 갖춘 같은 계열 검토를 허용한다([tiers.md](tiers.md) "검토자 고르기" 2, 계약 `<vstack>/skills/v-mode/contracts/evidence.md` "역할 자격").
 - 한 이슈에 코어와 UI가 섞여 있으면 UI 쪽을 Claude가 맡는다. 코어만 먼저 떼어 등급 목록으로 맡길 수 있으면 나눠도 된다.
