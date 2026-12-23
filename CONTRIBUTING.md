@@ -19,6 +19,8 @@ vstack 자체를 고치는 사람을 위한 문서다. vstack을 쓰는 방법�
 ```
 .claude-plugin/          Claude Code 플러그인·마켓플레이스 정의(버전의 정본. Codex도 이 마켓플레이스를 읽는다)
 plugin.json              Codex·Antigravity가 읽는 플러그인 매니페스트(check-manifests.mjs --write로 만든다)
+.github/workflows/check-all.yml
+                         PR과 main push마다 GitHub Actions(Windows)에서 check-all.mjs를 돌리는 워크플로
 skills/v-mode/
   SKILL.md               라우터(고정 규칙, 갈래 고르기, 후보 원칙)
   contracts/             관리자와 작업자가 지키는 계약(vstack-contract@9)
@@ -86,5 +88,7 @@ python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"  
 python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"     # Antigravity 한도 보고 읽기의 테스트
 node scripts/check-manifests.mjs                                                 # 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기
 ```
+
+`main`으로 여는 PR과 `main` push에서는 GitHub Actions([check-all.yml](.github/workflows/check-all.yml))가 `node scripts/check-all.mjs`를 `--source` 없이 돌린다.
 
 `check-links`가 잡는 것: 깨진 경로(`BROKEN`. `skills/`와 README, CONTRIBUTING, `AGENTS.md`, `docs/`), vstack 파일을 표준이 아닌 인라인 경로로 가리킴(`NONSTANDARD`), vstack에 없는 스킬 이름(`SKILL`. 사용자가 직접 실행하는 다른 플러그인 명령은 `upstream.json`의 `user_commands`에 적은 것만 허용), 특정 런타임의 스킬 도구 문장(`TOOL`), `upstream.json`에 없는 파일(`UNCOVERED`), 링크 뒤 따옴표로 쓴 절 이름이 그 파일에 없음(`SECTION`), 서로 맞아야 하는 표의 어긋남(`DRIFT`), 외부 의존성 import(`IMPORT`), `UPSTREAM.md`에 절이 없는 고쳐 쓴 사본(`UPSTREAM`), 변경 이력에 없는 지금 버전(`VERSION`), `--source`를 주면 원본이 가리키던 파일의 누락(`NOT CARRIED`). `--source`를 주지 않은 출처의 폐쇄성 검사는 건너뛰고 그 수를 알린다. 항목별 규칙은 스크립트의 머리 주석, 표기 규칙은 [UPSTREAM.md](UPSTREAM.md)와 [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기"에 있다.

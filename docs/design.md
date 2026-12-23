@@ -941,6 +941,7 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - [구현 명세 양식](../skills/orchestrate-issues/task-template.md)의 잠금 명령을 [desktop.md](../skills/orchestrate-issues/desktop.md)와 같은 고정 경로(`<홈 절대 경로>/.agent-orchestra/bin/desktop_lock.py`)로 맞췄다.
 - `bug-fix`는 조사 레시피를 `investigation`으로 가리키고, [레시피 형식](../skills/v-mode/recipes/FORMAT.md)은 레시피를 읽는 작업자에 Antigravity를 더했다.
 - 지금 할 일을 바꾸지 않는 옛 버전 설명, "지금처럼", 조건처럼 읽히는 "첫 버전", 끝난 "첫 시범" 문장을 뺐다. 규칙의 뜻과 범위는 그대로다.
+- [check-all.yml](../.github/workflows/check-all.yml)이 `main`으로 여는 PR과 `main` push마다 GitHub Actions의 Windows 러너에서 `node scripts/check-all.mjs`를 돌린다. 지금까지 PR의 검사 통과는 작업자와 관리자의 보고로만 알 수 있었다. 저장소 읽기 권한만 쓰고, 액션은 커밋 SHA로 고정한다. 출처 폴더가 없으므로 폐쇄성 검사는 건너뛴다. GitHub에서는 아직 돌려 보지 않았다.
 
 **바꾸지 않은 것.** 계약(`vstack-contract@9`)과 거기 남은 "첫 시범" 문장, 계약과 계약 판정 예시의 `bug-fix@12`(예시 값이다), 다른 문서가 이름으로 가리키는 "첫 버전에서 하지 않는 것" 제목.
 
@@ -1042,4 +1043,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 산문 정리 2단계(플러그인 1.2.1, 37절): `check-links.mjs`가 루트 문서와 `docs/`의 링크, `upstream.json` 덮임, 따옴표로 쓴 절 이름, 표 정합, import, `UPSTREAM.md` 절, 변경 이력의 버전을 본다. `--source` 없이는 폐쇄성 검사를 건너뛴다고 알린다. 묶음 검사 `scripts/check-all.mjs`를 더했다. 검사로 옮긴 글과 되풀이를 지우고, v-mode의 두 곳을 `vstack-section.md`와 `delegate-review-spec.md`로 옮겼다. 계약은 그대로다(`vstack-contract@9`).
 - 반복 실수 막기 명령(플러그인 1.3.0, 38절). `/vstack:correct`를 명시적으로 호출해 `correct@9`를 맡길 수 있다. 작업자 계약은 `vstack-contract@9`다.
 - Claude 한도 캐시(플러그인 1.3.1, 39절). 한도 창이 초기화되면 그 전에 잰 결과를 다시 쓰지 않는다.
-- 프롬프트 감사 수정(플러그인 1.3.2, 40절): 실창 잠금 명령의 경로를 고정 경로로 맞추고, 옛 버전에 기댄 문구를 뺐다. 레시피는 `bug-fix@13`, `perf@10`, `ui-polish@11`이다. 계약은 그대로다(`vstack-contract@9`).
+- 프롬프트 감사 수정과 PR 검사(플러그인 1.3.2, 40절): 실창 잠금 명령의 경로를 고정 경로로 맞추고, 옛 버전에 기댄 문구를 뺐다. 레시피는 `bug-fix@13`, `perf@10`, `ui-polish@11`이다. PR과 `main` push마다 GitHub Actions가 `check-all.mjs`를 돌리는 워크플로를 더했다. 계약은 그대로다(`vstack-contract@9`).
