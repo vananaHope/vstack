@@ -50,7 +50,7 @@ Antigravity도 [check-limits](../check-limits/SKILL.md)의 `agy_limit.py`로 재
 
 ## 관리자 계열의 한도
 
-관리자 자신도 관리자 계열(단일 설정은 설정값, 목록 설정은 그 건의 기록 도구, [manager-tools.md](../v-mode/manager-tools.md) "관리자 계열")의 한도를 쓴다. 관리자 계열이 `warning`이나 `exhausted`면 그 계열의 모드(대체 모드, Claude 절약 모드, 위 "Antigravity")와 함께 다음을 따른다. 0.31.0 전에는 관리자가 늘 Claude여서 이 내용이 Claude 절약 모드 안에 있었다.
+관리자 자신도 관리자 계열(단일 설정은 설정값, 목록 설정은 그 건의 기록 도구, [manager-tools.md](../v-mode/manager-tools.md) "관리자 계열")의 한도를 쓴다. 관리자 계열이 `warning`이나 `exhausted`면 그 계열의 모드(대체 모드, Claude 절약 모드, 위 "Antigravity")와 함께 다음을 따른다.
 
 - 관리자: 직접 diff를 읽는 확인(`light` 확인, 사소 수정 확인, UI 다듬기)을 하지 않는다. 그 확인도 다른 계열 검토에 맡긴다. 깨어나면 메시지 처리·판정·병합만 한다.
 - 검토: 검토 목록에서 `관리자`를 건너뛴다.

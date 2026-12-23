@@ -135,7 +135,7 @@ disable-model-invocation: true
 | 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate.md](delegate.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
 | 에이전트가 읽는 문서 줄이기("지침이 너무 길어", `/vstack:no-prose`) | [../no-prose/SKILL.md](../no-prose/SKILL.md) 머리말대로 나눈다. 되풀이되는 실수에서 시작하면 [`/vstack:correct`](../correct/SKILL.md)로 맡긴다 |
 | 원문 스킬(설계 스케치 `architect`, 가르치기 `teach`, 목표 되짚기 `in-your-own-words`, 요청문 다듬기 `sharpen`, 전문 용어 `reframe`, 글 고치기 `unslop`·`technical-writing`, `typescript-best-practices`, 사용자가 실행한 `/vstack:how`·`/vstack:why`) | 바로 갈래다. [pstack-skills.md](pstack-skills.md)를 읽고 그 스킬을 따른다. 제품 코드는 쓰지 않는다 |
-| 자율 실행 | 첫 버전에 없다. 그렇게 알린다. 진행 중인 지휘 작업과 맡기기의 이어 가기와 중단은 위 "0"이다 |
+| 자율 실행 | 없다. 그렇게 알린다. 진행 중인 지휘 작업과 맡기기의 이어 가기와 중단은 위 "0"이다 |
 
 ## 후보 원칙
 
