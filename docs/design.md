@@ -2,7 +2,7 @@
 
 상태(2026-11-26): 플러그인 0.30.1. 갈래는 바로 / 맡기기 / 지휘이고 관리자는 바로 갈래 말고는 제품 코드를 쓰지 않는다(14절). 지금 규칙의 정본은 스킬(`skills/`)과 결정 기록([adr/](adr/))이다. 이 문서의 1절, 14절, 15절, 16절이 지금 상태의 요약이고(지휘와 맡기기의 기준 브랜치·병합 위치는 23~26절, Antigravity 계열은 27절), 2~13절과 변경 이력은 만들어 온 과정의 기록이다(그때의 이름과 기본값이 남아 있다). 전체 검수는 [audit-2026-11-14.md](audit-2026-11-14.md).
 
-만들 때의 상태: 3판 + 0단계 완료(2026-11-08, 6차 Codex 검토 "0단계 완료, 1단계로 가도 됨"). 첫 시범·두 번째 시범 완료(2026-11-08, [pilot-1.md](pilot-1.md), [pilot-2.md](pilot-2.md)). 계약의 정본은 `skills/v-mode/contracts/`(지금 `vstack-contract@7`)이고, 이 문서의 3절은 요약이다. 둘이 다르면 contracts가 우선한다(차이는 변경 이력 "0단계"에 있다).
+만들 때의 상태: 3판 + 0단계 완료(2026-11-08, 6차 Codex 검토 "0단계 완료, 1단계로 가도 됨"). 첫 시범·두 번째 시범 완료(2026-11-08, [pilot-1.md](pilot-1.md), [pilot-2.md](pilot-2.md)). 계약의 정본은 `skills/v-mode/contracts/`(지금 `vstack-contract@9`)이고, 이 문서의 3절은 요약이다. 둘이 다르면 contracts가 우선한다(차이는 변경 이력 "0단계"에 있다).
 
 ## 목표
 
@@ -941,7 +941,7 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - [구현 명세 양식](../skills/orchestrate-issues/task-template.md)의 잠금 명령을 [desktop.md](../skills/orchestrate-issues/desktop.md)와 같은 고정 경로(`<홈 절대 경로>/.agent-orchestra/bin/desktop_lock.py`)로 맞췄다.
 - `bug-fix`는 조사 레시피를 `investigation`으로 가리키고, [레시피 형식](../skills/v-mode/recipes/FORMAT.md)은 레시피를 읽는 작업자에 Antigravity를 더했다.
 - 지금 할 일을 바꾸지 않는 옛 버전 설명, "지금처럼", 조건처럼 읽히는 "첫 버전", 끝난 "첫 시범" 문장을 뺐다. 규칙의 뜻과 범위는 그대로다.
-- [check-all.yml](../.github/workflows/check-all.yml)이 `main`으로 여는 PR과 `main` push마다 GitHub Actions의 Windows 러너에서 `node scripts/check-all.mjs`를 돌린다. 지금까지 PR의 검사 통과는 작업자와 관리자의 보고로만 알 수 있었다. 저장소 읽기 권한만 쓰고, 액션은 커밋 SHA로 고정한다. 출처 폴더가 없으므로 폐쇄성 검사는 건너뛴다. GitHub에서는 아직 돌려 보지 않았다.
+- [check-all.yml](../.github/workflows/check-all.yml)이 `main`으로 여는 PR과 `main` push마다 GitHub Actions의 Windows 러너에서 `node scripts/check-all.mjs`를 돌린다. 지금까지 PR의 검사 통과는 작업자와 관리자의 보고로만 알 수 있었다. 저장소 읽기 권한만 쓰고, 액션은 커밋 SHA로 고정한다. 출처 폴더가 없으므로 폐쇄성 검사는 건너뛴다. 2026-12-23에 GitHub에서 PR과 `main` push로 한 번씩 돌았고 모두 통과했다.
 
 **바꾸지 않은 것.** 계약(`vstack-contract@9`)과 거기 남은 "첫 시범" 문장, 계약과 계약 판정 예시의 `bug-fix@12`(예시 값이다), 다른 문서가 이름으로 가리키는 "첫 버전에서 하지 않는 것" 제목과 그 밖에 남은 "첫 버전" 문장.
 

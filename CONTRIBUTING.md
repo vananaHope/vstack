@@ -74,18 +74,18 @@ scripts/
   import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번, --skip-missing-sources로 준 출처만)
   collect-references.mjs 출처 참조 목록(reference-policy.md) 생성
   check-links.mjs        링크, 절 이름, 스킬 이름, upstream.json 덮임, 표 정합, import, UPSTREAM.md 절, 변경 이력 버전 검사
-  check-all.mjs          위 두 검사와 Python 단위 테스트를 차례로 돌리는 묶음 검사(--source는 check-links에 넘김)
+  check-all.mjs          check-manifests, check-links, Python 단위 테스트를 차례로 돌리는 묶음 검사(--source는 check-links에 넘김)
   check-manifests.mjs    세 도구의 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기(20,000바이트 이하. Antigravity는 24,000바이트까지만 읽는다), 에이전트 tools 목록 형식 검사(--write로 뿌리 plugin.json을 다시 씀)
 ```
 
 ## 검사
 
 ```
-node scripts/check-all.mjs [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]   # 아래 검사를 모두 돌림
+node scripts/check-all.mjs [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]   # collect-references를 뺀 아래 검사를 모두 돌림
 node scripts/check-links.mjs --stage <현재 단계> [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]
 node scripts/collect-references.mjs --source pstack=<cursor/plugins> --check
 python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"   # 이미지 비교 스크립트의 테스트
-python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"     # Antigravity 한도 보고 읽기의 테스트
+python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"     # 한도 측정 스크립트(Antigravity 보고 읽기, Claude 캐시)의 테스트
 node scripts/check-manifests.mjs                                                 # 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기
 ```
 
