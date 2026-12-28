@@ -57,8 +57,8 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
   `node scripts/collect-references.mjs --source pstack=<경로> --check`
 - Python 단위 테스트(관련 스크립트만 골라 실행 가능):
   - 이미지 비교 스크립트: `python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"`
-  - Antigravity 한도 보고 읽기: `python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"`
-- 전체 검사(위 검사 모두. `--source`는 `check-links.mjs`에 넘긴다):
+  - 한도 측정 스크립트(Antigravity 보고 읽기, Claude 캐시): `python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"`
+- 전체 검사(출처 참조 목록 검사를 뺀 위 검사 모두. `--source`는 `check-links.mjs`에 넘긴다):
   `node scripts/check-all.mjs`
 
 ## UI 작업
