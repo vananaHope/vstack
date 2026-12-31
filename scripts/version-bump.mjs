@@ -111,8 +111,6 @@ function buildWarningMessage(group, files, unchanged) {
   return `${group} changed (${files.join(', ')}): ${details}. Bump the version in ${targets} if behavior changed, or leave ${pronoun} if wording-only`;
 }
 
-// Compares the working tree against `git merge-base <baseRef> HEAD` and warns when contract,
-// recipe, or core procedure files changed without bumping their expected version numbers.
 export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
   const skip = (reason) => ({ skipped: true, reason, baseRef, mergeBase: null, warnings: [] });
 
@@ -191,7 +189,7 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
     const existingRecipes = [];
     for (const file of recipeFiles) {
       const baseText = readGitFile(root, mergeBase, file);
-      if (baseText === null) continue; // New recipe absent from merge-base.
+      if (baseText === null) continue;
       const currentText = readWorkingFile(root, file);
       let unchangedVersion = null;
       if (currentText !== null) {

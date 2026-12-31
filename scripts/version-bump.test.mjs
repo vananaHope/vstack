@@ -392,20 +392,17 @@ describe('checkVersionBump', () => {
   it('9. detects uncommitted edits (unstaged, staged, and untracked)', (t) => {
     const dir = makeRepo(t);
 
-    // Unstaged modification
     writeFiles(dir, { 'skills/v-mode/SKILL.md': '# v-mode\n\n미스테이지 수정\n' });
     let res = checkVersionBump(dir);
     assert.equal(res.warnings.length, 1);
     assert.equal(res.warnings[0].group, 'core');
     assert.deepEqual(res.warnings[0].files, ['skills/v-mode/SKILL.md']);
 
-    // Staged modification
     git(dir, ['add', 'skills/v-mode/SKILL.md']);
     res = checkVersionBump(dir);
     assert.equal(res.warnings.length, 1);
     assert.equal(res.warnings[0].group, 'core');
 
-    // Untracked new contract file
     writeFiles(dir, { 'skills/v-mode/contracts/new-rule.md': '# 새 계약\n' });
     res = checkVersionBump(dir);
     assert.equal(res.warnings.length, 2);
@@ -424,7 +421,6 @@ describe('checkVersionBump', () => {
     assert.deepEqual(recipeWarn.files, ['skills/v-mode/recipes/bug-fix.md']);
     assert.deepEqual(recipeWarn.unchanged.map((u) => u.file), ['.claude-plugin/plugin.json']);
 
-    // Once plugin version is bumped, the deleted existing recipe produces no warning.
     writeFiles(dir, {
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'vstack', version: '1.3.3' }, null, 2) + '\n',
     });
@@ -437,7 +433,6 @@ describe('checkVersionBump', () => {
     const dir = makeRepo(t);
     git(dir, ['checkout', '-b', 'feature']);
 
-    // Advance main and origin/main with a contract change.
     git(dir, ['checkout', 'main']);
     writeFiles(dir, {
       'skills/v-mode/contracts/evidence.md': '# 증거\n\nmain 쪽 변경\n',
@@ -446,7 +441,6 @@ describe('checkVersionBump', () => {
     commit(dir, 'advance main');
     git(dir, ['update-ref', 'refs/remotes/origin/main', 'HEAD']);
 
-    // Switch back to feature branch with only a docs edit.
     git(dir, ['checkout', 'feature']);
     writeFiles(dir, { 'docs/design.md': '# 설계\n\nfeature 문서 수정\n\n## 변경 이력\n\n- 1.3.2: 초기\n' });
     commit(dir, 'feature docs only');

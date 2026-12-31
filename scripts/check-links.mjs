@@ -573,7 +573,6 @@ else {
   }
 }
 
-// 11. Version bump warning: compare the working tree against git merge-base origin/main HEAD.
 const versionBump = checkVersionBump(root);
 const warnings = versionBump.warnings;
 
