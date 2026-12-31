@@ -104,11 +104,33 @@ function formatList(items) {
   return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
 }
 
-function buildWarningMessage(group, files, unchanged) {
-  const details = unchanged.map((u) => `${u.file} is still ${u.value}`).join(', ');
-  const targets = formatList([...new Set(unchanged.map((u) => u.file))]);
-  const pronoun = unchanged.length > 1 ? 'them' : 'it';
-  return `${group} changed (${files.join(', ')}): ${details}. Bump the version in ${targets} if behavior changed, or leave ${pronoun} if wording-only`;
+function unreadableWhere(baseVal, currentVal) {
+  if (baseVal === null && currentVal === null) return 'merge-base and working tree';
+  if (baseVal === null) return 'merge-base';
+  if (currentVal === null) return 'working tree';
+  return null;
+}
+
+function buildWarningMessage(group, files, unchanged, unreadable) {
+  const details = [
+    ...unreadable.map((u) => `could not read ${u.what} from ${u.file} (${u.where})`),
+    ...unchanged.map((u) => `${u.file} is still ${u.value}`),
+  ].join(', ');
+  const unreadableFiles = [...new Set(unreadable.map((u) => u.file))];
+  const unchangedFiles = [...new Set(unchanged.map((u) => u.file))];
+  const actions = [];
+  if (unreadableFiles.length) {
+    actions.push(`Check ${formatList(unreadableFiles)}`);
+  }
+  if (unchangedFiles.length) {
+    const targets = formatList(unchangedFiles);
+    const pronoun = unchangedFiles.length > 1 ? 'them' : 'it';
+    const verb = actions.length ? 'bump' : 'Bump';
+    actions.push(`${verb} the version in ${targets} if behavior changed, or leave ${pronoun} if wording-only`);
+  } else {
+    actions.push('bump the version if behavior changed');
+  }
+  return `${group} changed (${files.join(', ')}): ${details}. ${actions.join(' and ')}`;
 }
 
 export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
@@ -162,25 +184,35 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
 
   const basePlugin = parsePluginVersion(readGitFile(root, mergeBase, PLUGIN_JSON));
   const currentPlugin = parsePluginVersion(readWorkingFile(root, PLUGIN_JSON));
-  const pluginUnchanged = basePlugin !== null && currentPlugin !== null && basePlugin === currentPlugin;
+  const pluginWhere = unreadableWhere(basePlugin, currentPlugin);
+  const pluginUnreadable = pluginWhere
+    ? { file: PLUGIN_JSON, what: 'plugin version', where: pluginWhere }
+    : null;
+  const pluginUnchanged = pluginUnreadable === null && basePlugin === currentPlugin;
 
   if (contractFiles.length) {
     const baseContract = parseContractVersion(readGitFile(root, mergeBase, CONTRACT_README));
     const currentContract = parseContractVersion(readWorkingFile(root, CONTRACT_README));
-    const contractUnchanged = baseContract !== null && currentContract !== null && baseContract === currentContract;
+    const contractWhere = unreadableWhere(baseContract, currentContract);
     const unchanged = [];
-    if (contractUnchanged) {
-      unchanged.push({ file: CONTRACT_README, label: 'contract version', value: currentContract });
+    const unreadable = [];
+    if (contractWhere) {
+      unreadable.push({ file: CONTRACT_README, what: 'contract version', where: contractWhere });
+    } else if (baseContract === currentContract) {
+      unchanged.push({ file: CONTRACT_README, value: currentContract });
     }
-    if (pluginUnchanged) {
-      unchanged.push({ file: PLUGIN_JSON, label: 'plugin version', value: currentPlugin });
+    if (pluginUnreadable) {
+      unreadable.push(pluginUnreadable);
+    } else if (pluginUnchanged) {
+      unchanged.push({ file: PLUGIN_JSON, value: currentPlugin });
     }
-    if (unchanged.length) {
+    if (unchanged.length || unreadable.length) {
       warnings.push({
         group: 'contract',
         files: contractFiles,
         unchanged,
-        message: buildWarningMessage('contract', contractFiles, unchanged),
+        unreadable,
+        message: buildWarningMessage('contract', contractFiles, unchanged, unreadable),
       });
     }
   }
@@ -192,47 +224,59 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
       if (baseText === null) continue;
       const currentText = readWorkingFile(root, file);
       let unchangedVersion = null;
+      let unreadableVersion = null;
       if (currentText !== null) {
         const baseVer = parseRecipeVersion(baseText);
         const currentVer = parseRecipeVersion(currentText);
-        if (baseVer !== null && currentVer !== null && baseVer === currentVer) {
+        const verWhere = unreadableWhere(baseVer, currentVer);
+        if (verWhere) {
+          unreadableVersion = { file, what: 'recipe version', where: verWhere };
+        } else if (baseVer === currentVer) {
           unchangedVersion = currentVer;
         }
       }
-      existingRecipes.push({ file, unchangedVersion });
+      existingRecipes.push({ file, unchangedVersion, unreadableVersion });
     }
 
     if (existingRecipes.length) {
       const unchangedSelf = existingRecipes.filter((r) => r.unchangedVersion !== null);
+      const unreadableSelf = existingRecipes.filter((r) => r.unreadableVersion !== null);
       const unchanged = unchangedSelf.map((r) => ({
         file: r.file,
-        label: 'recipe version',
         value: `version: ${r.unchangedVersion}`,
       }));
-      if (pluginUnchanged) {
-        unchanged.push({ file: PLUGIN_JSON, label: 'plugin version', value: currentPlugin });
+      const unreadable = unreadableSelf.map((r) => r.unreadableVersion);
+      if (pluginUnreadable) {
+        unreadable.push(pluginUnreadable);
+      } else if (pluginUnchanged) {
+        unchanged.push({ file: PLUGIN_JSON, value: currentPlugin });
       }
-      if (unchanged.length) {
-        const affectedFiles = pluginUnchanged
+      if (unchanged.length || unreadable.length) {
+        const affectedFiles = (pluginUnchanged || pluginUnreadable)
           ? existingRecipes.map((r) => r.file)
-          : unchangedSelf.map((r) => r.file);
+          : existingRecipes
+            .filter((r) => r.unchangedVersion !== null || r.unreadableVersion !== null)
+            .map((r) => r.file);
         warnings.push({
           group: 'recipe',
           files: affectedFiles,
           unchanged,
-          message: buildWarningMessage('recipe', affectedFiles, unchanged),
+          unreadable,
+          message: buildWarningMessage('recipe', affectedFiles, unchanged, unreadable),
         });
       }
     }
   }
 
-  if (coreFiles.length && pluginUnchanged) {
-    const unchanged = [{ file: PLUGIN_JSON, label: 'plugin version', value: currentPlugin }];
+  if (coreFiles.length && (pluginUnchanged || pluginUnreadable)) {
+    const unchanged = pluginUnchanged ? [{ file: PLUGIN_JSON, value: currentPlugin }] : [];
+    const unreadable = pluginUnreadable ? [pluginUnreadable] : [];
     warnings.push({
       group: 'core',
       files: coreFiles,
       unchanged,
-      message: buildWarningMessage('core', coreFiles, unchanged),
+      unreadable,
+      message: buildWarningMessage('core', coreFiles, unchanged, unreadable),
     });
   }
 

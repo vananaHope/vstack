@@ -512,4 +512,71 @@ describe('checkVersionBump', () => {
     assert.match(run.stdout, /^version-bump skipped \(not a git repository\)/m);
     assert.match(run.stdout, /checked \d+ paths: 0 failures, 0 warnings,/);
   });
+
+  it('15. warns when contract version line cannot be parsed after a contract change', (t) => {
+    const dir = makeRepo(t);
+    writeFiles(dir, {
+      'skills/v-mode/contracts/evidence.md': '# 증거\n\n바뀐 규칙\n',
+      'skills/v-mode/contracts/README.md': '# vstack 계약\n\n**버전**: 계약 번호 문장이 바뀜.\n',
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'vstack', version: '1.3.3' }, null, 2) + '\n',
+    });
+
+    const res = checkVersionBump(dir);
+    assert.equal(res.skipped, false);
+    assert.equal(res.warnings.length, 1);
+    const [w] = res.warnings;
+    assert.equal(w.group, 'contract');
+    assert.deepEqual(w.unchanged, []);
+    assert.deepEqual(w.unreadable, [{
+      file: 'skills/v-mode/contracts/README.md',
+      what: 'contract version',
+      where: 'working tree',
+    }]);
+    assert.match(w.message, /could not read contract version from skills\/v-mode\/contracts\/README\.md/);
+  });
+
+  it('16. warns when an existing recipe drops its version line, but not for a new recipe without one', (t) => {
+    const dir = makeRepo(t);
+    writeFiles(dir, {
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'vstack', version: '1.3.3' }, null, 2) + '\n',
+      'skills/v-mode/recipes/bug-fix.md': '# 버그 수정\n\n## 언제\n버전 줄이 사라졌다.\n',
+      'skills/v-mode/recipes/new-no-version.md': '# 새 레시피\n\n버전 줄이 없는 새 파일.\n',
+    });
+
+    const res = checkVersionBump(dir);
+    assert.equal(res.skipped, false);
+    assert.equal(res.warnings.length, 1);
+    const [w] = res.warnings;
+    assert.equal(w.group, 'recipe');
+    assert.deepEqual(w.files, ['skills/v-mode/recipes/bug-fix.md']);
+    assert.deepEqual(w.unchanged, []);
+    assert.deepEqual(w.unreadable, [{
+      file: 'skills/v-mode/recipes/bug-fix.md',
+      what: 'recipe version',
+      where: 'working tree',
+    }]);
+    assert.match(w.message, /could not read recipe version from skills\/v-mode\/recipes\/bug-fix\.md/);
+    assert.doesNotMatch(w.message, /new-no-version\.md/);
+  });
+
+  it('17. warns when plugin.json version cannot be read after a core change', (t) => {
+    const dir = makeRepo(t);
+    writeFiles(dir, {
+      'skills/v-mode/SKILL.md': '# v-mode\n\n바뀐 절차\n',
+      '.claude-plugin/plugin.json': '{ invalid json\n',
+    });
+
+    const res = checkVersionBump(dir);
+    assert.equal(res.skipped, false);
+    assert.equal(res.warnings.length, 1);
+    const [w] = res.warnings;
+    assert.equal(w.group, 'core');
+    assert.deepEqual(w.unchanged, []);
+    assert.deepEqual(w.unreadable, [{
+      file: '.claude-plugin/plugin.json',
+      what: 'plugin version',
+      where: 'working tree',
+    }]);
+    assert.match(w.message, /could not read plugin version from \.claude-plugin\/plugin\.json/);
+  });
 });
