@@ -73,8 +73,10 @@ licenses/                출처별 라이선스 원문
 scripts/
   import.mjs             upstream.json대로 가져오기(verbatim 덮어쓰기, adapted 처음 한 번, --skip-missing-sources로 준 출처만)
   collect-references.mjs 출처 참조 목록(reference-policy.md) 생성
-  check-links.mjs        링크, 절 이름, 스킬 이름, upstream.json 덮임, 표 정합, import, UPSTREAM.md 절, 변경 이력 버전 검사
-  check-all.mjs          check-manifests, check-links, Python 단위 테스트를 차례로 돌리는 묶음 검사(--source는 check-links에 넘김)
+  check-links.mjs        링크, 절 이름, 스킬 이름, upstream.json 덮임, 표 정합, import, UPSTREAM.md 절, 변경 이력 버전, 계약·레시피·핵심 절차 버전 누락 경고 검사
+  version-bump.mjs       origin/main과의 공통 조상 기준 변경에서 계약·레시피·핵심 절차의 버전 누락을 경고로 판정(check-links.mjs가 불러 씀)
+  version-bump.test.mjs  version-bump.mjs와 check-links.mjs 경고 동작의 Node 단위 테스트(node:test)
+  check-all.mjs          check-manifests, check-links, Node·Python 단위 테스트를 차례로 돌리는 묶음 검사(--source는 check-links에 넘김)
   check-manifests.mjs    세 도구의 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기(20,000바이트 이하. Antigravity는 24,000바이트까지만 읽는다), 에이전트 tools 목록 형식 검사(--write로 뿌리 plugin.json을 다시 씀)
 ```
 
@@ -84,6 +86,7 @@ scripts/
 node scripts/check-all.mjs [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]   # collect-references를 뺀 아래 검사를 모두 돌림
 node scripts/check-links.mjs --stage <현재 단계> [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]
 node scripts/collect-references.mjs --source pstack=<cursor/plugins> --check
+node --test scripts/version-bump.test.mjs                                        # 계약·레시피·핵심 절차 버전 누락 경고 테스트
 python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"   # 이미지 비교 스크립트의 테스트
 python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"     # 한도 측정 스크립트(Antigravity 보고 읽기, Claude 캐시)의 테스트
 node scripts/check-manifests.mjs                                                 # 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기
@@ -91,4 +94,4 @@ node scripts/check-manifests.mjs                                                
 
 `main`으로 여는 PR과 `main` push에서는 GitHub Actions([check-all.yml](.github/workflows/check-all.yml))가 `node scripts/check-all.mjs`를 `--source` 없이 돌린다.
 
-`check-links`가 잡는 것: 깨진 경로(`BROKEN`. `skills/`와 README, CONTRIBUTING, `AGENTS.md`, `docs/`), vstack 파일을 표준이 아닌 인라인 경로로 가리킴(`NONSTANDARD`), vstack에 없는 스킬 이름(`SKILL`. 사용자가 직접 실행하는 다른 플러그인 명령은 `upstream.json`의 `user_commands`에 적은 것만 허용), 특정 런타임의 스킬 도구 문장(`TOOL`), `upstream.json`에 없는 파일(`UNCOVERED`), 링크 뒤 따옴표로 쓴 절 이름이 그 파일에 없음(`SECTION`), 서로 맞아야 하는 표의 어긋남(`DRIFT`), 외부 의존성 import(`IMPORT`), `UPSTREAM.md`에 절이 없는 고쳐 쓴 사본(`UPSTREAM`), 변경 이력에 없는 지금 버전(`VERSION`), `--source`를 주면 원본이 가리키던 파일의 누락(`NOT CARRIED`). `--source`를 주지 않은 출처의 폐쇄성 검사는 건너뛰고 그 수를 알린다. 항목별 규칙은 스크립트의 머리 주석, 표기 규칙은 [UPSTREAM.md](UPSTREAM.md)와 [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기"에 있다.
+`check-links`가 잡는 것: 깨진 경로(`BROKEN`. `skills/`와 README, CONTRIBUTING, `AGENTS.md`, `docs/`), vstack 파일을 표준이 아닌 인라인 경로로 가리킴(`NONSTANDARD`), vstack에 없는 스킬 이름(`SKILL`. 사용자가 직접 실행하는 다른 플러그인 명령은 `upstream.json`의 `user_commands`에 적은 것만 허용), 특정 런타임의 스킬 도구 문장(`TOOL`), `upstream.json`에 없는 파일(`UNCOVERED`), 링크 뒤 따옴표로 쓴 절 이름이 그 파일에 없음(`SECTION`), 서로 맞아야 하는 표의 어긋남(`DRIFT`), 외부 의존성 import(`IMPORT`), `UPSTREAM.md`에 절이 없는 고쳐 쓴 사본(`UPSTREAM`), 변경 이력에 없는 지금 버전(`VERSION`), 기준 브랜치(`origin/main`)와 견줘 계약·레시피·핵심 절차를 바꾸고도 번호를 올리지 않은 변경(`VERSION-BUMP`. 경고만 내고 종료 코드는 바꾸지 않으며 GitHub Actions에서는 `::warning::` 주석으로도 낸다. `git`이나 `origin/main`이 없으면 건너뛴다), `--source`를 주면 원본이 가리키던 파일의 누락(`NOT CARRIED`). `--source`를 주지 않은 출처의 폐쇄성 검사는 건너뛰고 그 수를 알린다. 항목별 규칙은 스크립트의 머리 주석, 표기 규칙은 [UPSTREAM.md](UPSTREAM.md)와 [FORMAT.md](skills/v-mode/recipes/FORMAT.md) "실행 경로 표기"에 있다.
