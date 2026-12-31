@@ -133,44 +133,11 @@ function buildWarningMessage(group, files, unchanged, unreadable) {
   return `${group} changed (${files.join(', ')}): ${details}. ${actions.join(' and ')}`;
 }
 
-export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
-  const skip = (reason) => ({ skipped: true, reason, baseRef, mergeBase: null, warnings: [] });
-
-  if (!existsSync(root)) return skip('not a git repository');
-
-  const top = runGit(root, ['rev-parse', '--show-toplevel']);
-  if (top.error) return skip('git is not available');
-  if (top.status !== 0 || !top.stdout.trim() || !samePath(top.stdout.trim(), root)) {
-    return skip('not a git repository');
-  }
-
-  const baseCheck = runGit(root, ['rev-parse', '--verify', '--quiet', `${baseRef}^{commit}`]);
-  if (baseCheck.error) return skip('git is not available');
-  if (baseCheck.status !== 0 || !baseCheck.stdout.trim()) {
-    return skip(`${baseRef} not found`);
-  }
-
-  const mb = runGit(root, ['merge-base', baseRef, 'HEAD']);
-  if (mb.error) return skip('git is not available');
-  if (mb.status !== 0 || !mb.stdout.trim()) {
-    return skip(`no merge-base with ${baseRef}`);
-  }
-  const mergeBase = mb.stdout.trim();
-
-  const diff = runGit(root, ['diff', '--name-only', '--no-renames', '-z', mergeBase]);
-  if (diff.error || diff.status !== 0) return skip(`could not diff against ${baseRef}`);
-  const untracked = runGit(root, ['ls-files', '--others', '--exclude-standard', '-z']);
-  if (untracked.error || untracked.status !== 0) return skip('could not list untracked files');
-
-  const changed = [...new Set([
-    ...diff.stdout.split('\0').filter(Boolean),
-    ...untracked.stdout.split('\0').filter(Boolean),
-  ])].sort();
-
+export function evaluateVersionBump({ changedFiles, readBase, readCurrent }) {
   const contractFiles = [];
   const recipeFiles = [];
   const coreFiles = [];
-  for (const file of changed) {
+  for (const file of [...new Set(changedFiles)].sort()) {
     const group = classifyPath(file);
     if (group === 'contract') contractFiles.push(file);
     else if (group === 'recipe') recipeFiles.push(file);
@@ -179,11 +146,11 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
 
   const warnings = [];
   if (!contractFiles.length && !recipeFiles.length && !coreFiles.length) {
-    return { skipped: false, reason: null, baseRef, mergeBase, warnings };
+    return warnings;
   }
 
-  const basePlugin = parsePluginVersion(readGitFile(root, mergeBase, PLUGIN_JSON));
-  const currentPlugin = parsePluginVersion(readWorkingFile(root, PLUGIN_JSON));
+  const basePlugin = parsePluginVersion(readBase(PLUGIN_JSON));
+  const currentPlugin = parsePluginVersion(readCurrent(PLUGIN_JSON));
   const pluginWhere = unreadableWhere(basePlugin, currentPlugin);
   const pluginUnreadable = pluginWhere
     ? { file: PLUGIN_JSON, what: 'plugin version', where: pluginWhere }
@@ -191,8 +158,8 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
   const pluginUnchanged = pluginUnreadable === null && basePlugin === currentPlugin;
 
   if (contractFiles.length) {
-    const baseContract = parseContractVersion(readGitFile(root, mergeBase, CONTRACT_README));
-    const currentContract = parseContractVersion(readWorkingFile(root, CONTRACT_README));
+    const baseContract = parseContractVersion(readBase(CONTRACT_README));
+    const currentContract = parseContractVersion(readCurrent(CONTRACT_README));
     const contractWhere = unreadableWhere(baseContract, currentContract);
     const unchanged = [];
     const unreadable = [];
@@ -218,14 +185,13 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
   }
 
   if (recipeFiles.length) {
-    const existingRecipes = [];
+    const checkedRecipes = [];
     for (const file of recipeFiles) {
-      const baseText = readGitFile(root, mergeBase, file);
-      if (baseText === null) continue;
-      const currentText = readWorkingFile(root, file);
+      const baseText = readBase(file);
+      const currentText = readCurrent(file);
       let unchangedVersion = null;
       let unreadableVersion = null;
-      if (currentText !== null) {
+      if (baseText !== null && currentText !== null) {
         const baseVer = parseRecipeVersion(baseText);
         const currentVer = parseRecipeVersion(currentText);
         const verWhere = unreadableWhere(baseVer, currentVer);
@@ -235,36 +201,34 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
           unchangedVersion = currentVer;
         }
       }
-      existingRecipes.push({ file, unchangedVersion, unreadableVersion });
+      checkedRecipes.push({ file, unchangedVersion, unreadableVersion });
     }
 
-    if (existingRecipes.length) {
-      const unchangedSelf = existingRecipes.filter((r) => r.unchangedVersion !== null);
-      const unreadableSelf = existingRecipes.filter((r) => r.unreadableVersion !== null);
-      const unchanged = unchangedSelf.map((r) => ({
-        file: r.file,
-        value: `version: ${r.unchangedVersion}`,
-      }));
-      const unreadable = unreadableSelf.map((r) => r.unreadableVersion);
-      if (pluginUnreadable) {
-        unreadable.push(pluginUnreadable);
-      } else if (pluginUnchanged) {
-        unchanged.push({ file: PLUGIN_JSON, value: currentPlugin });
-      }
-      if (unchanged.length || unreadable.length) {
-        const affectedFiles = (pluginUnchanged || pluginUnreadable)
-          ? existingRecipes.map((r) => r.file)
-          : existingRecipes
-            .filter((r) => r.unchangedVersion !== null || r.unreadableVersion !== null)
-            .map((r) => r.file);
-        warnings.push({
-          group: 'recipe',
-          files: affectedFiles,
-          unchanged,
-          unreadable,
-          message: buildWarningMessage('recipe', affectedFiles, unchanged, unreadable),
-        });
-      }
+    const unchangedSelf = checkedRecipes.filter((r) => r.unchangedVersion !== null);
+    const unreadableSelf = checkedRecipes.filter((r) => r.unreadableVersion !== null);
+    const unchanged = unchangedSelf.map((r) => ({
+      file: r.file,
+      value: `version: ${r.unchangedVersion}`,
+    }));
+    const unreadable = unreadableSelf.map((r) => r.unreadableVersion);
+    if (pluginUnreadable) {
+      unreadable.push(pluginUnreadable);
+    } else if (pluginUnchanged) {
+      unchanged.push({ file: PLUGIN_JSON, value: currentPlugin });
+    }
+    if (unchanged.length || unreadable.length) {
+      const affectedFiles = (pluginUnchanged || pluginUnreadable)
+        ? checkedRecipes.map((r) => r.file)
+        : checkedRecipes
+          .filter((r) => r.unchangedVersion !== null || r.unreadableVersion !== null)
+          .map((r) => r.file);
+      warnings.push({
+        group: 'recipe',
+        files: affectedFiles,
+        unchanged,
+        unreadable,
+        message: buildWarningMessage('recipe', affectedFiles, unchanged, unreadable),
+      });
     }
   }
 
@@ -279,6 +243,59 @@ export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
       message: buildWarningMessage('core', coreFiles, unchanged, unreadable),
     });
   }
+
+  return warnings;
+}
+
+export function checkVersionBump(root, { baseRef = 'origin/main' } = {}) {
+  const skip = (reason) => ({ skipped: true, reason, baseRef, mergeBase: null, warnings: [] });
+
+  if (!existsSync(root)) return skip('not a git repository');
+
+  const top = runGit(root, ['rev-parse', '--show-toplevel']);
+  if (top.error) return skip('git is not available');
+  if (top.status !== 0) {
+    const firstLine = (top.stderr || top.stdout || '')
+      .split(/\r?\n/)
+      .find((line) => line.trim())
+      ?.trim();
+    if (!firstLine || /not a git repository/i.test(firstLine)) {
+      return skip('not a git repository');
+    }
+    return skip(firstLine);
+  }
+  if (!top.stdout.trim() || !samePath(top.stdout.trim(), root)) {
+    return skip('not a git repository');
+  }
+
+  const baseCheck = runGit(root, ['rev-parse', '--verify', '--quiet', `${baseRef}^{commit}`]);
+  if (baseCheck.error) return skip('git is not available');
+  if (baseCheck.status !== 0 || !baseCheck.stdout.trim()) {
+    return skip(`${baseRef} not found`);
+  }
+
+  const mb = runGit(root, ['merge-base', baseRef, 'HEAD']);
+  if (mb.error) return skip('git is not available');
+  if (mb.status !== 0 || !mb.stdout.trim()) {
+    return skip(`no merge-base with ${baseRef}`);
+  }
+  const mergeBase = mb.stdout.trim();
+
+  const diff = runGit(root, ['diff', '--name-only', '--no-renames', '-z', mergeBase]);
+  if (diff.error || diff.status !== 0) return skip(`could not diff against ${baseRef}`);
+  const untracked = runGit(root, ['ls-files', '--others', '--exclude-standard', '-z']);
+  if (untracked.error || untracked.status !== 0) return skip('could not list untracked files');
+
+  const changedFiles = [
+    ...diff.stdout.split('\0').filter(Boolean),
+    ...untracked.stdout.split('\0').filter(Boolean),
+  ];
+
+  const warnings = evaluateVersionBump({
+    changedFiles,
+    readBase: (repoPath) => readGitFile(root, mergeBase, repoPath),
+    readCurrent: (repoPath) => readWorkingFile(root, repoPath),
+  });
 
   return { skipped: false, reason: null, baseRef, mergeBase, warnings };
 }

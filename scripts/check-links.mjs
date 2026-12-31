@@ -34,11 +34,12 @@
 //    under UPSTREAM.md "고친 내용".
 // 10. VERSION: an entry of the docs/design.md "변경 이력" section names the exact version in
 //    .claude-plugin/plugin.json.
-// 11. VERSION-BUMP (warning only): compares the working tree against `git merge-base origin/main HEAD`
+// 11. WARN (version bump, warning only): compares the working tree against `git merge-base origin/main HEAD`
 //    (scripts/version-bump.mjs) and warns when contract, recipe, or core procedure files changed
-//    without bumping their expected version numbers (contract version, recipe `version:`, and/or
-//    .claude-plugin/plugin.json `version`). Emits `::warning::` annotations when GITHUB_ACTIONS=true,
-//    and prints a skip notice when git or origin/main is unavailable. Never fails the exit code.
+//    without bumping their expected version numbers (contract version, existing recipe `version:`,
+//    and/or .claude-plugin/plugin.json `version`) or when a required version number cannot be read.
+//    Emits `::warning::` annotations when GITHUB_ACTIONS=true, and prints a skip notice when git
+//    or origin/main is unavailable. Never fails the exit code.
 //
 // Skipped: URLs, #anchors, paths that still hold a <placeholder>.
 // Usage: node scripts/check-links.mjs [--root <dir>] [--stage <n>] [--source <name>=<dir> ...]
