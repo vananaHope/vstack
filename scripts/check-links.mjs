@@ -34,6 +34,12 @@
 //    under UPSTREAM.md "고친 내용".
 // 10. VERSION: an entry of the docs/design.md "변경 이력" section names the exact version in
 //    .claude-plugin/plugin.json.
+// 11. WARN (version bump, warning only): compares the working tree against `git merge-base origin/main HEAD`
+//    (scripts/version-bump.mjs) and warns when contract, recipe, or core procedure files changed
+//    without bumping their expected version numbers (contract version, existing recipe `version:`,
+//    and/or .claude-plugin/plugin.json `version`) or when a required version number cannot be read.
+//    Emits `::warning::` annotations when GITHUB_ACTIONS=true, and prints a skip notice when git
+//    or origin/main is unavailable. Never fails the exit code.
 //
 // Skipped: URLs, #anchors, paths that still hold a <placeholder>.
 // Usage: node scripts/check-links.mjs [--root <dir>] [--stage <n>] [--source <name>=<dir> ...]
@@ -45,6 +51,7 @@ import {
   loadUpstream, walkMarkdown, walkFiles, rel, importFor, plannedTargets, plannedSkillNames,
   pathRefs, skillRefs, isUrlOrAnchor,
 } from './lib.mjs';
+import { checkVersionBump } from './version-bump.mjs';
 
 const args = process.argv.slice(2);
 let root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -567,12 +574,25 @@ else {
   }
 }
 
+const versionBump = checkVersionBump(root);
+const warnings = versionBump.warnings;
+
 for (const p of later) console.log(`planned      ${p.at} -> ${p.target} (stage ${p.stage})`);
 if (pythonFallback) console.log('python       no sys.stdlib_module_names (Python < 3.10): standard modules judged by their install path');
 const skippedSources = [...new Set(skipped.map((s) => s.source))];
 if (skipped.length) {
   console.log(`closure      skipped ${skipped.length} adapted/extracted entries: pass ${skippedSources.map((s) => `--source ${s}=<dir>`).join(' ')} to check them`);
 }
+if (versionBump.skipped) {
+  console.log(`version-bump skipped (${versionBump.reason})`);
+}
+const escapeGha = (s) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+for (const w of warnings) {
+  console.log(`WARN         ${w.message}`);
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.log(`::warning::${escapeGha(w.message)}`);
+  }
+}
 for (const f of failures) console.error(`${f.kind.padEnd(12)} ${f.at} ${f.detail}`);
-console.log(`checked ${checked} paths: ${failures.length} failures, ${later.length} planned for a later stage, ${skipped.length} closure checks skipped.`);
+console.log(`checked ${checked} paths: ${failures.length} failures, ${warnings.length} warnings, ${later.length} planned for a later stage, ${skipped.length} closure checks skipped.`);
 process.exit(failures.length ? 1 : 0);

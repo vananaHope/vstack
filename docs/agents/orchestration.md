@@ -55,6 +55,8 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
   출처 폴더가 있으면 `--source pstack=<경로> --source mattpocock-skills=<경로>`를 붙여 폐쇄성까지 검사한다.
 - 출처 참조 목록 검사(출처 폴더가 있을 때):
   `node scripts/collect-references.mjs --source pstack=<경로> --check`
+- Node 단위 테스트(계약·레시피·핵심 절차 버전 누락 경고):
+  `node --test scripts/version-bump.test.mjs`
 - Python 단위 테스트(관련 스크립트만 골라 실행 가능):
   - 이미지 비교 스크립트: `python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"`
   - 한도 측정 스크립트(Antigravity 보고 읽기, Claude 캐시): `python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"`
