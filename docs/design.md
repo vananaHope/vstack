@@ -947,6 +947,20 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **버전.** 1.3.2. 관리자가 명세에 적는 잠금 명령이 바뀐다. 레시피는 `bug-fix@13`, `perf@10`, `ui-polish@11`이고 절차는 그대로다.
 
+## 41. 계약·버전 누락 경고, 검토 시드 테스트, delegate.md 산문 정리(2026-12-31)
+
+**까닭.** 지금까지 [check-links.mjs](../scripts/check-links.mjs)의 `VERSION` 검사는 현재 플러그인 버전이 변경 이력에 있는지만 보아, 계약·레시피·핵심 절차를 바꾸고도 번호를 올리지 않은 변경을 놓쳤다. 검토자가 무작위·전수·변이 비교로 결함을 찾거나 반증했을 때 그 비교 방법과 시드를 작은 영구 테스트로 남기는 규칙도 [맡기기 검토 명세 양식](../skills/v-mode/delegate-review-spec.md)에 없었다. [delegate.md](../skills/v-mode/delegate.md)는 80,265바이트(373줄)로 맡기기마다 관리자가 전부 읽는 문서 가운데 가장 큰 토큰 비용이었다.
+
+**바꾼 것.**
+
+- [version-bump.mjs](../scripts/version-bump.mjs)와 [version-bump.test.mjs](../scripts/version-bump.test.mjs)를 더하고 [check-links.mjs](../scripts/check-links.mjs)가 부르게 했다. `git merge-base origin/main HEAD`와 작업 트리의 차이(커밋·스테이지·미스테이지·미추적·삭제)를 견줘 계약·레시피·핵심 절차 변경에 짝이 되는 번호(계약 번호, 레시피 `version:`, 플러그인 버전)가 기준과 같으면 묶음당 한 줄로 경고하고 요약 줄에 경고 수를 더한다. GitHub Actions에서는 `::warning::` 주석으로도 낸다. `git`이나 `origin/main`, 공통 조상이 없으면 건너뛴 까닭을 한 줄로 알린다. 계약 파일 변경도 실패가 아니라 **경고뿐**이며 종료 코드를 바꾸지 않는다. 문구 수정까지 막으면 안 되고, 계약 파일만 고치고 번호를 그대로 둔 정당한 이력이 실제로 있다(`e78b181`, `24f3503`의 `priority.md`). [check-all.mjs](../scripts/check-all.mjs)에 Node 단위 테스트 단계를 더하고, [check-all.yml](../.github/workflows/check-all.yml) checkout에 `fetch-depth: 0`을 더했다.
+- [맡기기 검토 명세 양식](../skills/v-mode/delegate-review-spec.md) "검토 항목" 3(테스트)에 무작위·전수·변이 비교 반증 시 비교 방법과 시드를 적고 구현자가 시드 고정 영구 테스트로 남기게 하는 규칙을 한 줄 더했고, [맡기기 안내](guide/delegate.md)에 한 문장으로 옮겼다.
+- [delegate.md](../skills/v-mode/delegate.md)의 되풀이를 정본 한 곳으로 모으고 긴 문장과 이력 말을 줄였다(80,265바이트·373줄 → 70,173바이트·358줄). 제목, 단계 번호, 표, 링크, 가드레일과 상태 전이는 그대로다.
+
+**바꾸지 않은 것.** 계약(`vstack-contract@9`)과 레시피 파일, 지휘 검토 명세([review-template.md](../skills/orchestrate-issues/review-template.md)), 다른 실행 문서의 산문 정리, 소거 평가(3단계).
+
+**버전.** 1.3.3. 검토 명세 양식에 규칙이 늘고 검사 출력이 바뀐다. 계약 번호와 레시피 버전은 그대로다.
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -1044,3 +1058,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - 반복 실수 막기 명령(플러그인 1.3.0, 38절). `/vstack:correct`를 명시적으로 호출해 `correct@9`를 맡길 수 있다. 작업자 계약은 `vstack-contract@9`다.
 - Claude 한도 캐시(플러그인 1.3.1, 39절). 한도 창이 초기화되면 그 전에 잰 결과를 다시 쓰지 않는다.
 - 프롬프트 감사 수정과 PR 검사(플러그인 1.3.2, 40절): 실창 잠금 명령의 경로를 고정 경로로 맞추고, 옛 버전에 기댄 문구를 뺐다. 레시피는 `bug-fix@13`, `perf@10`, `ui-polish@11`이다. PR과 `main` push마다 GitHub Actions가 `check-all.mjs`를 돌리는 워크플로를 더했다. 계약은 그대로다(`vstack-contract@9`).
+- 계약·버전 누락 경고, 검토 영구 시드 테스트, `delegate.md` 산문 정리(플러그인 1.3.3, 41절): `scripts/version-bump.mjs`와 테스트를 더하고 `check-links.mjs`가 `origin/main`과의 공통 조상 기준 변경에서 계약·레시피·핵심 절차의 버전 누락을 경고로 알리게 했다(종료 코드 불변, CI checkout `fetch-depth: 0`, `check-all.mjs` 단계 추가). 맡기기 검토 명세 "검토 항목" 3에 무작위·전수·변이 비교 반증 시 시드 고정 영구 테스트 규칙을 더했다. `skills/v-mode/delegate.md`의 되풀이와 긴 문장을 줄였다(80,265바이트·373줄 → 70,173바이트·358줄). 계약(`vstack-contract@9`)과 레시피는 그대로다.
