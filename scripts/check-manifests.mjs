@@ -38,7 +38,7 @@ function parseFrontmatterName(frontmatter) {
     value.length >= 2
     && ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'")))
   ) {
-    value = value.slice(1, -1).trim();
+    value = value.slice(1, -1);
   }
   return { present: true, value };
 }
@@ -84,7 +84,9 @@ export function checkManifests(root, { write = false } = {}) {
 
   const skillsDir = join(root, 'skills');
   let explicitOnly = 0;
-  if (existsSync(skillsDir)) {
+  if (!existsSync(skillsDir)) {
+    failures.push('skills/ directory is missing');
+  } else {
     const entries = readdirSync(skillsDir, { withFileTypes: true })
       .sort((a, b) => sortByPath(a.name, b.name));
 

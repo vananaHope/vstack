@@ -141,6 +141,10 @@ describe('checkManifests', () => {
       'skills/no-name/agents/openai.yaml': OPENAI_YAML_BLOCK,
       'skills/empty-name/SKILL.md': '---\nname: ""\ndisable-model-invocation: true\n---\n# empty-name\n',
       'skills/empty-name/agents/openai.yaml': OPENAI_YAML_BLOCK,
+      'skills/quoted-space/SKILL.md': '---\nname: "quoted-space "\ndisable-model-invocation: true\n---\n# space\n',
+      'skills/quoted-space/agents/openai.yaml': OPENAI_YAML_BLOCK,
+      'skills/foo/SKILL.md': '---\nname: Foo\ndisable-model-invocation: true\n---\n# case\n',
+      'skills/foo/agents/openai.yaml': OPENAI_YAML_BLOCK,
       'skills/body-hr/SKILL.md': '# Heading\n\n---\nname: body-hr\ndisable-model-invocation: true\n---\n',
       'skills/body-hr/agents/openai.yaml': OPENAI_YAML_BLOCK,
       'skills/double-quoted/SKILL.md': '---\nname: "double-quoted"\ndisable-model-invocation: true\n---\n# ok\n',
@@ -157,12 +161,23 @@ describe('checkManifests', () => {
     assert.ok(res.failures.some((f) => f.includes('skills/mismatch/SKILL.md') && f.includes('other-name')));
     assert.ok(res.failures.some((f) => f.includes('skills/no-name/SKILL.md') && f.includes('missing a non-empty "name"')));
     assert.ok(res.failures.some((f) => f.includes('skills/empty-name/SKILL.md') && f.includes('missing a non-empty "name"')));
+    assert.ok(res.failures.some((f) => f.includes('skills/quoted-space/SKILL.md') && f.includes('"quoted-space "')));
+    assert.ok(res.failures.some((f) => f.includes('skills/foo/SKILL.md') && f.includes('"Foo"')));
     assert.ok(res.failures.some((f) => f.includes('skills/body-hr/SKILL.md') && f.includes('missing YAML frontmatter')));
     assert.ok(res.failures.some((f) => f.includes('skills/body-hr:') && f.includes('disable-model-invocation: true')));
     assert.ok(!res.failures.some((f) => f.includes('double-quoted')));
     assert.ok(!res.failures.some((f) => f.includes('single-quoted')));
     assert.ok(!res.failures.some((f) => f.includes('crlf-skill')));
     assert.ok(!res.failures.some((f) => f.includes('bom-skill')));
+  });
+
+  it('fails when skills/ directory is missing', (t) => {
+    const dir = makeFixture(t);
+    rmSync(join(dir, 'skills'), { recursive: true, force: true });
+
+    const res = checkManifests(dir);
+    assert.deepEqual(res.failures, ['skills/ directory is missing']);
+    assert.deepEqual(res.warnings, []);
   });
 
   it('requires both disable-model-invocation and openai.yaml for non-allowlisted skills', (t) => {
@@ -173,6 +188,8 @@ describe('checkManifests', () => {
       'skills/missing-yaml/SKILL.md': '---\nname: missing-yaml\ndisable-model-invocation: true\n---\n# body\n',
       'skills/yaml-allows/SKILL.md': '---\nname: yaml-allows\ndisable-model-invocation: true\n---\n# body\n',
       'skills/yaml-allows/agents/openai.yaml': 'policy:\n  allow_implicit_invocation: true\n',
+      'skills/yaml-commented/SKILL.md': '---\nname: yaml-commented\ndisable-model-invocation: true\n---\n# body\n',
+      'skills/yaml-commented/agents/openai.yaml': 'policy:\n  # allow_implicit_invocation: false\n',
     });
 
     const res = checkManifests(dir);
@@ -184,6 +201,8 @@ describe('checkManifests', () => {
     assert.equal(res.failures.filter((f) => f.includes('skills/missing-yaml:')).length, 1);
     assert.ok(res.failures.some((f) => f.includes('skills/yaml-allows:') && f.includes('does not set allow_implicit_invocation: false')));
     assert.equal(res.failures.filter((f) => f.includes('skills/yaml-allows:')).length, 1);
+    assert.ok(res.failures.some((f) => f.includes('skills/yaml-commented:') && f.includes('does not set allow_implicit_invocation: false')));
+    assert.equal(res.failures.filter((f) => f.includes('skills/yaml-commented:')).length, 1);
   });
 
   it('allows check-limits without both flags but still fails on mismatch', (t) => {
@@ -313,5 +332,158 @@ describe('checkManifests', () => {
     assert.equal(res.failures.length, 2);
     assert.ok(res.failures.some((f) => f.includes('agents/comma.md: tools must be a YAML list')));
     assert.ok(res.failures.some((f) => f.includes('agents/crlf-bad.md: tools must be a YAML list') && !f.includes('\r')));
+  });
+
+  it('matches an independent spec oracle across 400 seeded randomized cases (mulberry32 seed 20270102)', (t) => {
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rng = mulberry32(20270102);
+    const pick = (list) => list[Math.floor(rng() * list.length)];
+    const dir = mkdtempSync(join(tmpdir(), 'vstack-cm-oracle-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    writeFiles(dir, {
+      '.claude-plugin/plugin.json': JSON.stringify(BASE_SOURCE_PLUGIN, null, 2) + '\n',
+      'plugin.json': JSON.stringify(BASE_PORTABLE_PLUGIN, null, 2) + '\n',
+    });
+
+    const nameVariants = [
+      'exact',
+      'double-quoted',
+      'single-quoted',
+      'mismatch',
+      'missing',
+      'empty',
+      'quoted-space',
+      'case-mismatch',
+    ];
+    const flagVariants = ['true', 'absent', 'false'];
+    const yamlVariants = ['valid', 'missing', 'true', 'commented'];
+    const fmVariants = ['present', 'missing', 'body-hr'];
+
+    let zeroFailureCases = 0;
+
+    for (let i = 0; i < 400; i++) {
+      const skillsRoot = join(dir, 'skills');
+      rmSync(skillsRoot, { recursive: true, force: true });
+
+      const allowlisted = rng() < 0.35;
+      const folder = allowlisted ? 'check-limits' : 'sample-skill';
+      const fmKind = pick(fmVariants);
+      const nameKind = pick(nameVariants);
+      const flagKind = pick(flagVariants);
+      const yamlKind = pick(yamlVariants);
+      const eol = rng() < 0.5 ? '\n' : '\r\n';
+      const bom = rng() < 0.35 ? '\uFEFF' : '';
+      const nameFirst = rng() < 0.5;
+
+      const fields = [];
+      let expectedNameVal = null;
+      if (nameKind === 'exact') {
+        fields.push(`name: ${folder}`);
+        expectedNameVal = folder;
+      } else if (nameKind === 'double-quoted') {
+        fields.push(`name: "${folder}"`);
+        expectedNameVal = folder;
+      } else if (nameKind === 'single-quoted') {
+        fields.push(`name: '${folder}'`);
+        expectedNameVal = folder;
+      } else if (nameKind === 'mismatch') {
+        fields.push('name: other-skill');
+        expectedNameVal = 'other-skill';
+      } else if (nameKind === 'empty') {
+        fields.push('name: ""');
+        expectedNameVal = '';
+      } else if (nameKind === 'quoted-space') {
+        fields.push(`name: "${folder} "`);
+        expectedNameVal = `${folder} `;
+      } else if (nameKind === 'case-mismatch') {
+        const cased = folder[0].toUpperCase() + folder.slice(1);
+        fields.push(`name: ${cased}`);
+        expectedNameVal = cased;
+      }
+
+      const flagLine = flagKind === 'true'
+        ? 'disable-model-invocation: true'
+        : flagKind === 'false'
+          ? 'disable-model-invocation: false'
+          : null;
+      if (flagLine) {
+        if (nameFirst) fields.push(flagLine);
+        else fields.unshift(flagLine);
+      }
+
+      let skillContent;
+      if (fmKind === 'present') {
+        const lines = ['---', ...fields, '---', '', `# ${folder}`, ''];
+        skillContent = bom + lines.join(eol);
+      } else if (fmKind === 'body-hr') {
+        const lines = [`# ${folder}`, '', '---', ...fields, '---', ''];
+        skillContent = bom + lines.join(eol);
+      } else {
+        skillContent = bom + `# ${folder}${eol}`;
+      }
+
+      const files = { [`skills/${folder}/SKILL.md`]: skillContent };
+      if (yamlKind === 'valid') {
+        files[`skills/${folder}/agents/openai.yaml`] = `policy:${eol}  allow_implicit_invocation: false${eol}`;
+      } else if (yamlKind === 'true') {
+        files[`skills/${folder}/agents/openai.yaml`] = `policy:${eol}  allow_implicit_invocation: true${eol}`;
+      } else if (yamlKind === 'commented') {
+        files[`skills/${folder}/agents/openai.yaml`] = `policy:${eol}  # allow_implicit_invocation: false${eol}`;
+      }
+      writeFiles(dir, files);
+
+      const expected = [];
+      const hasFrontmatter = fmKind === 'present';
+      if (!hasFrontmatter) {
+        expected.push(`skills/${folder}/SKILL.md: missing YAML frontmatter`);
+      } else if (expectedNameVal === null || expectedNameVal === '') {
+        expected.push(`skills/${folder}/SKILL.md: frontmatter is missing a non-empty "name"`);
+      } else if (expectedNameVal !== folder) {
+        expected.push(`skills/${folder}/SKILL.md: frontmatter name "${expectedNameVal}" does not match folder name "${folder}"`);
+      }
+
+      const hidden = hasFrontmatter && flagKind === 'true';
+      const hasYaml = yamlKind !== 'missing';
+      const blocks = yamlKind === 'valid';
+
+      if (allowlisted) {
+        if (hidden && !blocks) {
+          expected.push(`skills/${folder}: disable-model-invocation is true but agents/openai.yaml does not set allow_implicit_invocation: false`);
+        }
+        if (!hidden && hasYaml) {
+          expected.push(`skills/${folder}: agents/openai.yaml exists but SKILL.md allows model invocation`);
+        }
+      } else {
+        if (!hidden) {
+          expected.push(`skills/${folder}: SKILL.md must set disable-model-invocation: true (not in IMPLICIT_INVOCATION_ALLOWED)`);
+        }
+        if (!hasYaml) {
+          expected.push(`skills/${folder}: agents/openai.yaml is missing (must set allow_implicit_invocation: false)`);
+        } else if (!blocks) {
+          expected.push(`skills/${folder}: agents/openai.yaml does not set allow_implicit_invocation: false`);
+        }
+      }
+
+      const actual = checkManifests(dir);
+      assert.equal(actual.warnings.length, 0, `case ${i} unexpected warnings`);
+      assert.equal(actual.explicitOnly, hidden ? 1 : 0, `case ${i} explicitOnly mismatch`);
+      assert.deepEqual(
+        actual.failures,
+        expected,
+        `case ${i} mismatch (${JSON.stringify({ allowlisted, fmKind, nameKind, flagKind, yamlKind, eol: eol === '\n' ? 'LF' : 'CRLF', bom: Boolean(bom), nameFirst })})`,
+      );
+      if (expected.length === 0) zeroFailureCases++;
+    }
+
+    assert.ok(zeroFailureCases > 0, 'oracle suite should exercise passing cases too');
   });
 });

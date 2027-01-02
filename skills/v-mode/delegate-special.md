@@ -2,7 +2,7 @@
 
 검증 수단 만들기, 검증 스킬 점검, 주석 정리, 산문 정리, `ui-polish`처럼 특정 유형이나 조건에서만 따르는 맡기기 규칙이다. 공통 절차는 [delegate.md](delegate.md)를 따른다.
 
-이 파일은 `<vstack>/skills/v-mode/delegate-special.md`다. 아래 경로는 이 파일 기준 상대 경로다.
+이 파일은 `<vstack>/skills/v-mode/delegate-special.md`다. 아래 경로는 이 파일 기준 상대 경로다. 본문의 "위 절차"와 번호만 적은 단계는 [delegate.md](delegate.md) "절차"를 가리킨다.
 
 ## 검증 수단이 없을 때
 
