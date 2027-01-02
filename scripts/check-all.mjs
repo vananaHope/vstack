@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Runs every vstack check in order and fails if any of them fails:
 // check-manifests.mjs, check-links.mjs (--source arguments are passed through), the Node unit
-// tests in scripts/version-bump.test.mjs, and the Python unit tests under
-// skills/v-mode/recipes/scripts and skills/check-limits/scripts.
+// tests in scripts/check-manifests.test.mjs and scripts/version-bump.test.mjs, and the Python
+// unit tests under skills/v-mode/recipes/scripts and skills/check-limits/scripts.
 // Without --source, check-links skips the closure comparison and says so; everything else runs.
 //
 // Usage: node scripts/check-all.mjs [--source <name>=<dir> ...]
@@ -23,6 +23,7 @@ const unittest = (dir) => [python, ['-I', '-B', '-m', 'unittest', 'discover', '-
 const steps = [
   ['check-manifests', process.execPath, [join('scripts', 'check-manifests.mjs')]],
   ['check-links', process.execPath, [join('scripts', 'check-links.mjs'), ...linkArgs]],
+  ['test check-manifests', process.execPath, ['--test', join('scripts', 'check-manifests.test.mjs')]],
   ['test version-bump', process.execPath, ['--test', join('scripts', 'version-bump.test.mjs')]],
   ['unittest recipes/scripts', ...unittest('skills/v-mode/recipes/scripts')],
   ['unittest check-limits/scripts', ...unittest('skills/check-limits/scripts')],

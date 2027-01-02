@@ -534,7 +534,7 @@ vstack이 더한 것: 갈래(바로, 제품 코드를 쓰지 않음), 영어 글
 | 플레이북 `autonomous-run`, `autopilot-full`, `autopilot-stack`, `session-pickup`, `pause-safely`, `eval` | 가져오지 않음 | Cursor의 `/loop`와 대화 기록 경로, `arena`에 기댄다. 이어받기와 중단은 v-mode `in-progress.md`와 기록이 맡는다 |
 | 플레이북 `runtime-forensics`, `trace-forensics` | 가져오지 않음(미룸) | 전체 검수의 판정 그대로다 |
 | `recall`, `reflect`, `automate-me` | 가져오지 않음 | Cursor의 대화 기록 경로와 스킬 폴더, `create-skill`에 기대어 원문 그대로 쓸 수 없다. `reflect`는 mattpocock `retro`와 맞닿는다 |
-| `statechart` | 가져오지 않음(미룸) | 파일이 498개이고 bun, TLC, Lean 도구가 있어야 돈다. vstack 구조와 닿지 않으므로 pstack 플러그인으로 그대로 쓸 수 있다 |
+| `statechart` | 가져오지 않음(미룸) | 파일이 498개이고 실행은 Windows Node로 돌되, TLA+ 검증에는 TLC·Java가, Lean 증명에는 Lean v4.34.1이 별도로 필요하다. vstack 구조와 닿지 않으므로 pstack 플러그인으로 그대로 쓸 수 있다 |
 | `create-formal-verification-skill`, `maintain-formal-verification-skill` | 가져오지 않음(미룸) | 검증 스킬 한 쌍처럼 맡기기에 맞춰 고쳐 써야 하는데 쓸 프로젝트가 아직 없다 |
 | `ketchup-video`, `make-bot-ui`, `automations/benny` | 가져오지 않음 | Cursor의 기능(영상 만들기, Automations)에 묶여 있다 |
 | `docs/harness/claude-code.md` | 뜻만(`pstack-skills.md`의 대응표) | pstack 자신의 이름(`pstack:poteto-agent`, 모델 규칙)을 다룬다 |

@@ -48,15 +48,16 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 
 ## 테스트
 
-- 매니페스트·`SKILL.md` 크기·`agents/*.md` `tools` 형식 검사:
+- 매니페스트·스킬 폴더 이름과 `name:` 일치·스스로 부르기 허용 목록(`check-limits`)·`SKILL.md` 크기·링크된 실행 문서 40,000바이트 경고·`agents/*.md` `tools` 형식 검사:
   `node scripts/check-manifests.mjs`
 - 링크·절 이름·스킬 참조·구조 정합 검사(항목은 스크립트 머리 주석):
   `node scripts/check-links.mjs`
   출처 폴더가 있으면 `--source pstack=<경로> --source mattpocock-skills=<경로>`를 붙여 폐쇄성까지 검사한다.
 - 출처 참조 목록 검사(출처 폴더가 있을 때):
   `node scripts/collect-references.mjs --source pstack=<경로> --check`
-- Node 단위 테스트(계약·레시피·핵심 절차 버전 누락 경고):
-  `node --test scripts/version-bump.test.mjs`
+- Node 단위 테스트:
+  - 매니페스트 가드와 링크된 실행 문서 크기 경고: `node --test scripts/check-manifests.test.mjs`
+  - 계약·레시피·핵심 절차 버전 누락 경고: `node --test scripts/version-bump.test.mjs`
 - Python 단위 테스트(관련 스크립트만 골라 실행 가능):
   - 이미지 비교 스크립트: `python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"`
   - 한도 측정 스크립트(Antigravity 보고 읽기, Claude 캐시): `python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"`
@@ -70,7 +71,7 @@ vstack 플러그인의 관리자와 맡기기, 지휘(`orchestrate-issues`)가 �
 ## 간단한 구현에서 뺄 영역
 
 - `skills/v-mode/contracts/`(계약 규칙·증거·병합 관문)
-- `skills/v-mode/SKILL.md`, `skills/v-mode/delegate.md`, `skills/orchestrate-issues/SKILL.md`, `skills/orchestrate-issues/steps.md`(라우터·맡기기·지휘 핵심 절차)
+- `skills/v-mode/SKILL.md`, `skills/v-mode/delegate*.md`(`delegate.md`, `delegate-special.md`, `delegate-concurrent.md`, `delegate-recovery.md`), `skills/orchestrate-issues/SKILL.md`, `skills/orchestrate-issues/steps.md`(라우터·맡기기·지휘 핵심 절차)
 - `skills/v-mode/manager-tools.md` 및 3도구 매니페스트 규칙(`.claude-plugin/`, `plugin.json`, `scripts/check-manifests.mjs`)
 - `upstream.json`, `scripts/import.mjs`, `scripts/check-links.mjs`(출처 가져오기·링크 검사 정책)
 - `docs/adr/`에 기록된 핵심 아키텍처 결정을 바꾸는 일

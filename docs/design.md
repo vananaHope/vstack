@@ -961,6 +961,23 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 
 **버전.** 1.3.3. 검토 명세 양식에 규칙이 늘고 검사 출력이 바뀐다. 계약 번호와 레시피 버전은 그대로다.
 
+## 42. 매니페스트 가드 보강, delegate.md 조건부 절 분리, statechart 사실 정정(2027-01-02)
+
+**까닭.** 지금까지 [check-manifests.mjs](../scripts/check-manifests.mjs)는 `disable-model-invocation: true`와 `agents/openai.yaml`이 서로 어긋난 경우만 잡아, 새 스킬에서 둘을 모두 빠뜨려도 통과하는 사각이 있었다. 스킬 폴더 이름과 `SKILL.md` 머리말의 `name:` 일치 여부, `SKILL.md`가 링크하는 긴 실행 문서의 크기도 보지 않았다. [delegate.md](../skills/v-mode/delegate.md)는 41절에서 산문을 줄인 뒤에도 70,981바이트로, 맡기기마다 관리자가 조건부 절까지 통째로 읽어야 했다. [UPSTREAM.md](../UPSTREAM.md)의 `statechart` 행은 실행 환경을 `bun`으로 잘못 적고 있었다.
+
+**바꾼 것.**
+
+- [check-manifests.mjs](../scripts/check-manifests.mjs)에 `--root` CLI 옵션과 모듈 export(`checkManifests`), 결정론적 가드 셋을 더하고 단위 테스트 [check-manifests.test.mjs](../scripts/check-manifests.test.mjs)를 만들어 [check-all.mjs](../scripts/check-all.mjs)에 연결했다.
+  - 스스로 부르기 허용 목록(`check-limits`)을 두었다. 허용 목록 밖 스킬은 `SKILL.md` 첫머리 YAML의 `disable-model-invocation: true`와 `agents/openai.yaml`의 `allow_implicit_invocation: false` 둘 다 있어야 통과해, 둘을 모두 빠뜨린 사각을 닫는다. 허용 목록 안 스킬도 둘이 어긋나면 실패한다.
+  - 모든 스킬의 폴더 이름과 `SKILL.md` 첫머리 YAML의 `name:`이 같은지 검사한다. 머리말이 없거나 `name:`이 비거나 폴더 이름과 다르면 실패한다.
+  - `skills/` 아래 `SKILL.md` 밖의 링크된 실행 문서가 40,000바이트를 넘으면 `WARN` 경고를 내고 GitHub Actions에서는 `::warning::` 주석으로도 알린다. 경고만 내며 종료 코드는 바꾸지 않는다.
+- [delegate.md](../skills/v-mode/delegate.md)에서 조건부 14개 절의 본문을 문장 그대로 세 논리 파일로 나누고 [upstream.json](../upstream.json) `own`에 등록했다: 특수 맡기기 5절([delegate-special.md](../skills/v-mode/delegate-special.md)), 병행·다른 관리자 3절([delegate-concurrent.md](../skills/v-mode/delegate-concurrent.md)), 복구·예외 6절([delegate-recovery.md](../skills/v-mode/delegate-recovery.md)). [delegate.md](../skills/v-mode/delegate.md)에는 언제 읽는지 가리키는 포인터와 옮긴 절의 굵은 제목 앵커를 남겨 40,000바이트 이하로 줄였고(70,981바이트·358줄 → 39,140바이트·212줄), 실행 문서와 [맡기기 안내](guide/delegate.md)의 링크를 새 파일로 맞췄다.
+- [UPSTREAM.md](../UPSTREAM.md) `statechart` 행 한 줄을 사실대로 바로잡았다(실행은 Windows Node, TLA+ 검증은 TLC·Java, Lean 증명은 Lean v4.34.1이 별도로 필요하다). 가져오지 않음(미룸) 판정은 그대로다.
+
+**바꾸지 않은 것.** 계약(`vstack-contract@9`), 레시피 파일, 원문 그대로 가져온 파일(`verbatim`), `statechart` 미룸 판정.
+
+**버전.** 1.3.4. 매니페스트 검사 규칙이 늘고 [delegate.md](../skills/v-mode/delegate.md)의 조건부 절을 링크된 실행 문서로 나눴다. 계약 번호와 레시피 버전은 그대로다.
+
 ## 변경 이력
 
 - 1판: 세 플러그인 조합 방향, 레시피 17개, 일괄 복사·이전 계획.
@@ -1059,3 +1076,4 @@ pstack `shipping`(`playbooks/shipping.md:5~8`)의 "검토 결과는 실제 패�
 - Claude 한도 캐시(플러그인 1.3.1, 39절). 한도 창이 초기화되면 그 전에 잰 결과를 다시 쓰지 않는다.
 - 프롬프트 감사 수정과 PR 검사(플러그인 1.3.2, 40절): 실창 잠금 명령의 경로를 고정 경로로 맞추고, 옛 버전에 기댄 문구를 뺐다. 레시피는 `bug-fix@13`, `perf@10`, `ui-polish@11`이다. PR과 `main` push마다 GitHub Actions가 `check-all.mjs`를 돌리는 워크플로를 더했다. 계약은 그대로다(`vstack-contract@9`).
 - 계약·버전 누락 경고, 검토 영구 시드 테스트, `delegate.md` 산문 정리(플러그인 1.3.3, 41절): `scripts/version-bump.mjs`와 테스트를 더하고 `check-links.mjs`가 `origin/main`과의 공통 조상 기준 변경에서 계약·레시피·핵심 절차의 버전 누락을 경고로 알리게 했다(종료 코드 불변, CI checkout `fetch-depth: 0`, `check-all.mjs` 단계 추가). 맡기기 검토 명세 "검토 항목" 3에 무작위·전수·변이 비교 반증 시 시드 고정 영구 테스트 규칙을 더했다. `skills/v-mode/delegate.md`의 되풀이와 긴 문장을 줄였다(80,265바이트·373줄 → 70,981바이트·358줄). 계약(`vstack-contract@9`)과 레시피는 그대로다.
+- 매니페스트 가드 보강, `delegate.md` 조건부 절 분리, `statechart` 사실 정정(플러그인 1.3.4, 42절): `scripts/check-manifests.mjs`에 `--root` 옵션과 모듈 export, 스스로 부르기 허용 목록(`check-limits`), 스킬 폴더 이름과 `name:` 일치 검사, 링크된 실행 문서 40,000바이트 초과 경고(`::warning::`, 종료 코드 불변)를 더하고 `scripts/check-manifests.test.mjs` 단위 테스트를 `check-all.mjs`에 연결했다. `skills/v-mode/delegate.md`의 조건부 14개 절을 원문 그대로 `delegate-special.md`, `delegate-concurrent.md`, `delegate-recovery.md`로 나누고(`upstream.json` `own` 등록) `delegate.md`를 40,000바이트 이하로 유지하면서 굵은 절 앵커를 보존하고 실행·안내 문서 링크를 맞췄다. `UPSTREAM.md` `statechart` 행의 실행·검증 도구 설명 한 줄을 바로잡았다. 계약(`vstack-contract@9`), 레시피, 원문 파일은 그대로다.

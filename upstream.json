@@ -452,6 +452,18 @@
     },
     {
       "stage": 6,
+      "to": "skills/v-mode/delegate-special.md"
+    },
+    {
+      "stage": 6,
+      "to": "skills/v-mode/delegate-concurrent.md"
+    },
+    {
+      "stage": 6,
+      "to": "skills/v-mode/delegate-recovery.md"
+    },
+    {
+      "stage": 6,
       "to": "skills/v-mode/delegate-spec.md"
     },
     {

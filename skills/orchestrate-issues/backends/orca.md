@@ -19,10 +19,10 @@ Orca 에이전트 셸에서 관리자 자신의 세션 ID는 `ORCA_AGENT_SESSION
 
 Run 연결 전 [관리자 도구](../../v-mode/manager-tools.md) "설정을 바꾸는 경계"를 적용한다. 목록 설정이면 소유 확인이 먼저다. 세션 ID가 다른 경우 사용자 승인을 받은 같은 도구 재시작 또는 명시적 인계의 **정지 확인·대상 재대조를 마친 받을 세션만** 기존 Run 연결을 시도한다. 연결 확인과 소유 기록 갱신이 끝난 뒤 작업을 재개한다.
 
-관리자 세션 전체에 Run 하나를 쓴다. 같은 세션이 함께 진행하는 맡기기도 이 Run을 쓴다(`<vstack>/skills/v-mode/delegate.md` "지휘와 함께 진행"). `orca orchestration run-current`로 이 관리자에 묶인 Run을 본다. 없으면:
+관리자 세션 전체에 Run 하나를 쓴다. 같은 세션이 함께 진행하는 맡기기도 이 Run을 쓴다([../../v-mode/delegate-concurrent.md](../../v-mode/delegate-concurrent.md) "지휘와 함께 진행"). `orca orchestration run-current`로 이 관리자에 묶인 Run을 본다. 없으면:
 
 - 끝나지 않은 작업의 `state.md`에 `Run:` 줄이 있으면(관리자를 다시 시작했다) `orca orchestration run-use --id <그 Run>`으로 그 Run에 묶는다. 새 Run을 만들지 않는다. 이전 관리자가 띄운 작업자의 보고와 시도 표의 dispatch가 그 Run에 있다. 결과의 `runId`가 그 값인지 본다.
-- 끝나지 않은 지휘 작업은 없고 관리자 칸이 이 세션인 진행 중인 맡기기 기록(`.local/vstack-delegate/*/state.md`)에 Run이 있으면, 그 Run에 `run-use`로 묶는다. 새 Run을 만들지 않는다. 그 Run을 새 작업의 `state.md` `Run:` 줄에 적는다. 관리자가 다른 세션인 맡기기 기록의 Run에는 묶지 않는다(`<vstack>/skills/v-mode/delegate.md` "다른 관리자의 기록").
+- 끝나지 않은 지휘 작업은 없고 관리자 칸이 이 세션인 진행 중인 맡기기 기록(`.local/vstack-delegate/*/state.md`)에 Run이 있으면, 그 Run에 `run-use`로 묶는다. 새 Run을 만들지 않는다. 그 Run을 새 작업의 `state.md` `Run:` 줄에 적는다. 관리자가 다른 세션인 맡기기 기록의 Run에는 묶지 않는다([../../v-mode/delegate-concurrent.md](../../v-mode/delegate-concurrent.md) "다른 관리자의 기록").
 - 그 밖에는 `orca orchestration run-create --objective "<저장소> 이슈 지휘"`로 만든다. 새로 만든 Run을 `state.md`의 `Run:` 줄에 적는다.
 
 아래의 `<run>`이 그 Run이다. 다른 Run이 함께 있으면 명령마다 `--run <run>`을 붙인다.

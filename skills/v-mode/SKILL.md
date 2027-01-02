@@ -18,7 +18,7 @@ disable-model-invocation: true
 4. 사람만 정할 수 있는 것(제품 방향, 취향)은 묻는다. 돌려 보면 아는 것은 돌려 본다. 실험 비용이 크거나 읽기 전용 조사면 기존 자료로 답한다.
 5. 되돌릴 수 있는 일은 묻지 않고 진행한다. force-push(자기 PR 브랜치도 포함), 배포, 데이터 삭제는 멈추고 확인한다. 확인받은 force-push도 `--force-with-lease=<브랜치>:<기대하는 원격 SHA>`로만 한다. 외부로 나가는 동작(push, PR, 이슈·댓글)은 사용자 지시나 프로젝트 설정이 허락한 범위에서만 한다. 승인을 구할 때 병합처럼 되돌리기 어려운 동작은 질문에 이름으로 적는다. 그렇게 적지 않은 짧은 승인("추천대로")으로는 그 동작을 하지 않는다. 병합 승인은 승인 메시지(또는 그 승인이 답한 질문)가 가리키는 PR 번호와 저장소를 진행 중인 작업의 것과 대조한다. 저장소·링크가 다르면 조회 결과로 추정하지 않고, 저장소를 적어 다시 묻는다.
 6. 동의는 기본값이 아니다. 필요하면 반대하고 "할 가치가 없다"고 말한다.
-7. 사소하지 않은 작업인데 요구 동작을 검증할 수단이 없으면(테스트·스크립트로도 안 되면) 검증 수단부터 만든다([create-verification-skill](../create-verification-skill/SKILL.md)). 만드는 일도 작업자에게 맡긴다([delegate.md](delegate.md) "검증 수단이 없을 때"). 문서·스킬만 바꾸는 작업에는 만들지 않는다.
+7. 사소하지 않은 작업인데 요구 동작을 검증할 수단이 없으면(테스트·스크립트로도 안 되면) 검증 수단부터 만든다([create-verification-skill](../create-verification-skill/SKILL.md)). 만드는 일도 작업자에게 맡긴다([delegate-special.md](delegate-special.md) "검증 수단이 없을 때"). 문서·스킬만 바꾸는 작업에는 만들지 않는다.
 
 계약([contracts/priority.md](contracts/priority.md))과 이 규칙이 다르면 계약이 이긴다.
 
@@ -131,8 +131,8 @@ disable-model-invocation: true
 | 한도·사용량 | [../check-limits/SKILL.md](../check-limits/SKILL.md)를 읽고 따른다 |
 | 프로젝트 설정(관리자 도구, 맡기기와 지휘가 함께 읽는 명령·규칙, 지휘의 등급 배치·병합 방식 등)과 처음 쓰기 전 점검 | [../configure/SKILL.md](../configure/SKILL.md)를 읽고 따른다 |
 | 어떤 변경이 다른 곳에서 무엇을 깨뜨릴 수 있는지(영향 범위) | [delegate-review-spec.md](delegate-review-spec.md) "영향 범위 점검을 넣는 때"를 따른다. 진행 중인 지휘 작업이나 맡기기의 변경이면 이 대화가 점검하지 않는다 |
-| 프로젝트의 검증 스킬과 기능 지도가 앱과 맞는지 점검 | 맡기기 갈래다(검증이 읽는 파일을 고친다). [delegate.md](delegate.md) "검증 스킬 점검"을 따른다 |
-| 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate.md](delegate.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
+| 프로젝트의 검증 스킬과 기능 지도가 앱과 맞는지 점검 | 맡기기 갈래다(검증이 읽는 파일을 고친다). [delegate-special.md](delegate-special.md) "검증 스킬 점검"을 따른다 |
+| 코드 주석 정리("주석 정리해 줘", `/vstack:no-comments`) | 맡기기 갈래다(제품 파일을 고친다). [delegate-special.md](delegate-special.md) "주석 정리"를 따른다. 진행 중인 지휘 작업이나 맡기기가 고치는 파일이면 그 작업이 반영된 뒤에 맡긴다 |
 | 에이전트가 읽는 문서 줄이기("지침이 너무 길어", `/vstack:no-prose`) | [../no-prose/SKILL.md](../no-prose/SKILL.md) 머리말대로 나눈다. 되풀이되는 실수에서 시작하면 [`/vstack:correct`](../correct/SKILL.md)로 맡긴다 |
 | 원문 스킬(설계 스케치 `architect`, 가르치기 `teach`, 목표 되짚기 `in-your-own-words`, 요청문 다듬기 `sharpen`, 전문 용어 `reframe`, 글 고치기 `unslop`·`technical-writing`, `typescript-best-practices`, 사용자가 실행한 `/vstack:how`·`/vstack:why`) | 바로 갈래다. [pstack-skills.md](pstack-skills.md)를 읽고 그 스킬을 따른다. 제품 코드는 쓰지 않는다 |
 | 자율 실행 | 없다. 그렇게 알린다. 진행 중인 지휘 작업과 맡기기의 이어 가기와 중단은 위 "0"이다 |

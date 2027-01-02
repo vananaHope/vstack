@@ -46,7 +46,7 @@ Antigravity CLI와 앱의 `/swarm <일>` 명령이다(preview). 지금 대화가
 - 명세의 "서브에이전트 규칙" 자리에 "swarm 규칙"을 쓴다([delegate-spec.md](delegate-spec.md)).
 - 구현 확인([delegate.md](delegate.md) "절차" 8)에서 완료 보고의 `swarm:` 줄을 기록의 사건에 적는다. `쓰지 못함`이면 사용자에게 한 번 알리고 이어 간다. 확인 자체는 다른 구현자와 같다(HEAD, status, `C..H`, 수용 기준 다시 돌리기). swarm을 썼다는 것으로 확인을 줄이지 않는다.
 - swarm을 쓴 구현자의 완료 보고를 받으면 Antigravity 한도를 보관 없이 한 번 다시 잰다(`agy_limit.py --json --max-age 0`). swarm이 쓴 사용량이 다음 배치 판단에 들어가게 하려는 것이다([../orchestrate-issues/limits.md](../orchestrate-issues/limits.md) "재는 때").
-- 구현자가 보고 없이 멈췄으면 [delegate.md](delegate.md) "구현자를 쓸 수 없을 때"를 따른다. 이어 가게 할 때는 "멈춘 구성원의 조각을 조정자가 직접 마친다"를 함께 보낸다.
+- 구현자가 보고 없이 멈췄으면 [delegate-recovery.md](delegate-recovery.md) "구현자를 쓸 수 없을 때"를 따른다. 이어 가게 할 때는 "멈춘 구성원의 조각을 조정자가 직접 마친다"를 함께 보낸다.
 - 한 worktree에서 한 번에 한 작업자만 일한다는 경계는 그대로다. 구성원은 구현자의 Dispatch 안에서 돈다. 구현자의 Dispatch가 끝나기 전에는 검토자를 띄우지 않는다.
 
 ## 출처

@@ -26,7 +26,7 @@ skills/v-mode/
   contracts/             관리자와 작업자가 지키는 계약(vstack-contract@9)
   recipes/               레시피 형식과 레시피(bug-fix, feature, refactoring, ui-polish, investigation, correct, perf)
                          ui-polish는 맡기기 갈래에서만 쓴다. scripts/image_diff.py는 PNG 비교
-  delegate*.md           한 단위의 일을 작업자에게 맡기는 절차와 명세 양식(구현, 검토)
+  delegate*.md           한 단위의 일을 작업자에게 맡기는 절차(delegate.md), 조건부 절(delegate-special.md, delegate-concurrent.md, delegate-recovery.md), 명세 양식(구현, 검토)
   main-repo.md           메인 저장소와 관리자 작업 트리를 정하는 규칙
   subagents.md           바로·맡기기 갈래에서 서브에이전트를 쓰는 규칙
   pstack-skills.md       원문 스킬 열 개의 목록과 원문을 vstack에서 읽는 법(Cursor 이름, 갈래, 참조)
@@ -77,7 +77,9 @@ scripts/
   version-bump.mjs       origin/main과의 공통 조상 기준 변경에서 계약·레시피·핵심 절차의 버전 누락을 경고로 판정(check-links.mjs가 불러 씀)
   version-bump.test.mjs  version-bump.mjs와 check-links.mjs 경고 동작의 Node 단위 테스트(node:test)
   check-all.mjs          check-manifests, check-links, Node·Python 단위 테스트를 차례로 돌리는 묶음 검사(--source는 check-links에 넘김)
-  check-manifests.mjs    세 도구의 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기(20,000바이트 이하. Antigravity는 24,000바이트까지만 읽는다), 에이전트 tools 목록 형식 검사(--write로 뿌리 plugin.json을 다시 씀)
+  check-manifests.mjs    세 도구의 매니페스트 버전, 스킬 폴더 이름과 name: 일치, 스스로 부르기 허용 목록(check-limits)과 설정 짝, SKILL.md 크기(20,000바이트 이하. Antigravity는 24,000바이트까지만 읽는다), 링크된 실행 문서 크기 경고(40,000바이트 초과), 에이전트 tools 목록 형식 검사(--write로 뿌리 plugin.json을 다시 씀, --root 지원)
+  check-manifests.test.mjs
+                         check-manifests.mjs 가드와 링크된 실행 문서 크기 경고 동작의 Node 단위 테스트(node:test)
 ```
 
 ## 검사
@@ -86,10 +88,11 @@ scripts/
 node scripts/check-all.mjs [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]   # collect-references를 뺀 아래 검사를 모두 돌림
 node scripts/check-links.mjs --stage <현재 단계> [--source pstack=<cursor/plugins> --source mattpocock-skills=<mattpocock-skills>]
 node scripts/collect-references.mjs --source pstack=<cursor/plugins> --check
+node --test scripts/check-manifests.test.mjs                                     # 매니페스트 가드와 링크된 실행 문서 크기 경고 테스트
 node --test scripts/version-bump.test.mjs                                        # 계약·레시피·핵심 절차 버전 누락 경고 테스트
 python -I -m unittest discover -s skills/v-mode/recipes/scripts -p "test_*.py"   # 이미지 비교 스크립트의 테스트
 python -I -m unittest discover -s skills/check-limits/scripts -p "test_*.py"     # 한도 측정 스크립트(Antigravity 보고 읽기, Claude 캐시)의 테스트
-node scripts/check-manifests.mjs                                                 # 매니페스트 버전, 스스로 부르기 설정, SKILL.md 크기
+node scripts/check-manifests.mjs                                                 # 매니페스트 버전, 스킬 이름·스스로 부르기 허용 목록, SKILL.md 크기, 링크된 실행 문서 40,000B 경고
 ```
 
 `main`으로 여는 PR과 `main` push에서는 GitHub Actions([check-all.yml](.github/workflows/check-all.yml))가 `node scripts/check-all.mjs`를 `--source` 없이 돌린다.
